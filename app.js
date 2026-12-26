@@ -1,8 +1,8 @@
 // Fall Term 2026 Review: home page, lessons, exercises, review tests and progress.
 const MOD=[
- {id:'spoken',name:'Spoken English',bg:'#f2a516',ink:'#3a0d16',mark:'#d98b00'},
- {id:'grammar',name:'Grammar III',bg:'#123b30',ink:'#a4e3b0',mark:'#2f7d63'},
- {id:'research',name:'Research',bg:'#33203f',ink:'#ffb38a',mark:'#8a4f9e'}];
+ {id:'spoken',name:'Spoken English',bg:'#f2a516',ink:'#3a0d16',mark:'#d98b00',ex:'#a34e00',pr:'#7d2440'},
+ {id:'grammar',name:'Grammar III',bg:'#123b30',ink:'#a4e3b0',mark:'#2f7d63',ex:'#1a7a50',pr:'#14596e'},
+ {id:'research',name:'Research',bg:'#33203f',ink:'#ffb38a',mark:'#8a4f9e',ex:'#85459c',pr:'#a0472a'}];
 const PASS=.8,KEY='inside-english-1',$=s=>document.querySelector(s),main=$('#main'),head=$('#top');
 
 // ---------- progress, kept on the student's own device ----------
@@ -76,7 +76,7 @@ function home(){document.body.className='home';document.title='Fall Term 2026 Re
  raf=requestAnimationFrame(draw);const re=()=>calm&&requestAnimationFrame(draw);addEventListener('resize',re);document.fonts&&document.fonts.ready.then(re);stop=()=>{cancelAnimationFrame(raf);removeEventListener('resize',re);stop=()=>{}}}
 
 // ---------- pages of a course ----------
-function page(m,title){document.body.className='page';document.body.style.setProperty('--m',m.mark);document.title=title+' · Fall Term 2026 Review';
+function page(m,title){document.body.className='page';for(const [k,v] of [['--m',m.mark],['--ex',m.ex],['--pr',m.pr]])document.body.style.setProperty(k,v);document.title=title+' · Fall Term 2026 Review';
  head.innerHTML=`<a href="#home" aria-label="Fall Term 2026 Review, first page"><img src="logo.png" width="341" height="322" alt="École Normale Supérieure"></a><a class="wide" href="#home">Fall Term 2026 Review</a><a href="#${m.id}-contents">${m.name}, contents</a>`;main.innerHTML=''}
 function contents(m){page(m,m.name);const s=st8(m.id),all=L(m.id),d=passed(m.id);main.append(el('h1','',m.name),el('p','',`${d} of ${all.length} lessons passed. A lesson opens when you have passed the one before it.`));
  const ul=el('ol','list');all.forEach((l,i)=>{const ok=s.done[i],op=isOpen(m.id,i),b=`<span>${i+1}</span><span><b>${esc(l.title)}</b><i>${op?esc(l.goal):'Pass lesson '+i+' first.'}</i></span>${ok?TICK.replace('class="tick"','').replace('"right"','"passed"'):''}`;ul.append(el('li','',op?`<a href="#${m.id}-${i+1}">${b}</a>`:`<span class="l">${b}</span>`))});
