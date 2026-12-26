@@ -1,0 +1,126 @@
+// Fall Term 2026 Review: home page, lessons, exercises, review tests and progress.
+const MOD=[
+ {id:'spoken',name:'Spoken English',bg:'#f2a516',ink:'#3a0d16',mark:'#d98b00'},
+ {id:'grammar',name:'Grammar III',bg:'#123b30',ink:'#a4e3b0',mark:'#2f7d63'},
+ {id:'research',name:'Research',bg:'#33203f',ink:'#ffb38a',mark:'#8a4f9e'}];
+const PASS=.8,KEY='inside-english-1',$=s=>document.querySelector(s),main=$('#main'),head=$('#top');
+
+// ---------- progress, kept on the student's own device ----------
+let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const st8=id=>S[id]=S[id]||{done:{},max:{},step:{},last:0};
+const L=id=>LESSONS[id].lessons,passed=id=>L(id).filter((_,i)=>st8(id).done[i]).length;
+const isOpen=(id,i)=>S.open||i===0||!!st8(id).done[i-1]||!!st8(id).done[i];
+const current=id=>{const s=st8(id);if(!s.done[s.last]&&isOpen(id,s.last))return s.last;const n=L(id).findIndex((_,i)=>!s.done[i]);return n};
+
+// ---------- text ----------
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=s=>esc(s).replace(/(^|[\s(\[*:;,“])(\/(?=[^\s\/])[^\/\n]{1,70}?\/)(?![a-z])/g,'$1<span class="ipa">$2</span>')
+ .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*([^*]+)\*/g,'<em>$1</em>').replace(/~([^~]+)~/g,'<s>$1</s>').replace(/_{3,}/g,'<span class="gap" role="img" aria-label="blank"></span>').replace(/<\/span>(?=[<\w])/g,m=>m);
+const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const el=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e};
+const btn=(cls,text,fn)=>{const b=el('button',cls,text);b.type='button';b.onclick=fn;return b};
+const TICK='<svg class="tick" viewBox="0 0 26 26" role="img" aria-label="right"><path d="M3 14C6 16 8 19 10 22 13 14 17 8 24 3" fill="none" stroke="#1b1a17" stroke-width="2.6" stroke-linecap="round"/></svg>';
+// Draws a sentence tree from [S [NP The cat] [VP slept]]
+function treeOf(s){let i=0;const node=()=>{i++;let w='';while(!/[\s\]]/.test(s[i]))w+=s[i++];const n={w,k:[],t:''};while(s[i]!==']'){if(s[i]==='[')n.k.push(node());else n.t+=s[i++]}i++;n.t=n.t.trim();return n},R=node();let x=0,deep=0;
+ const lay=(n,d)=>{n.y=d*62+20;deep=Math.max(deep,n.y+(n.t?50:0));if(!n.k.length){const w=Math.max(46,n.t.length*9.5+18);n.x=x+w/2;n.hw=w/2-8;x+=w;return}n.k.forEach(q=>lay(q,d+1));n.x=(n.k[0].x+n.k[n.k.length-1].x)/2};lay(R,0);let o='';
+ const dr=n=>{o+=`<text x="${n.x}" y="${n.y}">${esc(n.w)}</text>`;if(n.t)o+=(n.t.includes(' ')?`<path d="M${n.x} ${n.y+7}L${n.x-n.hw} ${n.y+33}L${n.x+n.hw} ${n.y+32}Z"/>`:`<path d="M${n.x} ${n.y+8}L${n.x+1} ${n.y+27}"/>`)+`<text class="w" x="${n.x}" y="${n.y+48}">${esc(n.t)}</text>`;n.k.forEach(q=>{const mx=(n.x+q.x)/2,my=(n.y+q.y)/2-4;o+=`<path d="M${n.x} ${n.y+7}Q${mx+2} ${my-2} ${q.x} ${q.y-17}"/>`;dr(q)})};dr(R);
+ return `<svg class="tree" style="max-width:${Math.round(x*1.15)}px" viewBox="0 0 ${x} ${deep+8}" role="img" aria-label="Tree: ${esc(s)}">${o}</svg>`}
+const textOf=d=>d.text.map(([k,t])=>k==='t'?treeOf(t):`<p class="${k}">${fmt(t)}</p>`).join('');
+const plain=s=>s.toLowerCase().replace(/[’‘`]/g,"'").replace(/[.,;:!?"“”()]/g,' ').replace(/\s+/g,' ').trim();
+
+// ---------- one question ----------
+// instant: the answer is marked at once. Otherwise the exercise marks all its questions together.
+function ask(q,o={}){const box=el('fieldset','q'),why=el('p','why');why.setAttribute('role','status');box.append(el('legend','',(o.n?o.n+'. ':'')+fmt(q.q)));let val=null;const api={box,q,given:()=>val!==null,right:()=>false};
+ const verdict=(ok,show)=>{why.innerHTML=(ok?'<b>Right.</b> ':'<b class="n">Not quite.</b> ')+fmt(q.why)+(show||'')};
+ if(q.k==='?'){const list=el('div','opts');box.append(list);api.right=()=>val===q.a[0];
+  mix(q.a).forEach(a=>{const b=btn('',fmt(a),()=>{val=a;list.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));if(o.instant)api.mark(true);o.change&&o.change()});b.setAttribute('aria-pressed',false);b.v=a;list.append(b)});
+  api.mark=tell=>{const ok=api.right();list.querySelectorAll('button').forEach(b=>{b.disabled=true;b.setAttribute('aria-pressed',false);if(b.v===val&&!ok)b.classList.add('no');else if(b.v===q.a[0]&&(ok||tell))b.insertAdjacentHTML('beforeend',TICK);else b.classList.add('dim')});verdict(ok);o.done&&o.done(ok)}}
+ if(q.k==='t'){const i=el('input');i.setAttribute('aria-label','Your answer');i.autocomplete='off';i.spellcheck=false;i.autocapitalize='off';i.oninput=()=>{val=i.value.trim()?i.value:null;o.change&&o.change()};box.append(i);api.right=()=>val!==null&&q.a.some(a=>plain(a)===plain(val));
+  api.mark=()=>{const ok=api.right();i.disabled=true;i.classList.toggle('no',!ok);verdict(ok)}}
+ if(q.k==='o'){const row=el('div','ord'),pool=el('div','pool');box.append(el('p','quiet','Tap the pieces in order. Tap one again to take it back.'),row,pool);box.children[1].style.textDecoration='none';let put=[],rest=mix(q.a.map((s,i)=>[s,i]));if(rest.every((x,i)=>x[1]===i))rest.reverse();
+  const draw=()=>{row.innerHTML='';pool.innerHTML='';put.forEach(x=>row.append(btn('',fmt(x[0]),()=>{put=put.filter(y=>y!==x);rest.push(x);draw()})));rest.forEach(x=>pool.append(btn('',fmt(x[0]),()=>{rest=rest.filter(y=>y!==x);put.push(x);draw()})));val=rest.length?null:put;o.change&&o.change()};draw();
+  api.right=()=>val&&val.every((x,i)=>x[0]===q.a[i]);api.mark=()=>{const ok=api.right();row.querySelectorAll('button').forEach(b=>b.disabled=true);row.classList.toggle('no',!ok);verdict(ok,ok?'':' <em>Compare:</em> '+q.a.map(fmt).join(', ')+'.')}}
+ box.append(why);return api}
+
+// ---------- the student's small figure on the line at the top of a lesson ----------
+let stop=()=>{};
+function road(cv,marks){let x=0,to=0,mood='',until=0,t0=performance.now(),raf,lastF=0,px=0;const ink='#1b1a17',paper='#fbf8f0';
+ const frame=now=>{raf=calm?0:requestAnimationFrame(frame);if(!calm&&now-lastF<33)return;const dt=Math.min(.1,(now-lastF)/1000);lastF=now;const t=calm?1:(now-t0)/1000,{c,w,h}=sized(cv);if(!w)return;
+  const go=Math.abs(to-x)>.002;if(calm)x=to;else if(go){x+=Math.sign(to-x)*Math.min(Math.abs(to-x),dt*.16);px+=dt*8}
+  const k=h/150,W=w/k,A=34,B=W-42,at=u=>A+(B-A)*u,m=now<until?mood:'';c.setTransform(c.getTransform().scale(k,k));c.translate(0,136);
+  const jump=m==='yes'&&!calm?Math.abs(sin(t*7))*9:0;
+  const p=person({x:at(x),s:.92,hair:'tuft',kid:1,up:0,flip:to<x-.002,legs:go&&!calm?walk(px,.5):undefined,arms:m==='yes'?[-2.6,-2.8,2.6,2.8]:go?swing(px,.5):undefined,mouth:m==='no'?'sad':m==='yes'?'open':'smile',tilt:m==='no'?.2:0},t);
+  const lift=q=>q.map(s=>[s[0],s[1]-jump,s[2]]),x0=p.x0,x1=p.x1,X=[];
+  marks.forEach(([u,done],i)=>{const a=at(u)+17;if(i===marks.length-1)X.push(st([[a,0],[a,-62]],{w:.9}),st([[a,-62,1],[a+24,-54,1],[a,-44,1]],{w:.9,f:done?2:1}));else X.push(st([[a,0],[a,-26]],{w:.8}),st([[a,-26,1],[a+11,-21,1],[a,-16,1]],{w:.7,f:done?2:1}))});
+  c.strokeStyle=ink;X.forEach((e,i)=>{const s=wob(smooth(e.p),i);if(e.f)fillPath(c,s,e.f===2?ink:paper);stroke(c,s,e.w)});
+  stroke(c,wob(resample([[x1,0],[W,0]],80),2),.42);
+  paint(c,{m:[[0,0],[Math.max(1,x0-1),0,1],...lift(p.m)],f:[lift(p.f[0])],b:p.b.map(e=>({...e,p:lift(e.p)})),x:p.x.map(e=>({...e,p:lift(e.p)}))},t,{ink,paper});
+  if(calm&&!raf)return};
+ const kick=()=>{if(calm)requestAnimationFrame(frame)};raf=requestAnimationFrame(frame);if(calm)addEventListener('resize',kick);document.fonts&&document.fonts.ready.then(kick);
+ stop=()=>{cancelAnimationFrame(raf);removeEventListener('resize',kick);raf=0;stop=()=>{}};
+ return{go(u,now){to=u;if(now)x=u;kick()},mood(m,ms=2200){mood=m;until=performance.now()+ms;kick()},mark(i){marks[i][1]=1;kick()}}}
+
+// ---------- first page ----------
+function home(){document.body.className='home';document.title='Fall Term 2026 Review';document.body.style.removeProperty('--m');
+ head.innerHTML='<img src="logo.png" width="341" height="322" alt="École Normale Supérieure"><div><h1>Fall Term 2026 Review</h1><p>Three courses to study on your own</p></div>';
+ main.innerHTML=MOD.map(m=>{const n=L(m.id).length,d=passed(m.id),c=current(m.id),s=st8(m.id),fresh=!d&&!s.max[0];const nx=c<0?(s.review?'You have finished this course.':'All lessons passed. The review test is open.'):`${fresh?'Begin with':'Go on with'} lesson ${c+1}, ${esc(L(m.id)[c].title)}`;
+  return `<section class="panel" style="--b:${m.bg};--i:${m.ink}"><div class="pic"><canvas data-m="${m.id}" aria-hidden="true"></canvas></div><div class="in"><h2><a href="#${m.id}">${m.name}</a></h2><p class="next">${nx}</p>
+  <svg viewBox="0 0 100 10" preserveAspectRatio="none" role="img" aria-label="${d} of ${n} lessons passed"><path d="M0 5C16 2 30 8 50 5S84 3 100 5" fill="none" stroke="${m.ink}" stroke-opacity=".45" stroke-width="1.5" vector-effect="non-scaling-stroke"/>${d?`<path d="M0 5C16 2 30 8 50 5S84 3 100 5" fill="none" stroke="${m.ink}" stroke-width="6" vector-effect="non-scaling-stroke" clip-path="inset(-20px ${100-d/n*100}% -20px 0)" />`:''}</svg>
+  <small>${d} of ${n} lessons passed</small><br><a class="all" href="#${m.id}-contents">Contents</a></div></section>`}).join('');
+ const cvs=[...main.querySelectorAll('canvas')],t0=performance.now();let raf,last=0;
+ const draw=now=>{if(!calm)raf=requestAnimationFrame(draw);if(!calm&&now-last<33)return;last=now;const t=calm?1.3:(now-t0)/1000;
+  cvs.forEach((cv,i)=>{const m=MOD[i],{c,w,h}=sized(cv);if(!w||!h)return;const wide=innerWidth>820,D=wide?innerWidth*.15:0,k=Math.min(wide?innerWidth/3/360:w/300,h/(wide?300:290)),u=calm?1:cl01((t-i*.75)/1.1);if(u<=0)return;
+   c.setTransform(c.getTransform().scale(k,k));c.translate(((i?D*.36:0)+w-(i<2?D*.64:0))/2/k+(i===1?(wide?12:-14):i?-14:-10),(h-(wide?34:i<2?44:26))/k);const pic=PICS[m.id](t),W=w/k/2+30;
+   pic.m=pic.m.filter(q=>q[0]>-W-60&&q[0]<W+60);paint(c,pic,t,{ink:m.ink,paper:m.bg,to:ease(u),ex:calm?1:cl01((t-i*.75-.7)/.9)})})};
+ raf=requestAnimationFrame(draw);const re=()=>calm&&requestAnimationFrame(draw);addEventListener('resize',re);document.fonts&&document.fonts.ready.then(re);stop=()=>{cancelAnimationFrame(raf);removeEventListener('resize',re);stop=()=>{}}}
+
+// ---------- pages of a course ----------
+function page(m,title){document.body.className='page';document.body.style.setProperty('--m',m.mark);document.title=title+' · Fall Term 2026 Review';
+ head.innerHTML=`<a href="#home" aria-label="Fall Term 2026 Review, first page"><img src="logo.png" width="341" height="322" alt="École Normale Supérieure"></a><a class="wide" href="#home">Fall Term 2026 Review</a><a href="#${m.id}-contents">${m.name}, contents</a>`;main.innerHTML=''}
+function contents(m){page(m,m.name);const s=st8(m.id),all=L(m.id),d=passed(m.id);main.append(el('h1','',m.name),el('p','',`${d} of ${all.length} lessons passed. A lesson opens when you have passed the one before it.`));
+ const ul=el('ol','list');all.forEach((l,i)=>{const ok=s.done[i],op=isOpen(m.id,i),b=`<span>${i+1}</span><span><b>${esc(l.title)}</b><i>${op?esc(l.goal):'Pass lesson '+i+' first.'}</i></span>${ok?TICK.replace('class="tick"','').replace('"right"','"passed"'):''}`;ul.append(el('li','',op?`<a href="#${m.id}-${i+1}">${b}</a>`:`<span class="l">${b}</span>`))});
+ const rv=S.open||d===all.length,b=`<span></span><span><b>Review test</b><i>${s.review?'Passed. See your badge.':rv?'The whole course in one test.':'Opens when all the lessons are passed.'}</i></span>${s.review?TICK.replace('class="tick"',''):''}`;ul.append(el('li','',rv?`<a href="#${m.id}-review">${b}</a>`:`<span class="l">${b}</span>`));main.append(ul)}
+
+function lesson(m,i){const l=L(m.id)[i],s=st8(m.id);if(!isOpen(m.id,i))return contents(m);page(m,l.title);s.last=i;
+ const N=l.ideas.length,steps=N+4,E1=N+1;if(s.max[i]==null)s.max[i]=0;let step=s.done[i]&&s.step[i]===steps-1?0:Math.min(s.step[i]||0,s.max[i]);save();
+ const cv=el('canvas');cv.id='road';cv.setAttribute('aria-hidden','true');const where=el('p','where'),body=el('div');main.append(cv,where,body);const pos=k=>k/(steps-1);
+ const R=road(cv,[[pos(E1),s.max[i]>E1],[pos(E1+1),s.max[i]>E1+1],[1,!!s.done[i]]]);
+ const show=(k,first)=>{step=k;s.step[i]=k;s.max[i]=Math.max(s.max[i],k);save();R.go(pos(k),first);body.innerHTML='';where.textContent=`Lesson ${i+1}, part ${k+1} of ${steps}`;
+  (k===0?warm:k<=N?idea:k<=N+1+1?drill:finish)(k);if(!first){scrollTo(0,0);const h=body.querySelector('h1,h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true});h.style.outline='none'}}};
+ const next=(k,text='Go on',on=true)=>{const r=el('div','row'),b=btn('go',text,()=>show(k+1));b.hidden=!on;r.append(b);if(k)r.append(btn('quiet','Back',()=>show(k-1)));body.append(r);return b};
+ const mood=ok=>R.mood(ok?'yes':'no',ok?1500:2600);
+ function warm(k){body.append(el('h1','',esc(l.title)),el('p','','Two questions first. You have not studied this yet, so just choose what seems right to you.'));let go;const b=ask(l.warm[1],{instant:1,done:ok=>{mood(ok);go.hidden=false}});const a=ask(l.warm[0],{instant:1,done:ok=>{mood(ok);b.box.hidden=false}});b.box.hidden=true;body.append(a.box,b.box);go=next(k,'Begin the lesson',s.max[i]>0)}
+ function more(d){const b=btn('quiet','Explain it another way',()=>{const x=el('div','more',`<p>${fmt(d.more)}</p>`);b.replaceWith(x)});return b}
+ function idea(k){const d=l.ideas[k-1];body.append(el('h2','',fmt(d.title)),el('div','',textOf(d)),more(d));let go;const q=ask(d.ask,{instant:1,done:ok=>{mood(ok);go.hidden=false}});body.append(q.box);go=next(k,k===N?'To the exercises':'Go on',s.max[i]>k)}
+ function drill(k){const n=k-N,x=l.ex[n-1];body.append(el('h2','',`Exercise ${n}. ${fmt(x.title)}`),el('p','',`Answer all five. You need four to ${n===1?'open the next exercise':'pass the lesson'}.`));
+  test(x.q,body,{pass:()=>{R.mark(n-1);R.mood('yes',4000);if(n===2){s.done[i]=1}s.max[i]=Math.max(s.max[i],k+1);save()},fail:()=>R.mood('no',5000),
+   after:(ok,sc,foot,wrong)=>{if(ok)foot.append(btn('go',n===1?'To exercise 2':'Finish the lesson',()=>show(k+1)));else{foot.before(el('p','','Would you like to see the explanation again?'));foot.append(btn('go','Yes, show me',()=>again(k,wrong)),btn('go','No, I will try again',()=>show(k)))}}});
+  const r=el('div','row');r.append(btn('quiet','Back to the lesson',()=>show(k===N+1?N:1)));body.append(r)}
+ function again(k,wrong){body.innerHTML='';const ids=[...new Set(wrong.map(q=>q.at))].sort();body.append(el('h1','','Once more, in other words'));ids.forEach(a=>{const d=l.ideas[a-1];body.append(el('h2','',fmt(d.title)),el('div','',textOf(d)),el('div','more',`<p>${fmt(d.more)}</p>`))});const r=el('div','row');r.append(btn('go','Try the exercise again',()=>show(k)));body.append(r);scrollTo(0,0)}
+ function finish(k){R.mark(2);R.mood('yes',5000);const last=i===L(m.id).length-1;body.append(el('h1','','You passed lesson '+(i+1)),el('h2','','Key terms'),el('dl','keys',l.key.map(([a,b])=>`<dt>${fmt(a)}</dt><dd>${fmt(b)}</dd>`).join('')));
+  const r=el('div','row'),a=el('a','go',last?'To the review test':`Lesson ${i+2}, ${esc(L(m.id)[i+1].title)}`);a.href='#'+m.id+(last?(passed(m.id)===L(m.id).length||S.open?'-review':'-contents'):'-'+(i+2));r.append(a,btn('quiet','Read this lesson again',()=>show(1)));body.append(r)}
+ show(step,true)}
+
+// A set of questions marked together. Four out of five (80%) are needed.
+function test(qs,into,o){const need=Math.ceil(qs.length*PASS-1e-9),msg=el('p','why');msg.setAttribute('role','status');const Q=mix(qs).map((q,j)=>ask(q,{n:j+1,change:()=>msg.textContent=''}));Q.forEach(a=>into.append(a.box));const foot=el('div','row');
+ const b=btn('go','Check my answers',()=>{const miss=Q.findIndex(a=>!a.given());if(miss>=0){msg.textContent=`Question ${miss+1} has no answer yet.`;return}const wrong=Q.filter(a=>!a.right()).map(a=>a.q),sc=qs.length-wrong.length,ok=sc>=need;Q.forEach(a=>a.mark(ok));b.remove();
+  const h=el('h2','',ok?`${sc} out of ${qs.length}. Passed.`:`${sc} out of ${qs.length}. You need ${need}.`);h.tabIndex=-1;h.style.outline='none';msg.before(h);msg.textContent=wrong.length?'Look above to see why '+(wrong.length>1?'some answers were':'one answer was')+' wrong.':'';ok?o.pass(sc):o.fail(sc);o.after(ok,sc,foot,wrong);h.focus({preventScroll:true});h.scrollIntoView({block:'center',behavior:calm?'auto':'smooth'})});
+ foot.append(b);into.append(msg,foot)}
+
+function review(m){const s=st8(m.id),all=L(m.id);if(!S.open&&passed(m.id)<all.length)return contents(m);if(s.review)return badge(m);page(m,'Review test');const qs=LESSONS[m.id].review,need=Math.ceil(qs.length*PASS-1e-9);
+ main.append(el('h1','','Review test'),el('p','',`${qs.length} questions from the whole of ${m.name}. You need ${need} for your badge.`));
+ test(qs,main,{pass:sc=>{s.review={score:sc,of:qs.length,date:new Date().toISOString().slice(0,10)};save()},fail:()=>{},after:(ok,sc,foot,wrong)=>{if(ok)foot.append(btn('go','See your badge',()=>{badge(m);scrollTo(0,0)}));else{const ids=[...new Set(wrong.map(q=>q.at))].sort((a,b)=>a-b);foot.before(el('p','','Would you like to read these lessons again first?'),el('ul','list',ids.map(a=>`<li><a href="#${m.id}-${a}"><span>${a}</span><b>${esc(all[a-1].title)}</b></a></li>`).join('')));foot.append(btn('go','No, I will try again',()=>{stop();review(m);scrollTo(0,0)}))}}})}
+function badge(m){page(m,'Your badge');const r=s=>`<path d="${s}" fill="none" stroke="#1b1a17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`,s=st8(m.id).review;
+ const pts=Array.from({length:97},(_,i)=>{const a=i/96*2*PI,q=132+7*sin(a*16)+1.5*sin(a*3);return[(200+q*cos(a)).toFixed(1),(150+q*sin(a)).toFixed(1)]});
+ const d=new Date(s.date+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}),nm=m.name.split(' ');
+ main.append(el('h1','','You have finished '+m.name));const b=el('div','badge',`<svg viewBox="0 0 400 400" role="img" aria-label="Badge: ${m.name} completed"><path d="M150 268C140 310 128 340 112 372L152 360 170 392C184 356 192 320 198 284M250 268C260 310 272 340 288 372L248 360 230 392C216 356 208 320 202 284" fill="${m.bg}" stroke="#1b1a17" stroke-width="3" stroke-linejoin="round"/><path d="M${pts.map(p=>p.join(' ')).join('L')}Z" fill="#fbf8f0" stroke="#1b1a17" stroke-width="3" stroke-linejoin="round"/>
+ <image href="logo.png" x="160" y="42" width="80" height="76"/>${nm.length>1?`<text x="200" y="158" font-size="33">${nm[0]}</text><text x="200" y="193" font-size="33">${nm.slice(1).join(' ')}</text>`:`<text x="200" y="180" font-size="40">${nm[0]}</text>`}<text id="who" x="200" y="222" font-size="19" font-style="italic"></text><text x="200" y="247" font-size="16">${s.score} out of ${s.of}</text></svg><p class="where">${d}</p>`);main.append(b);
+ const w=b.querySelector('#who'),i=el('input');i.id='nm';i.maxLength=26;i.value=S.name||'';i.autocomplete='name';const put=()=>{w.textContent=i.value;S.name=i.value;save()};i.oninput=put;put();const lb=el('label','','Your name on the badge');lb.htmlFor='nm';lb.style.display='block';main.append(lb,i);
+ const row=el('div','row'),a=el('a','go','To the first page');a.href='#home';row.append(a,btn('quiet','Take the test again',()=>{delete st8(m.id).review;save();review(m);scrollTo(0,0)}));main.append(row)}
+
+// ---------- addresses: #spoken, #spoken-3, #spoken-contents, #spoken-review ----------
+function route(){stop();const h=location.hash.slice(1);if(h==='teacher'||h==='student'){S.open=h==='teacher'?1:0;save();return home()}
+ const [id,x]=h.split('-'),m=MOD.find(q=>q.id===id);if(!m)return home();if(x==='contents')return contents(m);if(x==='review')return review(m);
+ if(x)return L(id)[x-1]?lesson(m,x-1):contents(m);const c=current(id);if(c<0)return st8(id).review?contents(m):review(m);lesson(m,c)}
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});route();
