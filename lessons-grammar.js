@@ -3688,5 +3688,438 @@
     "three"
    ]
   }
+ ],
+ "paras": [
+  {
+   "at": 4,
+   "title": "My uncle's shop",
+   "text": [
+    "My uncle has a shop near the port.",
+    {
+     "w": "The colour of the walls have changed",
+     "r": [
+      "The colour of the walls has changed",
+      "The colour of the walls had changed",
+      "The colour of the walls changed",
+      "The colours of the walls have changed"
+     ]
+    },
+    "three times, but the old sign is still there. Behind the counter there",
+    {
+     "w": "is",
+     "r": [
+      "are",
+      "were"
+     ]
+    },
+    "two chairs for his friends. He makes them tea, and it always tastes",
+    {
+     "w": "sweetly.",
+     "r": [
+      "sweet."
+     ]
+    },
+    "They sit under a",
+    {
+     "w": "wooden small",
+     "r": [
+      "small wooden",
+      "small, wooden"
+     ]
+    },
+    "clock and talk for hours. Yesterday they",
+    {
+     "w": "discussed about",
+     "r": [
+      "discussed",
+      "talked about",
+      "spoke about"
+     ]
+    },
+    "the price of fish until the shop closed."
+   ],
+   "why": [
+    [
+     1,
+     "The subject is *the colour*, and not *the walls*. One colour **has** changed."
+    ],
+    [
+     1,
+     "After *there*, the subject comes behind the verb. Two chairs **are** there."
+    ],
+    [
+     2,
+     "*Sweet* tells us about the tea, and not about the way of tasting. After *taste* we need an adjective."
+    ],
+    [
+     3,
+     "Size comes before material: a **small wooden** clock."
+    ],
+    [
+     4,
+     "*Discuss* takes its object at once, with no preposition: discuss **the price**."
+    ]
+   ]
+  },
+  {
+   "at": 5,
+   "title": "Learning to swim",
+   "text": [
+    "I learned to swim at the age of thirty. For years I was tired of",
+    {
+     "w": "watch",
+     "r": [
+      "watching"
+     ]
+    },
+    "my friends from the beach. The teacher was patient, and it was kind",
+    {
+     "w": "for",
+     "r": [
+      "of"
+     ]
+    },
+    "her to stay late with me. On the first day she",
+    {
+     "w": "made me to put",
+     "r": [
+      "made me put",
+      "asked me to put",
+      "told me to put",
+      "got me to put"
+     ]
+    },
+    "my whole head under the water. An old man",
+    {
+     "w": "sat on the wall called",
+     "r": [
+      "sitting on the wall called",
+      "seated on the wall called",
+      "who sat on the wall called",
+      "who was sitting on the wall called",
+      "sat on the wall and called"
+     ]
+    },
+    "out advice. \"You",
+    {
+     "w": "must to breathe",
+     "r": [
+      "must breathe",
+      "have to breathe",
+      "need to breathe",
+      "should breathe"
+     ]
+    },
+    "slowly,\" he said. He was right."
+   ],
+   "why": [
+    [
+     5,
+     "After a preposition the verb becomes a gerund: tired of **watching**."
+    ],
+    [
+     5,
+     "*She* was kind, so we say kind **of** her."
+    ],
+    [
+     5,
+     "After *make* and an object, the infinitive loses its *to*: she made me **put**."
+    ],
+    [
+     5,
+     "*Called* is the main verb of this sentence. The other verb only describes the man, so it becomes a participle: an old man **sitting** on the wall."
+    ],
+    [
+     5,
+     "After *must* the infinitive is bare: you must **breathe**."
+    ]
+   ]
+  },
+  {
+   "at": 6,
+   "title": "The last bus",
+   "text": [
+    "We left the cinema after midnight. The street was",
+    {
+     "w": "empty, we",
+     "r": [
+      "empty, and we",
+      "empty, so we",
+      "empty; we",
+      "empty: we",
+      "empty. We"
+     ]
+    },
+    "could hear the sea. Samir looked at his",
+    {
+     "w": "watch, and began",
+     "r": [
+      "watch and began",
+      "watch, and he began"
+     ]
+    },
+    "to run. The bus was still at the",
+    {
+     "w": "corner but",
+     "r": [
+      "corner, but",
+      "corner; but",
+      "corner. But"
+     ]
+    },
+    "the driver had already closed the door.",
+    {
+     "w": "Because we had no money for a taxi. We",
+     "r": [
+      "Because we had no money for a taxi, we",
+      "We had no money for a taxi, so we",
+      "We had no money for a taxi. We",
+      "We had no money for a taxi; we"
+     ]
+    },
+    "walked home along the beach. Samir did not complain, nor",
+    {
+     "w": "I did.",
+     "r": [
+      "did I."
+     ]
+    }
+   ],
+   "why": [
+    [
+     6,
+     "This is a comma splice. A comma alone cannot hold two sentences together. Add *and* or *so*, or use a semicolon or a full stop."
+    ],
+    [
+     6,
+     "*Began to run* has no subject of its own, so there is no comma before *and*."
+    ],
+    [
+     6,
+     "There is a complete sentence on each side of *but*, so it needs a comma."
+    ],
+    [
+     6,
+     "*Because we had no money for a taxi* is only half a sentence. Join it to the next one with a comma."
+    ],
+    [
+     6,
+     "*Nor* turns the next clause round, as a question does: nor **did I**."
+    ]
+   ]
+  },
+  {
+   "at": 7,
+   "title": "The new neighbour",
+   "text": [
+    "Nobody knows where",
+    {
+     "w": "does our new neighbour come",
+     "r": [
+      "our new neighbour comes",
+      "our new neighbour came"
+     ]
+    },
+    "from. The man",
+    {
+     "w": "which",
+     "r": [
+      "who",
+      "that"
+     ]
+    },
+    "carried her furniture said nothing. Her cat,",
+    {
+     "w": "that",
+     "r": [
+      "which",
+      "who"
+     ]
+    },
+    "has one white ear, sleeps on our wall every afternoon.",
+    {
+     "w": "Although she is old, but she",
+     "r": [
+      "Although she is old, she",
+      "She is old, but she"
+     ]
+    },
+    "climbs the stairs without a rest. When she",
+    {
+     "w": "smiles we",
+     "r": [
+      "smiles, we"
+     ]
+    },
+    "forget all our questions."
+   ],
+   "why": [
+    [
+     7,
+     "The question is now inside a noun clause, so the subject goes before the verb and *does* disappears."
+    ],
+    [
+     7,
+     "*Which* is for things. For a person we need **who** or **that**."
+    ],
+    [
+     7,
+     "We already know which cat. The clause is an extra piece between commas, and there we cannot use *that*."
+    ],
+    [
+     7,
+     "One hinge is enough. Keep *although* or *but*, and take the other one out."
+    ],
+    [
+     7,
+     "The adverb clause comes first, so a comma shows where the main clause begins."
+    ]
+   ]
+  },
+  {
+   "at": 9,
+   "title": "A day in the mountains",
+   "text": [
+    "We left the village at six.",
+    {
+     "w": "Walking up the path, a snake frightened us.",
+     "r": [
+      "Walking up the path, we were frightened by a snake.",
+      "Walking up the path, we saw a snake.",
+      "While we were walking up the path, a snake frightened us.",
+      "As we were walking up the path, a snake frightened us.",
+      "When we were walking up the path, a snake frightened us.",
+      "While we walked up the path, a snake frightened us.",
+      "As we walked up the path, a snake frightened us."
+     ]
+    },
+    "The last part was",
+    {
+     "w": "steep, however, we",
+     "r": [
+      "steep; however, we",
+      "steep. However, we",
+      "steep, but we"
+     ]
+    },
+    "reached the top before noon. The bread",
+    {
+     "w": "baking",
+     "r": [
+      "baked",
+      "that was baked",
+      "which was baked",
+      "that had been baked",
+      "which had been baked"
+     ]
+    },
+    "by my aunt was still warm. We spent two hours resting, eating and",
+    {
+     "w": "to swim",
+     "r": [
+      "swimming"
+     ]
+    },
+    "in the lake.",
+    {
+     "w": "Having finish",
+     "r": [
+      "Having finished",
+      "After finishing",
+      "After we finished",
+      "After we had finished",
+      "When we had finished",
+      "When we finished"
+     ]
+    },
+    "the last orange, we walked home."
+   ],
+   "why": [
+    [
+     9,
+     "Who was walking? In this sentence it is the snake. Give the first part its own subject: *While **we were** walking up the path*."
+    ],
+    [
+     8,
+     "*However* is an adverb and cannot join two sentences. It needs a strong mark before it: steep**;** however, we…"
+    ],
+    [
+     9,
+     "The bread did not bake anything. It *was baked*, so we need the past participle: the bread **baked** by my aunt."
+    ],
+    [
+     9,
+     "The pieces of a list should match: resting, eating and **swimming**."
+    ],
+    [
+     9,
+     "After *having* comes the past participle: having **finished**."
+    ]
+   ]
+  },
+  {
+   "at": 10,
+   "title": "My grandmother's kitchen",
+   "text": [
+    "My",
+    {
+     "w": "grandmothers",
+     "r": [
+      "grandmother's"
+     ]
+    },
+    "kitchen is the warmest room in the house.",
+    {
+     "w": "The woman who taught her to cook, was",
+     "r": [
+      "The woman who taught her to cook was",
+      "The woman, who taught her to cook, was"
+     ]
+    },
+    "a neighbour from Chefchaouen. For a good meal she needs only three",
+    {
+     "w": "things,",
+     "r": [
+      "things:"
+     ]
+    },
+    "time, salt and patience. Even the cat knows",
+    {
+     "w": "it's",
+     "r": [
+      "its"
+     ]
+    },
+    "place under the table. When we arrive, my grandmother says to my brother, \"Sit",
+    {
+     "w": "down Adam.\"",
+     "r": [
+      "down, Adam.\""
+     ]
+    }
+   ],
+   "why": [
+    [
+     10,
+     "The kitchen belongs to one grandmother: my **grandmother's** kitchen."
+    ],
+    [
+     10,
+     "One comma may not stand between the subject and its verb."
+    ],
+    [
+     10,
+     "The three things come next, and what stands before them is complete. A colon says *here it is*."
+    ],
+    [
+     10,
+     "*It's* means *it is* or *it has*. The owner is **its**, with no apostrophe, like *his*."
+    ],
+    [
+     10,
+     "A name that we call has a comma before it: sit down**,** Adam."
+    ]
+   ]
+  }
  ]
 };
