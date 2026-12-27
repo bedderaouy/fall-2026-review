@@ -18,6 +18,8 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const fmt=s=>esc(s).replace(/(^|[\s(\[*:;,“])(\/(?=[^\s\/])[^\/\n]{1,70}?\/)(?![a-z])/g,'$1<span class="ipa">$2</span>')
  .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*([^*]+)\*/g,'<em>$1</em>').replace(/~([^~]+)~/g,'<s>$1</s>').replace(/_{3,}/g,'<span class="gap" role="img" aria-label="blank"></span>').replace(/<\/span>(?=[<\w])/g,m=>m);
 const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+// A new order every time: the first question changes, and the right answer never stays in the same place twice running.
+const was=new WeakMap(),remix=(o,a,first)=>{let m,n=0,at;do{m=mix(a);at=first?a.indexOf(m[0]):m.indexOf(a[0])}while(a.length>1&&at===was.get(o)&&n++<60);was.set(o,at);return m};
 const el=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e};
 const btn=(cls,text,fn)=>{const b=el('button',cls,text);b.type='button';b.onclick=fn;return b};
 const TICK='<svg class="tick" viewBox="0 0 26 26" role="img" aria-label="right"><path d="M3 14C6 16 8 19 10 22 13 14 17 8 24 3" fill="none" stroke="#1b1a17" stroke-width="2.6" stroke-linecap="round"/></svg>';
@@ -31,10 +33,10 @@ const plain=s=>s.toLowerCase().replace(/[’‘`]/g,"'").replace(/[.,;:!?"“”
 
 // ---------- one question ----------
 // instant: the answer is marked at once. Otherwise the exercise marks all its questions together.
-function ask(q,o={}){const box=el('fieldset','q'),why=el('p','why');why.setAttribute('role','status');box.append(el('legend','',(o.n?o.n+'. ':'')+fmt(q.q)));let val=null;const api={box,q,given:()=>val!==null,right:()=>false};
+function ask(q,o={}){const box=el('fieldset','q'),why=el('p','why');why.setAttribute('role','status');if(o.tag)box.append(el('p','where',o.tag));box.append(el('legend','',(o.n?o.n+'. ':'')+fmt(q.q)));let val=null;const api={box,q,given:()=>val!==null,right:()=>false};
  const verdict=(ok,show)=>{why.innerHTML=(ok?'<b>Right.</b> ':'<b class="n">Not quite.</b> ')+fmt(q.why)+(show||'')};
  if(q.k==='?'){const list=el('div','opts');box.append(list);api.right=()=>val===q.a[0];
-  mix(q.a).forEach(a=>{const b=btn('',fmt(a),()=>{val=a;list.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));if(o.instant)api.mark(true);o.change&&o.change()});b.setAttribute('aria-pressed',false);b.v=a;list.append(b)});
+  remix(q,q.a).forEach(a=>{const b=btn('',fmt(a),()=>{val=a;list.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));if(o.instant)api.mark(true);o.change&&o.change()});b.setAttribute('aria-pressed',false);b.v=a;list.append(b)});
   api.mark=tell=>{const ok=api.right();list.querySelectorAll('button').forEach(b=>{b.disabled=true;b.setAttribute('aria-pressed',false);if(b.v===val&&!ok)b.classList.add('no');else if(b.v===q.a[0]&&(ok||tell))b.insertAdjacentHTML('beforeend',TICK);else b.classList.add('dim')});verdict(ok);o.done&&o.done(ok)}}
  if(q.k==='t'){const i=el('input');i.setAttribute('aria-label','Your answer');i.autocomplete='off';i.spellcheck=false;i.autocapitalize='off';i.oninput=()=>{val=i.value.trim()?i.value:null;o.change&&o.change()};box.append(i);api.right=()=>val!==null&&q.a.some(a=>plain(a)===plain(val));
   api.mark=()=>{const ok=api.right();i.disabled=true;i.classList.toggle('no',!ok);verdict(ok)}}
@@ -80,6 +82,7 @@ function page(m,title){document.body.className='page';for(const [k,v] of [['--m'
  head.innerHTML=`<a href="#home" aria-label="Fall Term 2026 Review, first page"><img src="logo.png" width="341" height="322" alt="École Normale Supérieure"></a><a class="wide" href="#home">Fall Term 2026 Review</a><a href="#${m.id}-contents">${m.name}, contents</a>`;main.innerHTML=''}
 function contents(m){page(m,m.name);const s=st8(m.id),all=L(m.id),d=passed(m.id);main.append(el('h1','',m.name),el('p','',`${d} of ${all.length} lessons passed. A lesson opens when you have passed the one before it.`));
  const ul=el('ol','list');all.forEach((l,i)=>{const ok=s.done[i],op=isOpen(m.id,i),b=`<span>${i+1}</span><span><b>${esc(l.title)}</b><i>${op?esc(l.goal):'Pass lesson '+i+' first.'}</i></span>${ok?TICK.replace('class="tick"','').replace('"right"','"passed"'):''}`;ul.append(el('li','',op?`<a href="#${m.id}-${i+1}">${b}</a>`:`<span class="l">${b}</span>`))});
+ const cm=canMix(m.id),mp=`<span></span><span><b>Mixed practice</b><i>${cm?'Ten questions from the lessons you have passed.':'Opens when you have passed two lessons.'}</i></span>`;ul.append(el('li','',cm?`<a href="#${m.id}-practice">${mp}</a>`:`<span class="l">${mp}</span>`));
  const rv=S.open||d===all.length,b=`<span></span><span><b>Review test</b><i>${s.review?'Passed. See your badge.':rv?'The whole course in one test.':'Opens when all the lessons are passed.'}</i></span>${s.review?TICK.replace('class="tick"',''):''}`;ul.append(el('li','',rv?`<a href="#${m.id}-review">${b}</a>`:`<span class="l">${b}</span>`));main.append(ul)}
 
 function lesson(m,i){const l=L(m.id)[i],s=st8(m.id);if(!isOpen(m.id,i))return contents(m);page(m,l.title);s.last=i;
@@ -95,18 +98,33 @@ function lesson(m,i){const l=L(m.id)[i],s=st8(m.id);if(!isOpen(m.id,i))return co
  function idea(k){const d=l.ideas[k-1];body.append(el('h2','',fmt(d.title)),el('div','',textOf(d)),more(d));let go;const q=ask(d.ask,{instant:1,done:ok=>{mood(ok);go.hidden=false}});body.append(q.box);go=next(k,k===N?'To the exercises':'Go on',s.max[i]>k)}
  function drill(k){const n=k-N,x=l.ex[n-1];body.append(el('h2','',`Exercise ${n}. ${fmt(x.title)}`),el('p','',`Answer all five. You need four to ${n===1?'open the next exercise':'pass the lesson'}.`));
   test(x.q,body,{pass:()=>{R.mark(n-1);R.mood('yes',4000);if(n===2){s.done[i]=1}s.max[i]=Math.max(s.max[i],k+1);save()},fail:()=>R.mood('no',5000),
-   after:(ok,sc,foot,wrong)=>{if(ok)foot.append(btn('go',n===1?'To exercise 2':'Finish the lesson',()=>show(k+1)));else{foot.before(el('p','','Would you like to see the explanation again?'));foot.append(btn('go','Yes, show me',()=>again(k,wrong)),btn('go','No, I will try again',()=>show(k)))}}});
+   after:(ok,sc,foot,wrong)=>{missed(m.id,wrong);if(ok)foot.append(btn('go',n===1?'To exercise 2':'Finish the lesson',()=>show(k+1)));else{foot.before(el('p','','Would you like to see the explanation again?'));foot.append(btn('go','Yes, show me',()=>again(k,wrong)),btn('go','No, I will try again',()=>show(k)))}}});
   const r=el('div','row');r.append(btn('quiet','Back to the lesson',()=>show(k===N+1?N:1)));body.append(r)}
  function again(k,wrong){body.innerHTML='';const ids=[...new Set(wrong.map(q=>q.at))].sort();body.append(el('h1','','Once more, in other words'));ids.forEach(a=>{const d=l.ideas[a-1];body.append(el('h2','',fmt(d.title)),el('div','',textOf(d)),el('div','more',`<p>${fmt(d.more)}</p>`))});const r=el('div','row');r.append(btn('go','Try the exercise again',()=>show(k)));body.append(r);scrollTo(0,0)}
  function finish(k){R.mark(2);R.mood('yes',5000);const last=i===L(m.id).length-1;body.append(el('h1','','You passed lesson '+(i+1)),el('h2','','Key terms'),el('dl','keys',l.key.map(([a,b])=>`<dt>${fmt(a)}</dt><dd>${fmt(b)}</dd>`).join('')));
-  const r=el('div','row'),a=el('a','go',last?'To the review test':`Lesson ${i+2}, ${esc(L(m.id)[i+1].title)}`);a.href='#'+m.id+(last?(passed(m.id)===L(m.id).length||S.open?'-review':'-contents'):'-'+(i+2));r.append(a,btn('quiet','Read this lesson again',()=>show(1)));body.append(r)}
+  const r=el('div','row'),a=el('a','go',last?'To the review test':`Lesson ${i+2}, ${esc(L(m.id)[i+1].title)}`);a.href='#'+m.id+(last?(passed(m.id)===L(m.id).length||S.open?'-review':'-contents'):'-'+(i+2));r.append(a,btn('quiet','Read this lesson again',()=>show(1)));body.append(r);if(canMix(m.id))body.append(el('p','',`Before you go on, you can also do ten questions from all the lessons you have passed: <a href="#${m.id}-practice">mixed practice</a>.`))}
  show(step,true)}
 
 // A set of questions marked together. Four out of five (80%) are needed.
-function test(qs,into,o){const need=Math.ceil(qs.length*PASS-1e-9),msg=el('p','why');msg.setAttribute('role','status');const Q=mix(qs).map((q,j)=>ask(q,{n:j+1,change:()=>msg.textContent=''}));Q.forEach(a=>into.append(a.box));const foot=el('div','row');
- const b=btn('go','Check my answers',()=>{const miss=Q.findIndex(a=>!a.given());if(miss>=0){msg.textContent=`Question ${miss+1} has no answer yet.`;return}const wrong=Q.filter(a=>!a.right()).map(a=>a.q),sc=qs.length-wrong.length,ok=sc>=need;Q.forEach(a=>a.mark(ok));b.remove();
-  const h=el('h2','',ok?`${sc} out of ${qs.length}. Passed.`:`${sc} out of ${qs.length}. You need ${need}.`);h.tabIndex=-1;h.style.outline='none';msg.before(h);msg.textContent=wrong.length?'Look above to see why '+(wrong.length>1?'some answers were':'one answer was')+' wrong.':'';ok?o.pass(sc):o.fail(sc);o.after(ok,sc,foot,wrong);h.focus({preventScroll:true});h.scrollIntoView({block:'center',behavior:calm?'auto':'smooth'})});
+function test(qs,into,o){const need=Math.ceil(qs.length*PASS-1e-9),msg=el('p','why');msg.setAttribute('role','status');const Q=remix(qs,qs,1).map((q,j)=>ask(q,{n:j+1,tag:o.tag&&o.tag(q),change:()=>msg.textContent=''}));Q.forEach(a=>into.append(a.box));const foot=el('div','row');
+ const b=btn('go','Check my answers',()=>{const miss=Q.findIndex(a=>!a.given());if(miss>=0){msg.textContent=`Question ${miss+1} has no answer yet.`;return}const wrong=Q.filter(a=>!a.right()).map(a=>a.q),sc=qs.length-wrong.length,ok=sc>=need;Q.forEach(a=>a.mark(ok||o.free));b.remove();
+  const h=el('h2','',o.free?`${sc} out of ${qs.length}`:ok?`${sc} out of ${qs.length}. Passed.`:`${sc} out of ${qs.length}. You need ${need}.`);h.tabIndex=-1;h.style.outline='none';msg.before(h);msg.textContent=wrong.length?'Look above to see why '+(wrong.length>1?'some answers were':'one answer was')+' wrong.':'';ok?o.pass(sc):o.fail(sc);o.after(ok,sc,foot,wrong);h.focus({preventScroll:true});h.scrollIntoView({block:'center',behavior:calm?'auto':'smooth'})});
  foot.append(b);into.append(msg,foot)}
+
+// ---------- mixed practice: ten questions from the lessons already passed. Questions missed before come back first ----------
+const canMix=id=>!!S.open||passed(id)>1;
+const BANK={},bank=id=>BANK[id]=BANK[id]||L(id).flatMap((l,i)=>[...l.ideas.map((d,j)=>({q:d.ask,i,key:i+'.a'+j,t:''})),...l.ex.flatMap((e,x)=>e.q.map((q,j)=>({q,i,key:i+'.'+x+j,t:e.title})))]);
+const missed=(id,qs)=>{const s=st8(id);s.miss=s.miss||{};bank(id).forEach(b=>{if(qs.includes(b.q))s.miss[b.key]=1});save()};
+const used=new Set();
+function pick(id){const s=st8(id),ms=s.miss||{},from=bank(id).filter(b=>S.open||s.done[b.i]),out=mix(from.filter(b=>ms[b.key])).slice(0,5),by={};
+ let rest=from.filter(b=>!out.includes(b)&&!used.has(b));if(rest.length<10){from.forEach(b=>used.delete(b));rest=from.filter(b=>!out.includes(b))}
+ mix(rest).forEach(b=>(by[b.i]=by[b.i]||[]).push(b));while(out.length<10&&Object.keys(by).length)for(const k of mix(Object.keys(by))){if(out.length>9)break;out.push(by[k].pop());if(!by[k].length)delete by[k]}
+ out.forEach(b=>used.add(b));return out}
+function practice(m){if(!canMix(m.id))return contents(m);page(m,'Mixed practice');const s=st8(m.id),set=pick(m.id),of=q=>set.find(b=>b.q===q);
+ main.append(el('h1','','Mixed practice'),el('p','','Ten questions from the lessons you have passed. There is no pass mark. A question you miss will come back another time.'));
+ test(set.map(b=>b.q),main,{free:1,tag:q=>{const b=of(q);return `Lesson ${b.i+1}${b.t?'. '+fmt(b.t):''}`},pass:()=>{},fail:()=>{},after:(ok,sc,foot,wrong)=>{s.miss=s.miss||{};set.forEach(b=>{if(wrong.includes(b.q))s.miss[b.key]=1;else delete s.miss[b.key]});save();
+  const ids=[...new Set(wrong.map(q=>of(q).i))].sort((a,b)=>a-b);if(ids.length)foot.before(el('p','','You may want to read these lessons again:'),el('ul','list',ids.map(a=>`<li><a href="#${m.id}-${a+1}"><span>${a+1}</span><b>${esc(L(m.id)[a].title)}</b></a></li>`).join('')));
+  const a=el('a','quiet','Contents');a.href=`#${m.id}-contents`;foot.append(btn('go','Ten more questions',()=>{practice(m);scrollTo(0,0)}),a)}})}
 
 function review(m){const s=st8(m.id),all=L(m.id);if(!S.open&&passed(m.id)<all.length)return contents(m);if(s.review)return badge(m);page(m,'Review test');const qs=LESSONS[m.id].review,need=Math.ceil(qs.length*PASS-1e-9);
  main.append(el('h1','','Review test'),el('p','',`${qs.length} questions from the whole of ${m.name}. You need ${need} for your badge.`));
@@ -121,6 +139,6 @@ function badge(m){page(m,'Your badge');const r=s=>`<path d="${s}" fill="none" st
 
 // ---------- addresses: #spoken, #spoken-3, #spoken-contents, #spoken-review ----------
 function route(){stop();const h=location.hash.slice(1);if(h==='teacher'||h==='student'){S.open=h==='teacher'?1:0;save();return home()}
- const [id,x]=h.split('-'),m=MOD.find(q=>q.id===id);if(!m)return home();if(x==='contents')return contents(m);if(x==='review')return review(m);
+ const [id,x]=h.split('-'),m=MOD.find(q=>q.id===id);if(!m)return home();if(x==='contents')return contents(m);if(x==='review')return review(m);if(x==='practice')return practice(m);
  if(x)return L(id)[x-1]?lesson(m,x-1):contents(m);const c=current(id);if(c<0)return st8(id).review?contents(m):review(m);lesson(m,c)}
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});route();
