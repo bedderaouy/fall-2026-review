@@ -38,12 +38,35 @@ function ask(q,o={}){const box=el('fieldset','q'),why=el('p','why');why.setAttri
  if(q.k==='?'){const list=el('div','opts');box.append(list);api.right=()=>val===q.a[0];
   remix(q,q.a).forEach(a=>{const b=btn('',fmt(a),()=>{val=a;list.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));if(o.instant)api.mark(true);o.change&&o.change()});b.setAttribute('aria-pressed',false);b.v=a;list.append(b)});
   api.mark=tell=>{const ok=api.right();list.querySelectorAll('button').forEach(b=>{b.disabled=true;b.setAttribute('aria-pressed',false);if(b.v===val&&!ok)b.classList.add('no');else if(b.v===q.a[0]&&(ok||tell))b.insertAdjacentHTML('beforeend',TICK);else b.classList.add('dim')});verdict(ok);o.done&&o.done(ok)}}
- if(q.k==='t'){const i=el('input');i.setAttribute('aria-label','Your answer');i.autocomplete='off';i.spellcheck=false;i.autocapitalize='off';i.oninput=()=>{val=i.value.trim()?i.value:null;o.change&&o.change()};box.append(i);api.right=()=>val!==null&&q.a.some(a=>plain(a)===plain(val));
-  api.mark=()=>{const ok=api.right();i.disabled=true;i.classList.toggle('no',!ok);verdict(ok)}}
+ if('twi'.includes(q.k)){const ipa=q.k==='i',i=el('input',ipa?'ipa':'');i.setAttribute('aria-label',ipa?'Your answer in phonetic symbols':'Your answer');i.autocomplete='off';i.spellcheck=false;i.autocapitalize='off';i.setAttribute('autocorrect','off');i.oninput=()=>{val=i.value.trim()?i.value:null;o.change&&o.change()};box.append(i);
+  const same={t:plain,w:marks,i:sounds}[q.k];api.right=()=>val!==null&&q.a.some(a=>same(a)===same(val));
+  if(ipa){i.inputMode='none';i.placeholder='Tap here for the symbols';i.onfocus=()=>keys(i);i.onclick=()=>keys(i)}else i.onfocus=()=>KEYS&&KEYS.remove();
+  if(o.instant)i.onkeydown=e=>{if(e.key==='Enter'&&val!==null)api.mark(true)};
+  api.mark=tell=>{const ok=api.right();if(KEYS&&KEYS.at===i)KEYS.remove();i.disabled=true;i.classList.toggle('no',!ok);const near=q.k==='w'&&!ok&&val!==null&&q.a.some(a=>plain(a)===plain(val))?' <em>The words are right. Look at the punctuation.</em>':ipa&&!ok?start(val,q.a):'';
+   verdict(ok,near+(!ok&&tell?' <em>Answer:</em> '+(ipa?`<span class="ipa">/${q.a[0]}/</span>`:esc(q.a[0])):''));o.done&&o.done(ok)}}
+ if(q.k==='m'){const row=el('div','tap'),on=new Set;box.append(row);q.a.forEach((w,j)=>{const b=btn('',fmt(w),()=>{on.has(j)?on.delete(j):on.add(j);b.setAttribute('aria-pressed',on.has(j));val=on.size?on:null;o.change&&o.change()});b.setAttribute('aria-pressed',false);row.append(b)});
+  api.right=()=>on.size===q.r.length&&q.r.every(j=>on.has(j));
+  api.mark=tell=>{const ok=api.right();[...row.children].forEach((b,j)=>{b.disabled=true;if(on.has(j)&&!q.r.includes(j)&&tell)b.classList.add('no');if(tell||ok)b.setAttribute('aria-pressed',q.r.includes(j))});row.classList.toggle('miss',!ok&&!tell);verdict(ok);o.done&&o.done(ok)}}
  if(q.k==='o'){const row=el('div','ord'),pool=el('div','pool');box.append(el('p','quiet','Tap the pieces in order. Tap one again to take it back.'),row,pool);box.children[1].style.textDecoration='none';let put=[],rest=mix(q.a.map((s,i)=>[s,i]));if(rest.every((x,i)=>x[1]===i))rest.reverse();
   const draw=()=>{row.innerHTML='';pool.innerHTML='';put.forEach(x=>row.append(btn('',fmt(x[0]),()=>{put=put.filter(y=>y!==x);rest.push(x);draw()})));rest.forEach(x=>pool.append(btn('',fmt(x[0]),()=>{rest=rest.filter(y=>y!==x);put.push(x);draw()})));val=rest.length?null:put;o.change&&o.change()};draw();
-  api.right=()=>val&&val.every((x,i)=>x[0]===q.a[i]);api.mark=()=>{const ok=api.right();row.querySelectorAll('button').forEach(b=>b.disabled=true);row.classList.toggle('no',!ok);verdict(ok,ok?'':' <em>Compare:</em> '+q.a.map(fmt).join(', ')+'.')}}
+  api.right=()=>val&&val.every((x,i)=>x[0]===q.a[i]);api.mark=()=>{const ok=api.right();row.querySelectorAll('button').forEach(b=>b.disabled=true);row.classList.toggle('no',!ok);verdict(ok,ok?'':' <em>Compare:</em> '+q.a.map(fmt).join(', ')+'.');o.done&&o.done(ok)}}
+ if(o.instant&&q.k!=='?'){const c=btn('go','Check',()=>{if(val===null)return why.textContent=q.k==='o'?'Use all the pieces first.':'Give an answer first.';api.mark(true)}),mk=api.mark;api.mark=t=>{c.remove();mk(t)};const r=el('div','row');r.append(c);box.append(r)}
  box.append(why);return api}
+
+// ---------- written answers ----------
+// Punctuation counts here; capitals, kinds of quotation mark and the last full stop do not.
+const marks=s=>s.toLowerCase().replace(/[’‘`]/g,"'").replace(/[“”]/g,'"').replace(/\s+/g,' ').replace(/ ([,;:.!?])/g,'$1').trim().replace(/\.$/,'').replace(/\.(['"])$/,'$1');
+// Slashes, stress marks and dots are optional in a transcription.
+const sounds=s=>s.toLowerCase().replace(/[\/\[\]ˈˌ'’.\s‿()\u0329]/g,'').replace(/:/g,'ː').replace(/g/g,'ɡ').replace(/ɹ/g,'r').replace(/ɛ/g,'e');
+const SOUND=/tʃ|dʒ|eɪ|aɪ|ɔɪ|əʊ|aʊ|ɪə|eə|ʊə|.ː|./gu,split=s=>s.match(SOUND)||[];
+const start=(val,a)=>{if(val===null)return '';const v=split(sounds(val)),n=Math.max(...a.map(x=>{const t=split(x);let k=0;while(k<v.length&&k<t.length&&v[k]===t[k])k++;return k}));return n?` <em>${n===1?'The first sound is':`The first ${n} sounds are`} right.</em>`:''};
+// The keyboard of symbols appears under the answer that the student is writing.
+let KEYS=null;const SYM=['p b t d k ɡ f v θ ð s z ʃ ʒ tʃ dʒ h m n ŋ l r w j','iː ɪ e æ ʌ ə ɜː ɑː ɒ ɔː ʊ uː','eɪ aɪ ɔɪ əʊ aʊ ɪə eə ʊə'];
+const NAME={'ɡ':'g','θ':'th, as in thin','ð':'th, as in this','ʃ':'sh','ʒ':'the middle of vision','tʃ':'ch','dʒ':'j, as in juice','ŋ':'ng','j':'y, as in yes','iː':'as in see','ɪ':'as in sit','e':'as in ten','æ':'as in cat','ʌ':'as in cup','ə':'schwa','ɜː':'as in girl','ɑː':'as in car','ɒ':'as in dog','ɔː':'as in door','ʊ':'as in good','uː':'as in food','eɪ':'as in day','aɪ':'as in my','ɔɪ':'as in boy','əʊ':'as in go','aʊ':'as in now','ɪə':'as in near','eə':'as in hair','ʊə':'as in tour'};
+function keys(i){if(i.disabled)return;if(!KEYS){KEYS=el('div','keyb');KEYS.setAttribute('role','group');KEYS.setAttribute('aria-label','Phonetic symbols');
+  const put=t=>{const i=KEYS.at,a=i.selectionStart??i.value.length,b=i.selectionEnd??a;if(t===null){let from=a;if(a===b&&a){const p=split(i.value.slice(0,a));from=a-(p.pop()||'').length}i.setRangeText('',from,b,'end')}else i.setRangeText(t,a,b,'end');i.oninput()};
+  SYM.forEach(line=>{const d=el('div');line.split(' ').forEach(s=>{const b=btn('ipa',s,()=>put(s));if(NAME[s]){b.title=NAME[s];b.setAttribute('aria-label',s+', '+NAME[s])}d.append(b)});KEYS.append(d)});KEYS.lastChild.append(btn('del','Delete',()=>put(null)));KEYS.onpointerdown=e=>e.preventDefault();KEYS.onmousedown=e=>e.preventDefault()}
+ KEYS.at=i;if(i.nextSibling!==KEYS)i.after(KEYS)}
 
 // ---------- the student's small figure on the line at the top of a lesson ----------
 let stop=()=>{};
@@ -113,12 +136,14 @@ function test(qs,into,o){const need=Math.ceil(qs.length*PASS-1e-9),msg=el('p','w
 
 // ---------- mixed practice: ten questions from the lessons already passed. Questions missed before come back first ----------
 const canMix=id=>!!S.open||passed(id)>1;
-const BANK={},bank=id=>BANK[id]=BANK[id]||L(id).flatMap((l,i)=>[...l.ideas.map((d,j)=>({q:d.ask,i,key:i+'.a'+j,t:''})),...l.ex.flatMap((e,x)=>e.q.map((q,j)=>({q,i,key:i+'.'+x+j,t:e.title})))]);
+const BANK={},bank=id=>BANK[id]=BANK[id]||L(id).flatMap((l,i)=>[...l.ideas.map((d,j)=>({q:d.ask,i,key:i+'.a'+j,t:''})),...l.ex.flatMap((e,x)=>e.q.map((q,j)=>({q,i,key:i+'.'+x+j,t:e.title})))]).concat((LESSONS[id].extra||[]).map((q,j)=>({q:{...q,q:'Transcribe '+q.q+'.'},i:q.at-1,key:'x'+j,t:'',x:1})));
 const missed=(id,qs)=>{const s=st8(id);s.miss=s.miss||{};bank(id).forEach(b=>{if(qs.includes(b.q))s.miss[b.key]=1});save()};
 const used=new Set();
 function pick(id){const s=st8(id),ms=s.miss||{},from=bank(id).filter(b=>S.open||s.done[b.i]),out=mix(from.filter(b=>ms[b.key])).slice(0,5),by={};
  let rest=from.filter(b=>!out.includes(b)&&!used.has(b));if(rest.length<10){from.forEach(b=>used.delete(b));rest=from.filter(b=>!out.includes(b))}
- mix(rest).forEach(b=>(by[b.i]=by[b.i]||[]).push(b));while(out.length<10&&Object.keys(by).length)for(const k of mix(Object.keys(by))){if(out.length>9)break;out.push(by[k].pop());if(!by[k].length)delete by[k]}
+ out.push(...mix(rest.filter(b=>b.x)).slice(0,3));rest=rest.filter(b=>!b.x); // three words to transcribe, when the student has reached them
+ const w=new Map(rest.map(b=>[b,Math.random()+(b.q.k==='?'?0:.6)]));rest.sort((a,b)=>w.get(a)-w.get(b)).forEach(b=>(by[b.i]=by[b.i]||[]).push(b)); // written answers come up more often than choices
+ while(out.length<10&&Object.keys(by).length)for(const k of mix(Object.keys(by))){if(out.length>9)break;out.push(by[k].pop());if(!by[k].length)delete by[k]}
  out.forEach(b=>used.add(b));return out}
 function practice(m){if(!canMix(m.id))return contents(m);page(m,'Mixed practice');const s=st8(m.id),set=pick(m.id),of=q=>set.find(b=>b.q===q);
  main.append(el('h1','','Mixed practice'),el('p','','Ten questions from the lessons you have passed. There is no pass mark. A question you miss will come back another time.'));

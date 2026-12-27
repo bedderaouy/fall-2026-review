@@ -45,14 +45,24 @@
       ]
      ],
      "ask": {
-      "k": "?",
-      "q": "What is the complete subject of *The price of the tickets surprised us*?",
+      "k": "m",
+      "q": "Tap every word of the subject.",
       "why": "*It surprised us.* The pronoun *it* replaces *the price of the tickets*, all of it.",
       "a": [
-       "The price of the tickets",
-       "The price",
-       "The tickets",
-       "us"
+       "The",
+       "price",
+       "of",
+       "the",
+       "tickets",
+       "surprised",
+       "us."
+      ],
+      "r": [
+       0,
+       1,
+       2,
+       3,
+       4
       ]
      },
      "more": "Read the sentence as a news report. First the reporter says *who or what the news is about*. Then comes *the news*. Everything in the first part is the subject, even if it is ten words long. Try the pronoun test: if *he, she, it* or *they* can take the place of the whole group, you have found all of it."
@@ -90,14 +100,22 @@
       ]
      ],
      "ask": {
-      "k": "?",
-      "q": "Find the subject: *On the roof sat three white cats.*",
+      "k": "m",
+      "q": "Tap every word of the subject.",
       "why": "Who sat? Three white cats. The sentence is in inverted order.",
       "a": [
-       "three white cats",
-       "the roof",
-       "On the roof",
-       "sat"
+       "On",
+       "the",
+       "roof",
+       "sat",
+       "three",
+       "white",
+       "cats."
+      ],
+      "r": [
+       4,
+       5,
+       6
       ]
      },
      "more": "Do not look for the subject. Look for the verb first, and then ask *who or what* + the verb. *Sat?* The cats sat. *Takes time?* Learning to drive takes time. The answer is the subject, wherever it stands. Two special cases: with *there is/are* look to the right, and in a command supply *you*."
@@ -159,12 +177,11 @@
       ]
      ],
      "ask": {
-      "k": "?",
-      "q": "The colour of the walls ___ terrible.",
+      "k": "t",
+      "q": "Write *be* in the present: The colour of the walls ___ terrible.",
       "why": "The head is *colour*. The walls only stand nearer.",
       "a": [
-       "is",
-       "are"
+       "is"
       ]
      },
      "more": "Cross out everything that begins with *of, in, with, along with, as well as*. *The list ~of names~ is long.* What is left shows the head and the verb side by side, and the choice becomes easy."
@@ -172,117 +189,101 @@
    ],
    "ex": [
     {
-     "title": "Find the subject",
+     "title": "Write the complete subject",
      "q": [
       {
-       "k": "?",
+       "k": "t",
        "q": "*Under the bridge flows a green river.*",
        "why": "What flows? The river.",
        "at": 2,
        "a": [
-        "a green river",
-        "the bridge",
-        "Under the bridge"
+        "a green river"
        ]
       },
       {
-       "k": "?",
+       "k": "t",
        "q": "*Waking up early helps me.*",
        "why": "The subject is an activity.",
        "at": 2,
        "a": [
-        "Waking up early",
-        "early",
-        "me"
+        "waking up early"
        ]
       },
       {
-       "k": "?",
+       "k": "t",
        "q": "*There was a strange noise in the kitchen.*",
        "why": "*There* only fills the place of the subject.",
        "at": 2,
        "a": [
-        "a strange noise",
-        "There",
-        "the kitchen"
+        "a strange noise"
        ]
       },
       {
-       "k": "?",
+       "k": "t",
        "q": "*The match was cancelled by the referee.*",
        "why": "The referee is the doer, not the subject.",
        "at": 3,
        "a": [
-        "The match",
-        "the referee",
-        "cancelled"
+        "the match"
        ]
       },
       {
-       "k": "?",
-       "q": "Which pronoun replaces the subject of *My brother and his wife live in Agadir*?",
+       "k": "t",
+       "q": "Now one pronoun. Which one replaces the subject of *My brother and his wife live in Agadir*?",
        "why": "The whole subject is *my brother and his wife*.",
        "at": 1,
        "a": [
-        "They",
-        "He",
-        "She",
-        "It"
+        "they"
        ]
       }
      ]
     },
     {
-     "title": "Choose the verb",
+     "title": "Write the verb in the present tense",
      "q": [
       {
-       "k": "?",
-       "q": "The results of the test ___ on the wall.",
+       "k": "t",
+       "q": "The results of the test ___ on the wall. (be)",
        "why": "Head: *results*.",
        "at": 4,
        "a": [
-        "are",
+        "are"
+       ]
+      },
+      {
+       "k": "t",
+       "q": "A box of old photographs ___ under the bed. (be)",
+       "why": "Head: *box*.",
+       "at": 4,
+       "a": [
         "is"
        ]
       },
       {
-       "k": "?",
-       "q": "A box of old photographs ___ under the bed.",
-       "why": "Head: *box*.",
-       "at": 4,
-       "a": [
-        "was",
-        "were"
-       ]
-      },
-      {
-       "k": "?",
-       "q": "In the corner ___ two broken chairs.",
+       "k": "t",
+       "q": "In the corner ___ two broken chairs. (stand)",
        "why": "The subject is *two broken chairs*.",
        "at": 4,
        "a": [
-        "stand",
-        "stands"
+        "stand"
        ]
       },
       {
-       "k": "?",
-       "q": "The singer, together with her musicians, ___ tonight.",
+       "k": "t",
+       "q": "The singer, together with her musicians, ___ tonight. (arrive)",
        "why": "*Together with* does not change the number.",
        "at": 4,
        "a": [
-        "arrives",
-        "arrive"
+        "arrives"
        ]
       },
       {
-       "k": "?",
-       "q": "Watching old films ___ me happy.",
+       "k": "t",
+       "q": "Watching old films ___ me happy. (make)",
        "why": "An activity is singular.",
        "at": 4,
        "a": [
-        "makes",
-        "make"
+        "makes"
        ]
       }
      ]
@@ -392,13 +393,18 @@
       ]
      ],
      "ask": {
-      "k": "?",
-      "q": "In *The news left everybody silent*, *silent* is",
+      "k": "m",
+      "q": "Tap the objective complement.",
       "why": "Everybody = silent. *Everybody* is the direct object, so *silent* is its complement.",
       "a": [
-       "an objective complement",
-       "a subject complement",
-       "a direct object"
+       "The",
+       "news",
+       "left",
+       "everybody",
+       "silent."
+      ],
+      "r": [
+       4
       ]
      },
      "more": "Objects are different from the subject: somebody acts on something. Complements are mirrors. A subject complement holds a mirror up to the subject, and an objective complement holds it up to the object. In *Sara met a doctor* there are two people. In *Sara is a doctor* there is one."
@@ -553,62 +559,56 @@
      ]
     },
     {
-     "title": "Name the pattern",
+     "title": "Write it yourself",
      "q": [
       {
-       "k": "?",
-       "q": "The old engine exploded.",
-       "why": "Nothing follows the verb.",
-       "at": 4,
+       "k": "t",
+       "q": "Write only the indirect object: *The nurse gave the old man a glass of water.*",
+       "why": "Who received the glass?",
+       "at": 1,
        "a": [
-        "S + V",
-        "S + V + DO",
-        "S + V + SC"
+        "the old man"
        ]
       },
       {
-       "k": "?",
-       "q": "The waiter brought them the menu.",
-       "why": "Them ≠ the menu. They receive it.",
-       "at": 4,
+       "k": "t",
+       "q": "Say it with *to*: *Lina sent her cousin a card.*",
+       "why": "The thing comes first, then *to* and the person.",
+       "at": 1,
        "a": [
-        "S + V + IO + DO",
-        "S + V + DO + OC",
-        "S + V + DO + A"
+        "Lina sent a card to her cousin"
        ]
       },
       {
-       "k": "?",
-       "q": "The jury considered the film a masterpiece.",
+       "k": "t",
+       "q": "Correct the sentence: *He suggested me a book.*",
+       "why": "*Suggest* cannot have the person directly after it.",
+       "at": 1,
+       "a": [
+        "He suggested a book to me",
+        "He suggested a book"
+       ]
+      },
+      {
+       "k": "t",
+       "q": "Write only the complement: *The milk in this bottle tastes strange.*",
+       "why": "The milk = strange. *Tastes* is a linking verb here.",
+       "at": 2,
+       "a": [
+        "strange"
+       ]
+      },
+      {
+       "k": "t",
+       "q": "Write the pattern with the letters S, V, IO, DO, SC, OC: *The jury considered the film a masterpiece.*",
        "why": "The film = a masterpiece.",
        "at": 4,
        "a": [
         "S + V + DO + OC",
-        "S + V + IO + DO",
-        "S + V + SC"
-       ]
-      },
-      {
-       "k": "?",
-       "q": "The milk tastes strange.",
-       "why": "The milk = strange.",
-       "at": 4,
-       "a": [
-        "S + V + SC",
-        "S + V + DO",
-        "S + V + DO + A"
-       ]
-      },
-      {
-       "k": "?",
-       "q": "Which sentence is *incorrect*?",
-       "why": "*Suggest* needs *to*: He suggested a book to me.",
-       "at": 1,
-       "a": [
-        "He suggested me a book.",
-        "He lent me a book.",
-        "He showed me a book.",
-        "He bought me a book."
+        "S V DO OC",
+        "S+V+DO+OC",
+        "SVDOOC",
+        "S-V-DO-OC"
        ]
       }
      ]
@@ -717,14 +717,19 @@
       ]
      ],
      "ask": {
-      "k": "?",
-      "q": "What is the head of *the new students in our group*?",
+      "k": "m",
+      "q": "Tap the head of the phrase.",
       "why": "The phrase names students. *In our group* only says which ones.",
       "a": [
-       "students",
+       "the",
        "new",
-       "group",
-       "the"
+       "students",
+       "in",
+       "our",
+       "group"
+      ],
+      "r": [
+       2
       ]
      },
      "more": "Remove words until the phrase would lose its meaning. The last word that you cannot remove is the head. *A very old man with a stick* → *a man*. The head is *man*, so the whole is a noun phrase. In a phrase with *of*, be careful: *a bag of rice* is a bag."
@@ -782,13 +787,15 @@
       ]
      ],
      "ask": {
-      "k": "?",
-      "q": "Which is natural?",
+      "k": "o",
+      "q": "Put the words in order.",
       "why": "Opinion, age, origin.",
       "a": [
-       "a beautiful old Moroccan carpet",
-       "an old beautiful Moroccan carpet",
-       "a Moroccan beautiful old carpet"
+       "a",
+       "beautiful",
+       "old",
+       "Moroccan",
+       "carpet"
       ]
      },
      "more": "Think of the adjectives as people who stand nearer to or further from the noun. Facts stand near, opinions stand far away. *Wooden* is a fact about what the thing is, so it stands beside the noun. *Lovely* is only what I think, so it stands at the front."
@@ -820,25 +827,32 @@
        ]
       },
       {
-       "k": "?",
-       "q": "*a cup of black coffee*: the head is",
+       "k": "m",
+       "q": "Tap the head of the phrase.",
        "why": "The thing named is a cup.",
        "at": 2,
        "a": [
+        "a",
         "cup",
-        "coffee",
-        "black"
+        "of",
+        "black",
+        "coffee"
+       ],
+       "r": [
+        1
        ]
       },
       {
-       "k": "?",
-       "q": "*extremely quickly*",
-       "why": "The head is *quickly*.",
+       "k": "m",
+       "q": "Tap the head of the phrase.",
+       "why": "The head is an adverb, so this is an adverb phrase.",
        "at": 2,
        "a": [
-        "adverb phrase",
-        "adjective phrase",
-        "noun phrase"
+        "extremely",
+        "quickly"
+       ],
+       "r": [
+        1
        ]
       },
       {
@@ -855,7 +869,7 @@
      ]
     },
     {
-     "title": "Put them in order",
+     "title": "Build the phrase",
      "q": [
       {
        "k": "o",
@@ -885,38 +899,30 @@
        ]
       },
       {
-       "k": "o",
-       "q": "Build the noun phrase.",
+       "k": "t",
+       "q": "Write the phrase in the right order: *shoes, blue, my, sports, new*",
        "why": "Determiner, age, colour, qualifier, noun.",
        "at": 4,
        "a": [
-        "my",
-        "new",
-        "blue",
-        "sports",
-        "shoes"
+        "my new blue sports shoes"
        ]
       },
       {
-       "k": "?",
-       "q": "Which phrase needs a comma?",
-       "why": "*Slow* and *boring* are both opinions, and you can say *slow and boring*: a slow, boring film.",
+       "k": "w",
+       "q": "One comma is missing. Write the phrase again: *a slow boring film*",
+       "why": "Both are opinions, and you can say *slow and boring*.",
        "at": 4,
        "a": [
-        "a slow boring film",
-        "a small red bag",
-        "an old Spanish song"
+        "a slow, boring film"
        ]
       },
       {
-       "k": "?",
-       "q": "In *The children seemed very happy*, *very happy* is",
-       "why": "*Seemed* is a linking verb, and *happy* describes the children.",
-       "at": 3,
+       "k": "t",
+       "q": "Write the head of the phrase: *the tall man in the blue coat*",
+       "why": "All the other words tell us which man.",
+       "at": 2,
        "a": [
-        "AP, subject complement",
-        "AdvP, adverbial",
-        "NP, direct object"
+        "man"
        ]
       }
      ]
@@ -986,14 +992,22 @@
       ]
      ],
      "ask": {
-      "k": "?",
-      "q": "What is the verb phrase in *My neighbours never lock their door*?",
+      "k": "m",
+      "q": "Tap every word of the verb phrase.",
       "why": "All that is not the subject. The head is *lock*.",
       "a": [
-       "never lock their door",
+       "My",
+       "neighbours",
+       "never",
        "lock",
-       "their door",
-       "My neighbours never"
+       "their",
+       "door."
+      ],
+      "r": [
+       2,
+       3,
+       4,
+       5
       ]
      },
      "more": "Take the subject away. What is left is the verb phrase, and its most important word is the verb. An adverb such as *never* or *slowly* may stand in front, like somebody opening the door for it, but it is still inside the same phrase."
@@ -1087,12 +1101,24 @@
       ]
      ],
      "ask": {
-      "k": "?",
-      "q": "In *The shop near the station sells maps*, *near the station* is",
-      "why": "It tells us which shop.",
+      "k": "m",
+      "q": "Tap the prepositional phrase that describes a noun.",
+      "why": "It tells us which shop. *In summer* says when, so it is adverbial.",
       "a": [
-       "adjectival",
-       "adverbial"
+       "The",
+       "shop",
+       "near",
+       "the",
+       "station",
+       "sells",
+       "maps",
+       "in",
+       "summer."
+      ],
+      "r": [
+       2,
+       3,
+       4
       ]
      },
      "more": "Try to replace the phrase. If *which one?* gives it as the answer, it belongs to a noun: adjectival. If *where, when, how* or *why?* gives it, it belongs to the action: adverbial. *The keys **on the table** are mine*: which keys? *Put the keys **on the table***: put them where?"
@@ -1156,56 +1182,51 @@
      ]
     },
     {
-     "title": "Adjectival or adverbial?",
+     "title": "Write it yourself",
      "q": [
       {
-       "k": "?",
-       "q": "The house **on the hill** is empty.",
-       "why": "Which house?",
-       "at": 4,
+       "k": "t",
+       "q": "Write only the direct object: *My mother grows tomatoes behind the house.*",
+       "why": "Grows what?",
+       "at": 2,
        "a": [
-        "adjectival",
-        "adverbial"
+        "tomatoes"
        ]
       },
       {
-       "k": "?",
-       "q": "They met **on the hill**.",
-       "why": "Met where?",
-       "at": 4,
+       "k": "t",
+       "q": "Correct the sentence: *We discussed about the problem.*",
+       "why": "*Discuss* takes its object directly.",
+       "at": 3,
        "a": [
-        "adverbial",
-        "adjectival"
+        "We discussed the problem"
        ]
       },
       {
-       "k": "?",
-       "q": "She wrote a book **about whales**.",
-       "why": "What kind of book?",
+       "k": "t",
+       "q": "Write only the phrase that describes a noun: *The house on the hill was sold after the war.*",
+       "why": "Which house? It is adjectival.",
        "at": 4,
        "a": [
-        "adjectival",
-        "adverbial"
+        "on the hill"
        ]
       },
       {
-       "k": "?",
-       "q": "The plane landed **after midnight**.",
-       "why": "Landed when?",
+       "k": "t",
+       "q": "Write only the phrase that says where: *The girl with the red bag waited at the station.*",
+       "why": "Waited where? It is adverbial. The other phrase describes *girl*.",
        "at": 4,
        "a": [
-        "adverbial",
-        "adjectival"
+        "at the station"
        ]
       },
       {
-       "k": "?",
-       "q": "Which sentence has only one meaning?",
-       "why": "In the second, the fire may have been on the bus.",
+       "k": "t",
+       "q": "The reader was on the bus, and not the fire. Begin with the last phrase: *I read about the fire on the bus.*",
+       "why": "At the beginning, *on the bus* can no longer describe *fire*.",
        "at": 4,
        "a": [
-        "On the bus, I read about the fire.",
-        "I read about the fire on the bus."
+        "On the bus, I read about the fire"
        ]
       }
      ]
@@ -1284,14 +1305,11 @@
       ]
      ],
      "ask": {
-      "k": "?",
-      "q": "She left without ___ goodbye.",
-      "why": "*Without* is a preposition.",
+      "k": "t",
+      "q": "Write the form: He is good at ___ stories. (tell)",
+      "why": "*At* is a preposition.",
       "a": [
-       "saying",
-       "to say",
-       "say",
-       "said"
+       "telling"
       ]
      },
      "more": "A gerund is a verb that wears the clothes of a noun. Test it: can you put *football* or *this* in its place? *I love singing → I love football.* Yes, so it is a gerund. Prepositions stand before nouns, and that is why they want a gerund after them."
@@ -1321,13 +1339,21 @@
       ]
      ],
      "ask": {
-      "k": "?",
-      "q": "In *The dog sleeping by the door is ours*, *sleeping* is",
+      "k": "m",
+      "q": "Tap the participle.",
       "why": "It tells us which dog. The main verb is *is*.",
       "a": [
-       "a participle",
-       "a gerund",
-       "part of the main verb"
+       "The",
+       "dog",
+       "sleeping",
+       "by",
+       "the",
+       "door",
+       "is",
+       "ours."
+      ],
+      "r": [
+       2
       ]
      },
      "more": "A participle is a verb that wears the clothes of an adjective. Ask *which one?* or *in what state?* The woman *reading a map*: which woman? If the noun acts, use *-ing*. If something was done to it, use the past participle: a *broken* chair did not break anything."
@@ -1466,59 +1492,52 @@
      ]
     },
     {
-     "title": "Choose the form",
+     "title": "Write the form",
      "q": [
       {
-       "k": "?",
-       "q": "I look forward to ___ your family.",
+       "k": "t",
+       "q": "I look forward to ___ your family. (meet)",
        "why": "Here *to* is a preposition.",
        "at": 1,
        "a": [
-        "meeting",
-        "meet",
-        "met"
-       ]
-      },
-      {
-       "k": "?",
-       "q": "The story made everybody ___.",
-       "why": "*Make* + object + bare infinitive.",
-       "at": 3,
-       "a": [
-        "laugh",
-        "to laugh",
-        "laughing"
-       ]
-      },
-      {
-       "k": "?",
-       "q": "It is necessary ___ all drivers to stop.",
-       "why": "*Necessary* describes the action.",
-       "at": 4,
-       "a": [
-        "for",
-        "of"
-       ]
-      },
-      {
-       "k": "?",
-       "q": "In *This is a good place to rest*, *to rest* does the work of",
-       "why": "What kind of place?",
-       "at": 3,
-       "a": [
-        "an adjective",
-        "an adverb",
-        "a noun"
+        "meeting"
        ]
       },
       {
        "k": "t",
-       "q": "Rewrite with *it*: To learn Chinese is difficult.",
+       "q": "The story made everybody ___. (laugh)",
+       "why": "*Make* + object + bare infinitive.",
+       "at": 3,
+       "a": [
+        "laugh"
+       ]
+      },
+      {
+       "k": "t",
+       "q": "She left without ___ goodbye. (say)",
+       "why": "After a preposition the verb takes *-ing*.",
+       "at": 1,
+       "a": [
+        "saying"
+       ]
+      },
+      {
+       "k": "t",
+       "q": "They promised ___ us with the boxes. (help)",
+       "why": "*Promise* is followed by the infinitive.",
+       "at": 3,
+       "a": [
+        "to help"
+       ]
+      },
+      {
+       "k": "t",
+       "q": "Rewrite with *it*: *To learn Chinese is difficult.*",
        "why": "*It* fills the first place, and the infinitive moves to the end.",
        "at": 4,
        "a": [
-        "it is difficult to learn chinese",
-        "it's difficult to learn chinese"
+        "It is difficult to learn Chinese",
+        "It's difficult to learn Chinese"
        ]
       }
      ]
@@ -1653,13 +1672,11 @@
       ]
      ],
      "ask": {
-      "k": "?",
-      "q": "Which sentence needs a comma before *but*?",
-      "why": "Only the first has two complete clauses.",
+      "k": "w",
+      "q": "One comma is missing. Write the sentence again: *The hotel was cheap but the food was bad.*",
+      "why": "There is a complete clause on each side of *but*.",
       "a": [
-       "The hotel was cheap but the food was bad.",
-       "The hotel was cheap but clean.",
-       "He called but left no message."
+       "The hotel was cheap, but the food was bad"
       ]
      },
      "more": "Cover the conjunction with your finger, and read the right side alone. If it is a complete sentence, put a comma before the conjunction. If it is not, leave the comma out. *…and began to cry*: who? Not complete, so no comma."
@@ -1769,64 +1786,51 @@
      ]
     },
     {
-     "title": "Join the clauses",
+     "title": "Join the sentences. Punctuation counts",
      "q": [
       {
-       "k": "?",
-       "q": "She was ill, ___ she went to work.",
-       "why": "The second clause is surprising after the first.",
-       "at": 2,
+       "k": "w",
+       "q": "Join them with a semicolon: *Agadir is warm. Ifrane is cold.*",
+       "why": "A semicolon can stand between two independent clauses. A comma alone cannot.",
+       "at": 4,
        "a": [
-        "yet",
-        "so",
-        "nor",
-        "or"
+        "Agadir is warm; Ifrane is cold"
        ]
       },
       {
-       "k": "?",
-       "q": "I don't eat meat, nor ___ fish.",
+       "k": "w",
+       "q": "Join them with *but*: *The shop was open. Nobody was inside.*",
+       "why": "Comma + *but* between two independent clauses.",
+       "at": 2,
+       "a": [
+        "The shop was open, but nobody was inside"
+       ]
+      },
+      {
+       "k": "w",
+       "q": "Join them with *so*: *The bus was late. We walked.*",
+       "why": "Comma + *so* between two independent clauses.",
+       "at": 2,
+       "a": [
+        "The bus was late, so we walked"
+       ]
+      },
+      {
+       "k": "t",
+       "q": "Three words are missing: I don't eat meat, nor ___ fish.",
        "why": "The auxiliary comes first, and *nor* is already negative.",
        "at": 2,
        "a": [
-        "do I eat",
-        "I eat",
-        "I don't eat"
+        "do I eat"
        ]
       },
       {
-       "k": "?",
-       "q": "They stayed inside, ___ the wind was strong.",
-       "why": "*For* gives the reason.",
-       "at": 2,
-       "a": [
-        "for",
-        "so",
-        "or",
-        "nor"
-       ]
-      },
-      {
-       "k": "?",
-       "q": "*Karim washed the car and cleaned the windows.* This sentence",
+       "k": "w",
+       "q": "Join them with *and*, and write *Karim* only once: *Karim washed the car. Karim cleaned the windows.*",
        "why": "One subject and two predicates: no comma.",
        "at": 3,
        "a": [
-        "is correct",
-        "needs a comma before *and*",
-        "is a run-on"
-       ]
-      },
-      {
-       "k": "?",
-       "q": "Which repair is *wrong*?",
-       "why": "The comma alone is too weak.",
-       "at": 4,
-       "a": [
-        "It was cold, we stayed in.",
-        "It was cold; we stayed in.",
-        "Because it was cold, we stayed in.",
-        "It was cold, so we stayed in."
+        "Karim washed the car and cleaned the windows"
        ]
       }
      ]
@@ -1900,13 +1904,25 @@
       ]
      ],
      "ask": {
-      "k": "?",
-      "q": "*I don't remember **where I put my glasses**.*",
+      "k": "m",
+      "q": "Tap every word of the noun clause.",
       "why": "I don't remember *something*.",
       "a": [
-       "noun clause",
-       "adjective clause",
-       "adverb clause"
+       "I",
+       "don't",
+       "remember",
+       "where",
+       "I",
+       "put",
+       "my",
+       "glasses."
+      ],
+      "r": [
+       3,
+       4,
+       5,
+       6,
+       7
       ]
      },
      "more": "Replace the clause by one word. If *something* fits, it is a noun clause. If an adjective before the noun would fit (*the lost book* for *the book that I lost*), it is an adjective clause. If *then, therefore* or *in that case* fits, it is an adverb clause."
@@ -1932,13 +1948,11 @@
       ]
      ],
      "ask": {
-      "k": "?",
-      "q": "Which is correct?",
+      "k": "t",
+      "q": "Correct the sentence: *Tell me what does she want.*",
       "why": "Subject, then verb, and no *does*.",
       "a": [
-       "Tell me what she wants.",
-       "Tell me what does she want.",
-       "Tell me what wants she."
+       "Tell me what she wants"
       ]
      },
      "more": "Only a real question, with a question mark at its end, turns the subject and the verb round. Once it lives inside *I know…, tell me…, she asked…*, it is a thing and no longer a question. So it takes the normal order: subject, verb. For yes/no questions, add *whether* or *if*."
@@ -2086,63 +2100,52 @@
      ]
     },
     {
-     "title": "Correct or incorrect?",
+     "title": "Write it yourself",
      "q": [
       {
-       "k": "?",
-       "q": "I wonder what time ___.",
-       "why": "Subject before verb.",
+       "k": "t",
+       "q": "Finish the sentence with the question *What time does the match start?* I wonder ___.",
+       "why": "Subject before verb, and no *does*.",
        "at": 2,
        "a": [
-        "the match starts",
-        "does the match start",
-        "starts the match"
+        "what time the match starts",
+        "I wonder what time the match starts"
        ]
       },
       {
-       "k": "?",
-       "q": "The boy ___ bicycle was stolen is crying.",
+       "k": "t",
+       "q": "One word: The boy ___ bicycle was stolen is crying.",
        "why": "The bicycle belongs to him.",
        "at": 3,
        "a": [
-        "whose",
-        "who",
-        "which",
-        "that"
+        "whose"
        ]
       },
       {
-       "k": "?",
-       "q": "Which is correct?",
+       "k": "w",
+       "q": "Two commas are missing. Write the sentence again: *The Nile which is very long flows north.*",
        "why": "There is only one Nile, so the clause is nonessential.",
        "at": 3,
        "a": [
-        "The Nile, which is very long, flows north.",
-        "The Nile that is very long flows north.",
-        "The Nile, that is very long, flows north."
+        "The Nile, which is very long, flows north"
        ]
       },
       {
-       "k": "?",
-       "q": "___ you hurry, you will miss the bus.",
-       "why": "*Unless* means *if … not*.",
+       "k": "t",
+       "q": "One word that means *if … not*: ___ you hurry, you will miss the bus.",
+       "why": "*Unless you hurry* = if you do not hurry.",
        "at": 4,
        "a": [
-        "Unless",
-        "If",
-        "Because",
-        "Although"
+        "unless"
        ]
       },
       {
-       "k": "?",
-       "q": "In which sentence may the pronoun be omitted?",
-       "why": "The next word is the subject *I*. In the second the next word is a verb, and the third is nonessential.",
+       "k": "t",
+       "q": "Write the sentence without the pronoun: *The song that I like is old.*",
+       "why": "The pronoun may go, because the next word is the subject *I*.",
        "at": 3,
        "a": [
-        "The song that I like is old.",
-        "The man who lives here is old.",
-        "My aunt, who sings, is old."
+        "The song I like is old"
        ]
       }
      ]
@@ -2249,13 +2252,22 @@
       ]
      ],
      "ask": {
-      "k": "?",
-      "q": "*Amal and Sami cooked and served the dinner.*",
-      "why": "One subject (compound) and one predicate (compound): still a single clause.",
+      "k": "m",
+      "q": "Tap every finite verb.",
+      "why": "Two verbs, but one subject (compound) and one predicate (compound). It is still a single clause, so the sentence is simple.",
       "a": [
-       "simple",
-       "compound",
-       "complex"
+       "Amal",
+       "and",
+       "Sami",
+       "cooked",
+       "and",
+       "served",
+       "the",
+       "dinner."
+      ],
+      "r": [
+       3,
+       5
       ]
      },
      "more": "Underline the verbs that show a time: *was, sold, bought*. Ignore *to buy* and *buying*, because they show none. Now give each underlined verb its own subject. The number of pairs is the number of clauses. If one subject shares two verbs, count one clause."
@@ -2285,13 +2297,11 @@
       ]
      ],
      "ask": {
-      "k": "?",
-      "q": "Which is correct?",
-      "why": "With a comma alone it is a comma splice.",
+      "k": "w",
+      "q": "Two marks are missing. Write the sentence again: *I was tired therefore I left.*",
+      "why": "A semicolon before the adverb and a comma after it. With a comma alone it is a comma splice.",
       "a": [
-       "I was tired; therefore, I left.",
-       "I was tired, therefore I left.",
-       "I was tired therefore, I left."
+       "I was tired; therefore, I left"
       ]
      },
      "more": "Try to move the word. *However* can travel: *The café, however, was open.* *But* cannot: *The café, but, was open* is impossible. A word that travels is an adverb. It decorates its clause and does not tie it to the other, so you still need a semicolon or a full stop."
@@ -2335,130 +2345,108 @@
    ],
    "ex": [
     {
-     "title": "Name the kind",
+     "title": "Write the kind: simple, compound, complex or compound-complex",
      "q": [
       {
-       "k": "?",
+       "k": "t",
        "q": "The sun set, and the birds fell silent.",
        "why": "Two independent clauses.",
        "at": 1,
        "a": [
         "compound",
-        "simple",
-        "complex",
-        "compound-complex"
+        "compound sentence"
        ]
       },
       {
-       "k": "?",
+       "k": "t",
        "q": "The man who sold me this lamp has disappeared.",
        "why": "A dependent clause stands in the middle.",
        "at": 1,
        "a": [
         "complex",
-        "simple",
-        "compound",
-        "compound-complex"
+        "complex sentence"
        ]
       },
       {
-       "k": "?",
+       "k": "t",
        "q": "Despite the rain, the players continued.",
        "why": "*Despite the rain* is a phrase.",
        "at": 1,
        "a": [
         "simple",
-        "complex",
-        "compound",
-        "compound-complex"
+        "simple sentence"
        ]
       },
       {
-       "k": "?",
+       "k": "t",
        "q": "When the lights went out, somebody screamed, and we all laughed.",
        "why": "One dependent and two independent clauses.",
        "at": 1,
        "a": [
         "compound-complex",
-        "complex",
-        "compound",
-        "simple"
+        "compound complex",
+        "complex-compound"
        ]
       },
       {
-       "k": "?",
+       "k": "t",
        "q": "I know that you are right.",
        "why": "*That you are right* is a noun clause.",
        "at": 1,
        "a": [
         "complex",
-        "simple",
-        "compound",
-        "compound-complex"
+        "complex sentence"
        ]
       }
      ]
     },
     {
-     "title": "Choose the link",
+     "title": "Write the link",
      "q": [
       {
-       "k": "?",
-       "q": "Take an umbrella; ___, you will get wet.",
+       "k": "t",
+       "q": "Take an umbrella; o___, you will get wet.",
        "why": "If you do not take it.",
        "at": 3,
        "a": [
-        "otherwise",
-        "moreover",
-        "similarly",
-        "meanwhile"
+        "otherwise"
        ]
       },
       {
-       "k": "?",
-       "q": "I was cooking; ___, my sister was laying the table.",
+       "k": "t",
+       "q": "I was cooking; m___, my sister was laying the table.",
        "why": "At the same time.",
        "at": 3,
        "a": [
-        "meanwhile",
-        "therefore",
-        "however",
-        "otherwise"
-       ]
-      },
-      {
-       "k": "?",
-       "q": "The flat is noisy; ___, it is too expensive.",
-       "why": "A second bad point is added.",
-       "at": 3,
-       "a": [
-        "moreover",
-        "otherwise",
-        "nevertheless",
         "meanwhile"
        ]
       },
       {
-       "k": "?",
-       "q": "The road was blocked; ___, we arrived late.",
+       "k": "t",
+       "q": "The road was blocked; c___, we arrived late.",
        "why": "The result.",
        "at": 3,
        "a": [
-        "consequently",
-        "similarly",
-        "however",
-        "otherwise"
+        "consequently"
        ]
       },
       {
-       "k": "?",
-       "q": "Which punctuation is correct?",
+       "k": "w",
+       "q": "Two commas are missing. Write the sentence again: *The bus however was full.*",
        "why": "Inside its clause the adverb stands between two commas.",
        "at": 3,
        "a": [
-        "The bus, however, was full.",
-        "The bus however, was full.",
-        "The bus; however, was full."
+        "The bus, however, was full"
+       ]
+      },
+      {
+       "k": "t",
+       "q": "How many independent clauses? *When the door opened, the cat ran out, and the dog followed it.* (write the number)",
+       "why": "*The cat ran out* and *the dog followed it*. The clause with *when* is dependent.",
+       "at": 1,
+       "a": [
+        "2",
+        "two"
        ]
       }
      ]
@@ -2528,13 +2516,11 @@
       ]
      ],
      "ask": {
-      "k": "?",
+      "k": "t",
       "q": "Shorten: *the houses which were destroyed by the storm*",
       "why": "The houses receive the action, so the past participle is used.",
       "a": [
-       "the houses destroyed by the storm",
-       "the houses destroying by the storm",
-       "the houses which destroyed by the storm"
+       "the houses destroyed by the storm"
       ]
      },
      "more": "You are packing a small suitcase. *Who is* and *which was* take up space and tell us nothing new, so leave them at home. But if the relative word has another job, as in *the film that I saw*, there is still an *I* who does the seeing, and you cannot leave that out."
@@ -2628,14 +2614,11 @@
       ]
      ],
      "ask": {
-      "k": "?",
-      "q": "He wants to travel, to work and ___.",
+      "k": "t",
+      "q": "Finish the sentence with the verb *study*: He wants to travel, to work and ___.",
       "why": "Three infinitives with *to*.",
       "a": [
-       "to study",
-       "studying",
-       "he studies",
-       "study hard and"
+       "to study"
       ]
      },
      "more": "Write the items under one another, as in a shopping list, and read down the page. *swimming / cooking / to run*: the eye stops at the third line. Change the one that differs, or change the others, until the column looks the same from top to bottom."
@@ -2703,62 +2686,55 @@
      ]
     },
     {
-     "title": "Balance the sentence",
+     "title": "Shorten and balance",
      "q": [
       {
-       "k": "?",
-       "q": "The guide was friendly, patient and ___.",
-       "why": "Three adjectives.",
+       "k": "t",
+       "q": "Shorten: *the boys who are playing outside*",
+       "why": "Omit *who are*.",
+       "at": 1,
+       "a": [
+        "the boys playing outside"
+       ]
+      },
+      {
+       "k": "t",
+       "q": "Shorten: *the cars which were sold in May*",
+       "why": "Omit *which were*. The past participle stays.",
+       "at": 1,
+       "a": [
+        "the cars sold in May"
+       ]
+      },
+      {
+       "k": "t",
+       "q": "Begin with *Having*: *After he had locked the door, Adam left.*",
+       "why": "The perfect participle shows the earlier action.",
+       "at": 2,
+       "a": [
+        "Having locked the door, Adam left"
+       ]
+      },
+      {
+       "k": "t",
+       "q": "One word: The guide was friendly, patient and ___. (she made us laugh)",
+       "why": "Three adjectives, and not two adjectives and a clause.",
        "at": 4,
        "a": [
         "funny",
-        "made jokes",
-        "with humour",
-        "he was funny"
+        "amusing",
+        "humorous",
+        "entertaining",
+        "hilarious"
        ]
       },
       {
-       "k": "?",
-       "q": "Writing a song is easier than ___.",
+       "k": "t",
+       "q": "One word: Writing a song is easier than ___ it. (sing)",
        "why": "A gerund on each side.",
        "at": 4,
        "a": [
-        "singing it",
-        "to sing it",
-        "you sing it"
-       ]
-      },
-      {
-       "k": "?",
-       "q": "You can either stay here or ___.",
-       "why": "*Stay … come*: the same form after each word of the pair.",
-       "at": 4,
-       "a": [
-        "come with us",
-        "you can come with us",
-        "coming with us"
-       ]
-      },
-      {
-       "k": "?",
-       "q": "Her voice is stronger than ___.",
-       "why": "We compare a voice with a voice.",
-       "at": 4,
-       "a": [
-        "her sister's",
-        "her sister",
-        "of her sister"
-       ]
-      },
-      {
-       "k": "?",
-       "q": "Which sentence is parallel?",
-       "why": "What follows *not only* and *but also* has the same form: two noun phrases.",
-       "at": 4,
-       "a": [
-        "She plays not only the piano but also the violin.",
-        "She not only plays the piano but also the violin.",
-        "Not only she plays the piano but also the violin."
+        "singing"
        ]
       }
      ]
@@ -2868,13 +2844,11 @@
       ]
      ],
      "ask": {
-      "k": "?",
-      "q": "*My cousin, a famous cook lives in Paris.* What is missing?",
+      "k": "w",
+      "q": "One comma is missing. Write the sentence again: *My cousin, a famous cook lives in Paris.*",
       "why": "*A famous cook* is additional information, and the pair must be closed.",
       "a": [
-       "a comma after *cook*",
-       "a comma after *lives*",
-       "nothing"
+       "My cousin, a famous cook, lives in Paris"
       ]
      },
      "more": "For each comma, be ready to answer a policeman who asks, \"Why are you here?\" There are only a few good answers: before *and/but/so* with a new clause, in a list, after an introduction, round something extra, or when I speak to somebody by name. If you have no answer, take the comma away."
@@ -2940,13 +2914,11 @@
       ]
      ],
      "ask": {
-      "k": "?",
-      "q": "*The dog has lost ___ collar.*",
+      "k": "w",
+      "q": "Write *its* or *it's*: The dog has lost ___ collar.",
       "why": "*It is collar* makes no sense, so there is no apostrophe.",
       "a": [
-       "its",
-       "it's",
-       "its'"
+       "its"
       ]
      },
      "more": "First write the owner, and nothing else: *the girls*. Then add the apostrophe after it: *the girls'*. Add an *s* if you would say one: *the children's*. For *its/it's*, read *it is* aloud. If the sentence still makes sense, use the apostrophe."
@@ -3014,61 +2986,54 @@
      ]
     },
     {
-     "title": "Correct or not?",
+     "title": "Write it again with the missing marks",
      "q": [
       {
-       "k": "?",
-       "q": "The room of several teachers:",
+       "k": "w",
+       "q": "*He packed three things a map, a torch and a knife.*",
+       "why": "A complete sentence announces a list, so it takes a colon.",
+       "at": 3,
+       "a": [
+        "He packed three things: a map, a torch and a knife",
+        "He packed three things: a map, a torch, and a knife"
+       ]
+      },
+      {
+       "k": "w",
+       "q": "One word: the room of several teachers is the ___ room.",
        "why": "The plural ends in *s*, so the apostrophe follows it.",
        "at": 4,
        "a": [
-        "the teachers' room",
-        "the teacher's room",
-        "the teachers room"
+        "teachers'"
        ]
       },
       {
-       "k": "?",
-       "q": "___ been a long day.",
+       "k": "w",
+       "q": "*Its been a long day.*",
        "why": "*It has* been a long day.",
        "at": 4,
        "a": [
-        "It's",
-        "Its",
-        "Its'"
+        "It's been a long day"
        ]
       },
       {
-       "k": "?",
-       "q": "Which is correct?",
-       "why": "A comma introduces the exact words.",
+       "k": "w",
+       "q": "These are Nora's exact words: *Nora said I am tired.*",
+       "why": "A comma introduces the exact words, and quotation marks hold them.",
        "at": 4,
        "a": [
-        "Nora said, \"I'm coming.\"",
-        "Nora said \"I'm coming\". she left",
-        "Nora said that, \"I'm coming.\""
+        "Nora said, \"I am tired.\"",
+        "Nora said, 'I am tired.'",
+        "Nora said: \"I am tired.\""
        ]
       },
       {
-       "k": "?",
-       "q": "Which is correct?",
-       "why": "Reported speech takes neither a comma nor quotation marks.",
-       "at": 4,
+       "k": "w",
+       "q": "*Before the lesson began we opened the windows.*",
+       "why": "An opening clause is followed by a comma.",
+       "at": 2,
        "a": [
-        "He said that the shop was closed.",
-        "He said, that the shop was closed.",
-        "He said that \"the shop was closed.\""
-       ]
-      },
-      {
-       "k": "?",
-       "q": "Which sentence needs a question mark?",
-       "why": "Only the first is a direct question.",
-       "at": 1,
-       "a": [
-        "Where did you park the car",
-        "She asked where I had parked",
-        "I wonder where the car is"
+        "Before the lesson began, we opened the windows"
        ]
       }
      ]
@@ -3143,14 +3108,19 @@
       ]
      ],
      "ask": {
-      "k": "?",
-      "q": "Which group is a constituent of *My aunt sells fresh bread*?",
-      "why": "*What does she sell? Fresh bread.* It also becomes *it*.",
+      "k": "m",
+      "q": "Tap the constituent that answers the question *What does she sell?*",
+      "why": "*Fresh bread.* It also becomes *it*.",
       "a": [
-       "fresh bread",
-       "aunt sells",
-       "sells fresh",
-       "My aunt sells"
+       "My",
+       "aunt",
+       "sells",
+       "fresh",
+       "bread."
+      ],
+      "r": [
+       3,
+       4
       ]
      },
      "more": "A sentence is not a row of beads. It is a set of boxes, with smaller boxes inside. To find a box, try to lift it out in one piece: replace it with one word, use it as an answer, or move it. If something falls out, you had the wrong box."
@@ -3281,13 +3251,22 @@
       ]
      ],
      "ask": {
-      "k": "?",
-      "q": "*I think that it will rain.* Where does the CP hang?",
-      "why": "*That it will rain* is the object of *think*.",
+      "k": "m",
+      "q": "Tap every word of the CP.",
+      "why": "C *that* + S *it will rain*. The CP is the object of *think*, so it hangs under VP.",
       "a": [
-       "under VP",
-       "inside NP",
-       "from the highest S"
+       "I",
+       "think",
+       "that",
+       "it",
+       "will",
+       "rain."
+      ],
+      "r": [
+       2,
+       3,
+       4,
+       5
       ]
      },
      "more": "Every finite verb asks for a house of its own, called S. The conjunction is the door of that house, and C and S together are the CP. Then ask where the house stands: in the place of an object, beside a noun, or next to the whole main clause. The place gives you the name."
@@ -3295,54 +3274,42 @@
    ],
    "ex": [
     {
-     "title": "Label it",
+     "title": "Write the label: NP, VP, AP, AdvP, PP, CP or S",
      "q": [
       {
-       "k": "?",
+       "k": "t",
        "q": "*under the old bridge*",
        "why": "It begins with a preposition.",
        "at": 2,
        "a": [
-        "PP",
-        "NP",
-        "AP",
-        "VP"
+        "PP"
        ]
       },
       {
-       "k": "?",
+       "k": "t",
        "q": "*very cold*",
        "why": "The head is the adjective *cold*.",
        "at": 2,
        "a": [
-        "AP",
-        "AdvP",
-        "NP",
-        "PP"
-       ]
-      },
-      {
-       "k": "?",
-       "q": "*because she was late*",
-       "why": "C *because* + S *she was late*.",
-       "at": 2,
-       "a": [
-        "CP",
-        "PP",
-        "NP",
         "AP"
        ]
       },
       {
-       "k": "?",
+       "k": "t",
+       "q": "*because she was late*",
+       "why": "C *because* + S *she was late*.",
+       "at": 2,
+       "a": [
+        "CP"
+       ]
+      },
+      {
+       "k": "t",
        "q": "*opened the letter*",
        "why": "The head is the verb *opened*.",
        "at": 2,
        "a": [
-        "VP",
-        "NP",
-        "S",
-        "PP"
+        "VP"
        ]
       },
       {
@@ -3360,61 +3327,53 @@
      ]
     },
     {
-     "title": "Where does it hang?",
+     "title": "Read the tree in your head",
      "q": [
       {
-       "k": "?",
-       "q": "In *Birds love my garden*, the NP *my garden* is",
-       "why": "It is the direct object.",
+       "k": "t",
+       "q": "Write the label of the phrase: *through the dark forest*",
+       "why": "It begins with a preposition.",
+       "at": 2,
+       "a": [
+        "PP",
+        "prepositional phrase"
+       ]
+      },
+      {
+       "k": "t",
+       "q": "Write the constituent that *it* can replace: *The young teacher closed the door.*",
+       "why": "*The young teacher closed it.*",
+       "at": 1,
+       "a": [
+        "the door"
+       ]
+      },
+      {
+       "k": "t",
+       "q": "Write the PP that hangs inside the subject NP: *The boy with the red cap sat on the wall.*",
+       "why": "Which boy? The other PP hangs from the VP.",
        "at": 3,
        "a": [
-        "under VP",
-        "directly under S",
-        "inside a PP"
+        "with the red cap"
        ]
       },
       {
-       "k": "?",
-       "q": "*The boy with the red cap smiled.* The PP hangs",
-       "why": "Which boy?",
-       "at": 3,
-       "a": [
-        "inside the subject NP",
-        "from the VP",
-        "from the highest S"
-       ]
-      },
-      {
-       "k": "?",
-       "q": "*The song that you wrote is lovely.* The CP hangs",
-       "why": "An adjective clause describes *song*.",
+       "k": "t",
+       "q": "Write the word that goes under C: *She said that he lied.*",
+       "why": "CP = C *that* + S *he lied*.",
        "at": 4,
        "a": [
-        "inside NP",
-        "under VP",
-        "from the highest S"
+        "that"
        ]
       },
       {
-       "k": "?",
-       "q": "*When the bell rang, we left.* The CP hangs",
-       "why": "An adverb clause stands beside the main clause.",
-       "at": 4,
-       "a": [
-        "from the highest S",
-        "inside NP",
-        "under V"
-       ]
-      },
-      {
-       "k": "?",
-       "q": "How many S labels does *She said that he lied because he was afraid* need for its clauses?",
+       "k": "t",
+       "q": "How many S labels does *She said that he lied because he was afraid* need for its clauses? (write the number)",
        "why": "Three finite verbs: *said, lied, was*.",
        "at": 4,
        "a": [
-        "three",
-        "one",
-        "two"
+        "3",
+        "three"
        ]
       }
      ]
@@ -3437,6 +3396,52 @@
   }
  ],
  "review": [
+  {
+   "k": "t",
+   "q": "Write the complete subject: *Behind the old wall grew three fig trees.*",
+   "why": "What grew? The subject comes after the verb.",
+   "at": 1,
+   "a": [
+    "three fig trees"
+   ]
+  },
+  {
+   "k": "t",
+   "q": "She apologised for ___ late. (be)",
+   "why": "After a preposition the verb takes *-ing*.",
+   "at": 5,
+   "a": [
+    "being"
+   ]
+  },
+  {
+   "k": "w",
+   "q": "Join them with *but*. Punctuation counts: *The film was long. Nobody left.*",
+   "why": "Comma + *but* between two independent clauses.",
+   "at": 6,
+   "a": [
+    "The film was long, but nobody left"
+   ]
+  },
+  {
+   "k": "t",
+   "q": "Finish the sentence with the question *Where does she live?* I don't know ___.",
+   "why": "Subject before verb, and no *does*.",
+   "at": 7,
+   "a": [
+    "where she lives",
+    "I don't know where she lives"
+   ]
+  },
+  {
+   "k": "t",
+   "q": "Shorten: *the letter which was written by my aunt*",
+   "why": "Omit *which was*.",
+   "at": 9,
+   "a": [
+    "the letter written by my aunt"
+   ]
+  },
   {
    "k": "?",
    "q": "The smell of the flowers ___ too strong.",

@@ -198,23 +198,21 @@
      "title": "Speech or writing?",
      "q": [
       {
-       "k": "?",
-       "q": "It has punctuation and capital letters.",
-       "why": "Punctuation does on paper a part of the work that the voice does in the air.",
-       "at": 3,
+       "k": "t",
+       "q": "Nothing in the form *dog* explains its meaning. Such a sign is a___. (one word)",
+       "why": "The community simply agreed on it.",
+       "at": 2,
        "a": [
-        "writing",
-        "speech"
+        "arbitrary"
        ]
       },
       {
-       "k": "?",
-       "q": "Meaning is helped by loudness and gesture.",
-       "why": "Voice and body belong to speech.",
+       "k": "t",
+       "q": "Write the word that would disappear in writing: *We left, um, before the end.*",
+       "why": "*Um* gives the speaker time to plan.",
        "at": 3,
        "a": [
-        "speech",
-        "writing"
+        "um"
        ]
       },
       {
@@ -343,13 +341,12 @@
       ]
      ],
      "ask": {
-      "k": "?",
-      "q": "A guide says 260 words in two minutes. What is the tempo?",
+      "k": "t",
+      "q": "A guide says 260 words in two minutes. How many words per minute? (write the number)",
       "why": "260 ÷ 2 = 130.",
       "a": [
-       "130 words per minute",
-       "520 words per minute",
-       "260 words per minute"
+       "130",
+       "130 words per minute"
       ]
      },
      "more": "Tempo is the speedometer: a number. Prosody is the way of driving: smooth, sudden, loud, gentle. If you say \"Come here\" fast, slowly, softly or angrily, the words stay the same, and the listener receives four different messages."
@@ -485,61 +482,52 @@
      ]
     },
     {
-     "title": "Listen to the conversation",
+     "title": "Write it yourself",
      "q": [
       {
-       "k": "?",
-       "q": "A: I walked to the, *um*, the old port.",
+       "k": "t",
+       "q": "Write it without the contraction: *We'd like to leave.*",
+       "why": "Before *like*, the *'d* is *would*.",
+       "at": 3,
+       "a": [
+        "We would like to leave"
+       ]
+      },
+      {
+       "k": "t",
+       "q": "Write the contraction of *they are*.",
+       "why": "The apostrophe stands in the place of the letter *a*.",
+       "at": 3,
+       "a": [
+        "they're"
+       ]
+      },
+      {
+       "k": "t",
+       "q": "Two words were left out. Write the full question: *Coming with us?*",
+       "why": "This is ellipsis: whole words are missing, and the listener can supply them.",
+       "at": 3,
+       "a": [
+        "Are you coming with us"
+       ]
+      },
+      {
+       "k": "t",
+       "q": "Write the filler: *I walked to the, um, the old port.*",
        "why": "The speaker is looking for the next word and keeps the turn.",
        "at": 4,
        "a": [
-        "filler",
-        "back-channel feedback",
-        "phatic talk"
+        "um"
        ]
       },
       {
-       "k": "?",
-       "q": "B (still listening): *Uh-huh.*",
-       "why": "B does not want the turn. B shows attention.",
+       "k": "t",
+       "q": "Soften the criticism with one word: P___ the second paragraph could be shorter.",
+       "why": "This is hedging.",
        "at": 4,
        "a": [
-        "back-channel feedback",
-        "filler",
-        "hedging"
-       ]
-      },
-      {
-       "k": "?",
-       "q": "\"Perhaps the second paragraph could be a little shorter.\"",
-       "why": "*Perhaps*, *could* and *a little* soften a criticism.",
-       "at": 4,
-       "a": [
-        "hedging",
-        "ellipsis",
-        "phatic talk"
-       ]
-      },
-      {
-       "k": "?",
-       "q": "\"Cold today, isn't it?\" to a stranger at the bus stop",
-       "why": "Both people can feel the cold. The remark opens social contact.",
-       "at": 4,
-       "a": [
-        "phatic talk",
-        "hedging",
-        "a real request for information"
-       ]
-      },
-      {
-       "k": "?",
-       "q": "\"Shall I carry that for you?\" What kind of second turn is expected?",
-       "why": "The first turn is an offer, so the second accepts or refuses it.",
-       "at": 4,
-       "a": [
-        "acceptance or refusal",
-        "a greeting",
-        "an apology"
+        "perhaps",
+        "possibly"
        ]
       }
      ]
@@ -622,13 +610,12 @@
       ]
      ],
      "ask": {
-      "k": "?",
-      "q": "\"I've just had lunch\" suggests \"I'm not hungry\". What do we call this second meaning?",
+      "k": "t",
+      "q": "\"I've just had lunch\" suggests \"I'm not hungry\". What do we call this second meaning? The i___",
       "why": "The literal meaning is about lunch. The suggested one is the implicature.",
       "a": [
-       "the implicature",
-       "the literal meaning",
-       "the maxim"
+       "implicature",
+       "the implicature"
       ]
      },
      "more": "Picture an iceberg. The words are the part above the water. The meaning that the speaker counts on you to find is below it. You reach it by asking one question: *why is this person telling me this, now?*"
@@ -797,61 +784,56 @@
      ]
     },
     {
-     "title": "Which maxim?",
+     "title": "Write the maxim: quantity, quality, relation or manner",
      "q": [
       {
-       "k": "?",
+       "k": "t",
        "q": "A: Do you know the way to the station? B: Yes. (and B walks on)",
        "why": "B gives less information than A needs.",
        "at": 3,
        "a": [
-        "Quantity",
-        "Quality",
-        "Manner"
+        "quantity",
+        "maxim of quantity"
        ]
       },
       {
-       "k": "?",
+       "k": "t",
        "q": "A (seeing the snow): Nice and warm today!",
        "why": "A says something plainly untrue, and we understand the opposite.",
        "at": 3,
        "a": [
-        "Quality",
-        "Relation",
-        "Quantity"
+        "quality",
+        "maxim of quality"
        ]
       },
       {
-       "k": "?",
+       "k": "t",
        "q": "A: What's for dinner? B: An assembly of heated legumes in a liquid medium.",
        "why": "*Bean soup* would be clear and brief.",
        "at": 3,
        "a": [
-        "Manner",
-        "Quality",
-        "Relation"
+        "manner",
+        "maxim of manner"
        ]
       },
       {
-       "k": "?",
+       "k": "t",
        "q": "A: Did you like the film? B: Pass the bread, please.",
        "why": "The answer is not relevant, and perhaps B wants us to notice that.",
        "at": 3,
        "a": [
-        "Relation",
-        "Manner",
-        "Quantity"
+        "relation",
+        "relevance",
+        "maxim of relation"
        ]
       },
       {
-       "k": "?",
-       "q": "A speaker who *flouts* a maxim",
+       "k": "t",
+       "q": "Another word: a speaker who breaks a maxim openly, so that we look for another meaning, f___ it.",
        "why": "A liar hopes that you will not notice. A speaker who flouts a maxim hopes that you will.",
        "at": 4,
        "a": [
-        "breaks it openly, so that we look for another meaning",
-        "breaks it secretly in order to lie",
-        "has never heard of it"
+        "flouts"
        ]
       }
      ]
@@ -956,14 +938,11 @@
       ]
      ],
      "ask": {
-      "k": "?",
+      "k": "i",
       "q": "Which symbol begins the word *yellow*?",
       "why": "The sound of *y* is written /j/. The letter *j* of *juice* is written /dʒ/.",
       "a": [
-       "/j/",
-       "/y/",
-       "/dʒ/",
-       "/ɪ/"
+       "j"
       ]
      },
      "more": "The new symbols are easier in pairs. /θ/ and /ð/ are both spelled *th*: the first is only air, the second buzzes. /ʃ/ is the sound for \"be quiet!\", and /ʒ/ is the same with the voice on. /tʃ/ and /dʒ/ begin like /t/ and /d/ and end like those two. /ŋ/ is the end of *sing*, with no hard *g* after it. And remember that /j/ is the *y* of *yes*."
@@ -993,13 +972,17 @@
       ]
      ],
      "ask": {
-      "k": "?",
-      "q": "Where is the schwa in *banana*?",
+      "k": "m",
+      "q": "Tap every syllable that has a schwa.",
       "why": "/bəˈnɑːnə/. The middle syllable is stressed, so it cannot hold a schwa.",
       "a": [
-       "in the first and the last syllable",
-       "in the middle syllable",
-       "in all three syllables"
+       "ba",
+       "na",
+       "na"
+      ],
+      "r": [
+       0,
+       2
       ]
      },
      "more": "The schwa is the sound of a lazy mouth: open it a little, move nothing, and let the voice out. English hurries over weak syllables, so most of their vowels fall into this resting position, whatever letter is written."
@@ -1037,14 +1020,12 @@
       ]
      ],
      "ask": {
-      "k": "?",
-      "q": "Which is the transcription of *village*?",
+      "k": "i",
+      "q": "Transcribe *village*.",
       "why": "The stress is on the first syllable, the second is weak, and the end sounds like the end of *bridge*.",
       "a": [
-       "/ˈvɪlɪdʒ/",
-       "/ˈvɪleɪdʒ/",
-       "/vɪˈlɪdʒ/",
-       "/ˈvɪlæɡ/"
+       "vɪlɪdʒ",
+       "vɪlədʒ"
       ]
      },
      "more": "Think of yourself as a recorder, not a speller. A recorder does not know that *walk* has an *l*. It only stores what arrives: /w/, /ɔː/, /k/. When you have finished, count your symbols, say them one by one, and check that you can hear each of them in the word."
@@ -1052,72 +1033,57 @@
    ],
    "ex": [
     {
-     "title": "The right symbol",
+     "title": "Write the symbol",
      "q": [
       {
-       "k": "?",
+       "k": "i",
        "q": "The first sound of *chocolate*",
-       "why": "It begins like *chicken*.",
+       "why": "It begins like *chicken*. This one sound is written with two signs.",
        "at": 2,
        "a": [
-        "/tʃ/",
-        "/ʃ/",
-        "/k/",
-        "/dʒ/"
+        "tʃ"
        ]
       },
       {
-       "k": "?",
+       "k": "i",
        "q": "The last sound of *long*",
        "why": "The letters *ng* spell one sound here.",
        "at": 2,
        "a": [
-        "/ŋ/",
-        "/n/",
-        "/ɡ/",
-        "/nɡ/"
+        "ŋ"
        ]
       },
       {
-       "k": "?",
+       "k": "i",
        "q": "The first sound of *those*",
        "why": "The voice is on, as in *they*. *Thumb* has /θ/.",
        "at": 2,
        "a": [
-        "/ð/",
-        "/θ/",
-        "/z/",
-        "/d/"
+        "ð"
        ]
       },
       {
-       "k": "?",
+       "k": "i",
        "q": "The vowel of *nurse*",
-       "why": "The same vowel as in *girl*.",
+       "why": "The same long vowel as in *girl*.",
        "at": 3,
        "a": [
-        "/ɜː/",
-        "/e/",
-        "/ʊ/",
-        "/ɔː/"
+        "ɜː"
        ]
       },
       {
-       "k": "?",
+       "k": "i",
        "q": "The vowel of *foot*",
        "why": "Short, as in *good*. The long /uː/ is in *food*.",
        "at": 3,
        "a": [
-        "/ʊ/",
-        "/uː/",
-        "/ɒ/",
-        "/ʌ/"
+        "ʊ"
        ]
       }
      ]
     },
     {
-     "title": "Read the transcription",
+     "title": "Read and transcribe",
      "q": [
       {
        "k": "t",
@@ -1130,15 +1096,6 @@
       },
       {
        "k": "t",
-       "q": "Write in ordinary spelling: /ˈtiːtʃə/",
-       "why": "Two syllables, and the second is a schwa.",
-       "at": 4,
-       "a": [
-        "teacher"
-       ]
-      },
-      {
-       "k": "t",
        "q": "Write in ordinary spelling: /brɪdʒ/",
        "why": "The letters *dge* spell the single sound /dʒ/.",
        "at": 4,
@@ -1147,24 +1104,30 @@
        ]
       },
       {
-       "k": "t",
-       "q": "Write in ordinary spelling: /ˈsiːkrət/",
-       "why": "The weak vowel is written *e*.",
+       "k": "i",
+       "q": "Transcribe *ship*.",
+       "why": "Three sounds. The letters *sh* are one sound, and the vowel is short.",
        "at": 4,
        "a": [
-        "secret"
+        "ʃɪp"
        ]
       },
       {
-       "k": "?",
-       "q": "Which transcription of *thirty* is correct?",
-       "why": "Voiceless /θ/ as in *thumb*, then the vowel of *girl*.",
+       "k": "i",
+       "q": "Transcribe *moon*.",
+       "why": "Three sounds, with a long vowel in the middle.",
        "at": 4,
        "a": [
-        "/ˈθɜːti/",
-        "/ˈðɜːti/",
-        "/ˈtɜːti/",
-        "/ˈθiːrti/"
+        "muːn"
+       ]
+      },
+      {
+       "k": "i",
+       "q": "Transcribe *thin*.",
+       "why": "Three sounds. The first is voiceless, as in *thumb*.",
+       "at": 4,
+       "a": [
+        "θɪn"
        ]
       }
      ]
@@ -1239,14 +1202,11 @@
       ]
      ],
      "ask": {
-      "k": "?",
+      "k": "i",
       "q": "What is the voiced partner of /f/?",
       "why": "Lips and teeth stay in the same place. Only the voice is added.",
       "a": [
-       "/v/",
-       "/b/",
-       "/θ/",
-       "/p/"
+       "v"
       ]
      },
      "more": "Cover both ears with your hands and say *fff*, then *vvv*. For the second you hear a loud buzz in your head. That is the voice. If a sound buzzes, call it voiced. Whispering turns the buzz off, and that is why *bat* and *pat* are hard to tell apart in a whisper."
@@ -1272,13 +1232,11 @@
       ]
      ],
      "ask": {
-      "k": "?",
-      "q": "How is the ending of *laughed* pronounced?",
+      "k": "i",
+      "q": "Write the sound of the ending: *laughed*",
       "why": "*Laugh* ends in the sound /f/, which is voiceless, so the ending is /t/. The letters do not matter.",
       "a": [
-       "/t/",
-       "/d/",
-       "/ɪd/"
+       "t"
       ]
      },
      "more": "The rule saves effort. If the voice is already off at the end of the word, it stays off: /t/, /s/. If it is on, it stays on: /d/, /z/. And when the word already ends in something like the ending itself, two similar sounds would melt together, so English puts a small vowel between them: *needed*, *roses*."
@@ -1381,14 +1339,11 @@
       ]
      ],
      "ask": {
-      "k": "?",
-      "q": "Give the full name of /s/.",
+      "k": "t",
+      "q": "Write the full name of /s/, in three words.",
       "why": "No voice, at the ridge, with friction.",
       "a": [
-       "voiceless alveolar fricative",
-       "voiced alveolar fricative",
-       "voiceless alveolar stop",
-       "voiceless dental fricative"
+       "voiceless alveolar fricative"
       ]
      },
      "more": "Imagine water in a hose. Block it completely and let go: a stop. Pinch it so that it hisses: a fricative. Block it, then let it hiss: an affricate. Send it through another pipe, the nose: a nasal. Let it run round both sides of your finger: a lateral. Only bring your finger near it: an approximant."
@@ -1396,61 +1351,53 @@
    ],
    "ex": [
     {
-     "title": "Endings",
+     "title": "Write the sound or sounds of the ending",
      "q": [
       {
-       "k": "?",
-       "q": "*asked* ends in",
+       "k": "i",
+       "q": "*asked*",
        "why": "/k/ is voiceless.",
        "at": 2,
        "a": [
-        "/t/",
-        "/d/",
-        "/ɪd/"
+        "t"
        ]
       },
       {
-       "k": "?",
-       "q": "*rained* ends in",
+       "k": "i",
+       "q": "*rained*",
        "why": "/n/ is voiced.",
        "at": 2,
        "a": [
-        "/d/",
-        "/t/",
-        "/ɪd/"
+        "d"
        ]
       },
       {
-       "k": "?",
-       "q": "*waited* ends in",
+       "k": "i",
+       "q": "*waited*",
        "why": "After /t/ a vowel is needed.",
        "at": 2,
        "a": [
-        "/ɪd/",
-        "/t/",
-        "/d/"
+        "ɪd",
+        "əd"
        ]
       },
       {
-       "k": "?",
-       "q": "*boxes* ends in",
+       "k": "i",
+       "q": "*boxes*",
        "why": "The word *box* ends in /s/, so a vowel is needed.",
        "at": 2,
        "a": [
-        "/ɪz/",
-        "/s/",
-        "/z/"
+        "ɪz",
+        "əz"
        ]
       },
       {
-       "k": "?",
-       "q": "*rivers* ends in",
+       "k": "i",
+       "q": "*rivers*",
        "why": "In RP *river* ends in a vowel, and all vowels are voiced.",
        "at": 2,
        "a": [
-        "/z/",
-        "/s/",
-        "/ɪz/"
+        "z"
        ]
       }
      ]
@@ -1459,63 +1406,48 @@
      "title": "Who am I?",
      "q": [
       {
-       "k": "?",
+       "k": "i",
        "q": "I am a voiced velar stop.",
        "why": "As in *gate*. /k/ is my voiceless partner.",
        "at": 4,
        "a": [
-        "/ɡ/",
-        "/k/",
-        "/ŋ/",
-        "/d/"
+        "ɡ"
        ]
       },
       {
-       "k": "?",
+       "k": "i",
        "q": "I am a voiceless post-alveolar fricative.",
        "why": "As in *shoe*.",
        "at": 4,
        "a": [
-        "/ʃ/",
-        "/ʒ/",
-        "/tʃ/",
-        "/s/"
+        "ʃ"
        ]
       },
       {
-       "k": "?",
-       "q": "The full name of /n/ is",
-       "why": "The tongue is on the ridge, and the air leaves by the nose.",
+       "k": "i",
+       "q": "I am a voiced labio-dental fricative.",
+       "why": "As in *very*. /f/ is my voiceless partner.",
        "at": 4,
        "a": [
-        "voiced alveolar nasal",
-        "voiced velar nasal",
-        "voiced alveolar stop",
-        "voiceless alveolar nasal"
+        "v"
        ]
       },
       {
-       "k": "?",
-       "q": "Which sound is *not* made at the same place as the others?",
-       "why": "/v/ is labio-dental. The others are bilabial.",
-       "at": 3,
-       "a": [
-        "/v/",
-        "/p/",
-        "/b/",
-        "/m/"
-       ]
-      },
-      {
-       "k": "?",
-       "q": "Which sound differs in manner from the others?",
-       "why": "/l/ is a lateral. The others are fricatives.",
+       "k": "i",
+       "q": "I am a voiced alveolar lateral.",
+       "why": "As in *leg*. The air flows round the tongue.",
        "at": 4,
        "a": [
-        "/l/",
-        "/f/",
-        "/θ/",
-        "/z/"
+        "l"
+       ]
+      },
+      {
+       "k": "t",
+       "q": "Write the full name of /n/, in three words.",
+       "why": "Voice, place, manner. The tongue is on the ridge, and the air leaves by the nose.",
+       "at": 4,
+       "a": [
+        "voiced alveolar nasal"
        ]
       }
      ]
@@ -1654,72 +1586,57 @@
    ],
    "ex": [
     {
-     "title": "Find the vowel",
+     "title": "Write the vowel",
      "q": [
       {
-       "k": "?",
+       "k": "i",
        "q": "mid front unrounded, short",
        "why": "As in *ten*.",
        "at": 3,
        "a": [
-        "/e/",
-        "/æ/",
-        "/ɪ/",
-        "/ə/"
+        "e"
        ]
       },
       {
-       "k": "?",
+       "k": "i",
        "q": "low back unrounded, long",
        "why": "As in *star*.",
        "at": 3,
        "a": [
-        "/ɑː/",
-        "/ɔː/",
-        "/uː/",
-        "/ɒ/"
+        "ɑː"
        ]
       },
       {
-       "k": "?",
+       "k": "i",
        "q": "high back rounded, short",
        "why": "As in *good*.",
        "at": 3,
        "a": [
-        "/ʊ/",
-        "/uː/",
-        "/ɒ/",
-        "/ɪ/"
+        "ʊ"
        ]
       },
       {
-       "k": "?",
+       "k": "i",
        "q": "mid central unrounded, long",
        "why": "As in *girl*. The schwa is its short, weak neighbour.",
        "at": 3,
        "a": [
-        "/ɜː/",
-        "/ə/",
-        "/ʌ/",
-        "/e/"
+        "ɜː"
        ]
       },
       {
-       "k": "?",
+       "k": "i",
        "q": "low central unrounded, short",
        "why": "As in the first syllable of *mother*.",
        "at": 3,
        "a": [
-        "/ʌ/",
-        "/æ/",
-        "/ɑː/",
-        "/ə/"
+        "ʌ"
        ]
       }
      ]
     },
     {
-     "title": "Compare",
+     "title": "Compare and transcribe",
      "q": [
       {
        "k": "?",
@@ -1733,50 +1650,39 @@
        ]
       },
       {
-       "k": "?",
-       "q": "What is the main difference between /iː/ and /uː/, besides the lips?",
-       "why": "Both are high and long. One is front, the other back.",
-       "at": 2,
+       "k": "i",
+       "q": "Transcribe *said*.",
+       "why": "The spelling has two vowel letters, but the sound is the short vowel of *ten*.",
+       "at": 1,
        "a": [
-        "backness",
-        "height",
-        "length"
+        "sed"
        ]
       },
       {
-       "k": "?",
-       "q": "Which word has a different vowel?",
-       "why": "*Said* is /sed/. The others have /iː/.",
+       "k": "i",
+       "q": "Transcribe *key*.",
+       "why": "Two sounds. The vowel is long, as in *green*.",
        "at": 3,
        "a": [
-        "said",
-        "seed",
-        "tea",
-        "key"
+        "kiː"
        ]
       },
       {
-       "k": "?",
-       "q": "Which word has a different vowel?",
-       "why": "*Food* has the long /uː/. The others have /ʊ/.",
+       "k": "i",
+       "q": "Transcribe *wood*.",
+       "why": "The vowel is short, as in *good*. The long /uː/ is in *food*.",
        "at": 3,
        "a": [
-        "food",
-        "wood",
-        "cook",
-        "full"
+        "wʊd"
        ]
       },
       {
-       "k": "?",
+       "k": "i",
        "q": "Which vowel is never stressed?",
        "why": "The schwa lives only in weak syllables.",
        "at": 3,
        "a": [
-        "/ə/",
-        "/ɜː/",
-        "/ʌ/",
-        "/ɪ/"
+        "ə"
        ]
       }
      ]
@@ -1842,13 +1748,12 @@
       ]
      ],
      "ask": {
-      "k": "?",
-      "q": "How many phonemes are there in *train*, /treɪn/?",
+      "k": "t",
+      "q": "How many phonemes are there in *train*, /treɪn/? (write the number)",
       "why": "/t/, /r/, /eɪ/, /n/. The diphthong counts as one.",
       "a": [
-       "four",
-       "five",
-       "three"
+       "4",
+       "four"
       ]
      },
      "more": "A monophthong is a photograph and a diphthong is a very short film. Say *ah* and freeze: nothing changes. Say *eye* and try to freeze it: you must choose the beginning or the end, because the sound is the journey between them."
@@ -1907,14 +1812,11 @@
       ]
      ],
      "ask": {
-      "k": "?",
-      "q": "Which triphthong is in *flour*?",
+      "k": "i",
+      "q": "Write the triphthong of *flour*.",
       "why": "*Flour* and *flower* sound the same.",
       "a": [
-       "/aʊə/",
-       "/aɪə/",
-       "/əʊə/",
-       "/ɔɪə/"
+       "aʊə"
       ]
      },
      "more": "Take a diphthong you know and let it end in a schwa. *Why* + /ə/ gives the vowels of *wire*. *Now* + /ə/ gives those of *power*. The tongue makes two trips in one breath, and in fast speech it often cuts the corner in the middle."
@@ -1922,126 +1824,101 @@
    ],
    "ex": [
     {
-     "title": "Which diphthong?",
+     "title": "Write the diphthong",
      "q": [
       {
-       "k": "?",
+       "k": "i",
        "q": "*plane*",
        "why": "It rhymes with *train*.",
        "at": 2,
        "a": [
-        "/eɪ/",
-        "/aɪ/",
-        "/eə/"
+        "eɪ"
        ]
       },
       {
-       "k": "?",
+       "k": "i",
        "q": "*toy*",
        "why": "As in *boy*.",
        "at": 2,
        "a": [
-        "/ɔɪ/",
-        "/aɪ/",
-        "/əʊ/"
+        "ɔɪ"
        ]
       },
       {
-       "k": "?",
+       "k": "i",
        "q": "*cloud*",
        "why": "As in *now*.",
        "at": 2,
        "a": [
-        "/aʊ/",
-        "/əʊ/",
-        "/ɔɪ/"
+        "aʊ"
        ]
       },
       {
-       "k": "?",
+       "k": "i",
        "q": "*stone*",
        "why": "As in *go*.",
        "at": 2,
        "a": [
-        "/əʊ/",
-        "/aʊ/",
-        "/ɒ/"
+        "əʊ"
        ]
       },
       {
-       "k": "?",
+       "k": "i",
        "q": "*chair*",
        "why": "As in *hair*. *Cheer* has /ɪə/.",
        "at": 2,
        "a": [
-        "/eə/",
-        "/ɪə/",
-        "/eɪ/"
+        "eə"
        ]
       }
      ]
     },
     {
-     "title": "Find the stranger",
+     "title": "Transcribe the word",
      "q": [
       {
-       "k": "?",
-       "q": "Which word has a different vowel sound?",
-       "why": "*Dear* has /ɪə/. The others have /eə/.",
+       "k": "i",
+       "q": "*boat*",
+       "why": "The vowel is the one in *go*.",
        "at": 2,
        "a": [
-        "dear",
-        "bear",
-        "hair",
-        "care"
+        "bəʊt"
        ]
       },
       {
-       "k": "?",
-       "q": "Which word has a different vowel sound?",
-       "why": "*Town* has /aʊ/. The others have /əʊ/. The spelling is no help.",
+       "k": "i",
+       "q": "*night*",
+       "why": "Three sounds. The letters *gh* are not pronounced.",
        "at": 2,
        "a": [
-        "town",
-        "grow",
-        "show",
-        "know"
+        "naɪt"
        ]
       },
       {
-       "k": "?",
-       "q": "Which diphthong moves towards /ʊ/?",
-       "why": "Look at the second symbol: it is where the sound arrives. /ʊə/ begins there and leaves.",
+       "k": "i",
+       "q": "*town*",
+       "why": "The vowel is the one in *now*, and not the one in *grow*.",
        "at": 2,
        "a": [
-        "/aʊ/",
-        "/aɪ/",
-        "/ʊə/",
-        "/eɪ/"
+        "taʊn"
        ]
       },
       {
-       "k": "?",
-       "q": "Which word contains a triphthong?",
-       "why": "*Hire* is /haɪə/.",
+       "k": "i",
+       "q": "*here*",
+       "why": "The vowel is the one in *near*. No /r/ at the end in RP.",
+       "at": 2,
+       "a": [
+        "hɪə"
+       ]
+      },
+      {
+       "k": "i",
+       "q": "*hire*",
+       "why": "A triphthong, as in *fire*.",
        "at": 3,
        "a": [
-        "hire",
-        "hair",
-        "here",
-        "high"
-       ]
-      },
-      {
-       "k": "?",
-       "q": "Which word contains a monophthong?",
-       "why": "*Book* has /ʊ/, which does not move.",
-       "at": 1,
-       "a": [
-        "book",
-        "bike",
-        "boat",
-        "boy"
+        "haɪə"
        ]
       }
      ]
@@ -2155,14 +2032,18 @@
       ]
      ],
      "ask": {
-      "k": "?",
-      "q": "Which letter is silent in *wreck*?",
+      "k": "m",
+      "q": "Tap the silent letter.",
       "why": "*W* is silent before *r* at the beginning of a word.",
       "a": [
        "w",
        "r",
-       "e",
-       "none"
+       "i",
+       "s",
+       "t"
+      ],
+      "r": [
+       0
       ]
      },
      "more": "Learn silent letters by their neighbours and not word by word. A silent letter nearly always stands beside a particular friend: **k**n, **w**r, m**b**, m**n**, s**t**le, **p**s. When you meet a new word with one of these pairs, you can guess its pronunciation, and you will usually be right."
@@ -2251,7 +2132,7 @@
      ]
     },
     {
-     "title": "Twins and false twins",
+     "title": "Same sound, silent letter",
      "q": [
       {
        "k": "t",
@@ -2287,23 +2168,21 @@
        ]
       },
       {
-       "k": "?",
-       "q": "Choose the word: Do not ___ your ticket.",
-       "why": "*Lose* /luːz/ is the verb. *Loose* /luːs/ means not tight.",
-       "at": 3,
+       "k": "i",
+       "q": "Transcribe *knee*.",
+       "why": "The *k* is silent before *n*, so there are two sounds.",
+       "at": 2,
        "a": [
-        "lose",
-        "loose"
+        "niː"
        ]
       },
       {
-       "k": "?",
-       "q": "The *g* of *design* is silent, but it is heard in *designate*. It is",
-       "why": "It is heard in a relative.",
-       "at": 1,
+       "k": "i",
+       "q": "Transcribe *calm*.",
+       "why": "The *l* is silent before *m*, and the vowel is long.",
+       "at": 2,
        "a": [
-        "inert",
-        "empty"
+        "kɑːm"
        ]
       }
      ]
@@ -2370,13 +2249,12 @@
       ]
      ],
      "ask": {
-      "k": "?",
-      "q": "How many syllables are there in *stopped*?",
+      "k": "t",
+      "q": "How many syllables are there in *stopped*? (write the number)",
       "why": "/stɒpt/. Two vowel letters, one vowel sound.",
       "a": [
-       "one",
-       "two",
-       "three"
+       "1",
+       "one"
       ]
      },
      "more": "Put your hand flat under your chin and say the word naturally. For each vowel sound your jaw drops. The number of drops is the number of syllables. *Strength* has eight letters and one drop. *Idea* has four letters and three."
@@ -2402,14 +2280,11 @@
       ]
      ],
      "ask": {
-      "k": "?",
-      "q": "What is the coda of *help*?",
+      "k": "i",
+      "q": "Write the coda of *help*.",
       "why": "Everything after the vowel. /elp/ is the rhyme.",
       "a": [
-       "/lp/",
-       "/p/",
-       "/elp/",
-       "/h/"
+       "lp"
       ]
      },
      "more": "A syllable is like a sandwich in which only the filling is compulsory. The vowel is the filling. There may be bread before it (onset), after it (coda), on both sides, or none at all, as in *eye*. Poets rhyme with the filling and the lower slice together: *l-ight, n-ight, br-ight*."
@@ -2497,39 +2372,30 @@
        ]
       },
       {
-       "k": "?",
-       "q": "The onset of *splash* is",
+       "k": "i",
+       "q": "Write the onset of *splash*.",
        "why": "All the consonants before the vowel.",
        "at": 2,
        "a": [
-        "/spl/",
-        "/s/",
-        "/sp/",
-        "/ʃ/"
+        "spl"
        ]
       },
       {
-       "k": "?",
-       "q": "The nucleus of *train* is",
+       "k": "i",
+       "q": "Write the nucleus of *train*.",
        "why": "The whole diphthong is the nucleus.",
        "at": 2,
        "a": [
-        "/eɪ/",
-        "/tr/",
-        "/n/",
-        "/e/"
+        "eɪ"
        ]
       },
       {
-       "k": "?",
-       "q": "Which word is an open syllable?",
-       "why": "/bluː/ has no coda.",
-       "at": 3,
+       "k": "i",
+       "q": "Write the coda of *milk*.",
+       "why": "All the consonants after the vowel.",
+       "at": 2,
        "a": [
-        "blue",
-        "book",
-        "eight",
-        "arm"
+        "lk"
        ]
       }
      ]
@@ -2656,13 +2522,16 @@
       ]
      ],
      "ask": {
-      "k": "?",
-      "q": "Which syllable is stressed in *computer*?",
+      "k": "m",
+      "q": "Tap the stressed syllable.",
       "why": "comPUter.",
       "a": [
-       "the second",
-       "the first",
-       "the third"
+       "com",
+       "pu",
+       "ter"
+      ],
+      "r": [
+       1
       ]
      },
      "more": "Stretch a rubber band between your fingers while you say the word. Pull on the strong syllable, relax on the others: ba-**NAAA**-na. A stressed syllable takes more time, more voice and a clear vowel. The others shrink to make room for it."
@@ -2684,14 +2553,19 @@
       ]
      ],
      "ask": {
-      "k": "?",
-      "q": "In *She can play the guitar*, which words are normally stressed?",
+      "k": "m",
+      "q": "Tap the two words that are normally stressed.",
       "why": "They carry the content. The rest is weak: /kən/, /ðə/.",
       "a": [
-       "play, guitar",
-       "she, can",
-       "can, the",
-       "she, the"
+       "She",
+       "can",
+       "play",
+       "the",
+       "guitar."
+      ],
+      "r": [
+       2,
+       4
       ]
      },
      "more": "Compare a word with a street at night. The primary stress is the big lamp, and there is only one. Secondary stress is a smaller lamp, found in long words. The unstressed syllables are the dark parts between. A sentence works in the same way: content words are lit, and grammar words stay in the dark unless you want to point at them."
@@ -2721,12 +2595,15 @@
       ]
      ],
      "ask": {
-      "k": "?",
-      "q": "*They will ___ the new song tomorrow.* How is *record* stressed here?",
+      "k": "m",
+      "q": "*They will record the new song tomorrow.* Tap the stressed syllable of *record*.",
       "why": "It is a verb here, so the stress is on the second syllable.",
       "a": [
-       "reCORD",
-       "REcord"
+       "re",
+       "cord"
+      ],
+      "r": [
+       1
       ]
      },
      "more": "Try the word after *the* and after *to*. If *the ___* sounds natural, treat it as a noun and stress the beginning: *the PREsent*. If *to ___* sounds natural, treat it as a verb and stress the end: *to preSENT*. This is a strong tendency and not a law, so check new words in a dictionary."
@@ -2769,74 +2646,76 @@
    ],
    "ex": [
     {
-     "title": "Where is the stress?",
+     "title": "Write only the stressed syllable",
      "q": [
       {
-       "k": "?",
-       "q": "*umbrella*",
-       "why": "The middle syllable.",
+       "k": "t",
+       "q": "*um-brel-la*",
+       "why": "The middle syllable: umBRELla.",
        "at": 1,
        "a": [
-        "umBRELla",
-        "UMbrella",
-        "umbrelLA"
+        "brel"
        ]
       },
       {
-       "k": "?",
-       "q": "*explain* (verb)",
-       "why": "A verb of two syllables with a strong ending.",
+       "k": "t",
+       "q": "*ex-plain* (verb)",
+       "why": "A verb of two syllables with a strong ending: exPLAIN.",
        "at": 3,
        "a": [
-        "exPLAIN",
-        "EXplain"
+        "plain"
        ]
       },
       {
-       "k": "?",
-       "q": "*lazy* (adjective)",
-       "why": "Adjectives usually take the first.",
+       "k": "t",
+       "q": "*la-zy* (adjective)",
+       "why": "Adjectives usually take the first: LAzy.",
        "at": 3,
        "a": [
-        "LAzy",
-        "laZY"
+        "la"
        ]
       },
       {
-       "k": "?",
-       "q": "This shop sells local *produce*.",
-       "why": "It is a noun here.",
+       "k": "t",
+       "q": "This shop sells local *pro-duce*.",
+       "why": "It is a noun here: PROduce.",
        "at": 3,
        "a": [
-        "PROduce",
-        "proDUCE"
+        "pro"
        ]
       },
       {
-       "k": "?",
-       "q": "*raincoat*",
-       "why": "A compound noun.",
+       "k": "t",
+       "q": "*rain-coat*",
+       "why": "A compound noun: RAINcoat.",
        "at": 4,
        "a": [
-        "RAINcoat",
-        "rainCOAT"
+        "rain"
        ]
       }
      ]
     },
     {
-     "title": "Reasons",
+     "title": "Reasons and transcription",
      "q": [
       {
-       "k": "?",
-       "q": "Which word does *not* follow the usual rule for nouns?",
-       "why": "*HoTEL* is borrowed from French and keeps its stress on the second syllable.",
+       "k": "i",
+       "q": "Transcribe the noun *garden*.",
+       "why": "Stress on the first syllable: /ˈɡɑːdn/. No /r/ in RP.",
        "at": 3,
        "a": [
-        "hotel",
-        "table",
-        "garden",
-        "pencil"
+        "ɡɑːdn",
+        "ɡɑːdən"
+       ]
+      },
+      {
+       "k": "i",
+       "q": "Transcribe the verb *begin*.",
+       "why": "Stress on the second syllable: /bɪˈɡɪn/.",
+       "at": 3,
+       "a": [
+        "bɪɡɪn",
+        "bəɡɪn"
        ]
       },
       {
@@ -2871,18 +2750,6 @@
         "a compound adjective",
         "a compound noun",
         "a function word"
-       ]
-      },
-      {
-       "k": "?",
-       "q": "Which word is usually weak in a sentence?",
-       "why": "Short prepositions are function words.",
-       "at": 2,
-       "a": [
-        "from",
-        "house",
-        "quickly",
-        "read"
        ]
       }
      ]
@@ -2948,14 +2815,11 @@
       ]
      ],
      "ask": {
-      "k": "?",
-      "q": "What is the root of *rewriting*?",
+      "k": "t",
+      "q": "Write only the root of *rewriting*.",
       "why": "*Re-* is a prefix and *-ing* a suffix.",
       "a": [
-       "write",
-       "re-",
-       "-ing",
-       "writing"
+       "write"
       ]
      },
      "more": "Build the word like a train. The root is the engine, and the affixes are carriages: one or two in front, one or more behind. Take the carriages away one at a time: *dis-agree-ment-s*. If the engine can travel alone, it is free. If it never travels alone, like *-struct*, it is bound."
@@ -2977,13 +2841,17 @@
       ]
      ],
      "ask": {
-      "k": "?",
-      "q": "*energetic*",
+      "k": "m",
+      "q": "Tap the stressed syllable.",
       "why": "The stress is just before *-ic*.",
       "a": [
-       "enerGETic",
-       "ENergetic",
-       "eNERgetic"
+       "en",
+       "er",
+       "get",
+       "ic"
+      ],
+      "r": [
+       2
       ]
      },
      "more": "Group A endings point one step back. Find the ending, take one step to the left, and hit that syllable: e-co-**NO**-mic, in-for-**MA**-tion. It does not matter how long the word is, because you count from the end."
@@ -3042,68 +2910,76 @@
    ],
    "ex": [
     {
-     "title": "Put the stress",
+     "title": "Write only the stressed syllable",
      "q": [
       {
-       "k": "?",
-       "q": "*invitation*",
-       "why": "Just before *-tion*.",
+       "k": "t",
+       "q": "*in-vi-ta-tion*",
+       "why": "Just before *-tion*: inviTAtion.",
        "at": 2,
        "a": [
-        "inviTAtion",
-        "inVItation",
-        "INvitation"
+        "ta"
        ]
       },
       {
-       "k": "?",
-       "q": "*nationality*",
-       "why": "Third from the end: NAL-i-ty.",
+       "k": "t",
+       "q": "*na-tio-nal-i-ty*",
+       "why": "Third from the end: natioNALity.",
        "at": 4,
        "a": [
-        "natioNALity",
-        "NAtionality",
-        "nationaLIty"
+        "nal"
        ]
       },
       {
-       "k": "?",
-       "q": "*employee*",
-       "why": "*-ee* takes the stress.",
+       "k": "t",
+       "q": "*em-ploy-ee*",
+       "why": "*-ee* takes the stress: employEE.",
        "at": 3,
        "a": [
-        "employEE",
-        "EMployee",
-        "none of the syllables"
+        "ee"
        ]
       },
       {
-       "k": "?",
-       "q": "*musician*",
-       "why": "Just before *-ian*.",
+       "k": "t",
+       "q": "*mu-si-cian*",
+       "why": "Just before *-ian*: muSIcian.",
        "at": 2,
        "a": [
-        "muSIcian",
-        "MUsician",
-        "musiCIAN"
+        "si"
        ]
       },
       {
-       "k": "?",
-       "q": "*photography*",
-       "why": "Third from the end, with *-phy*.",
+       "k": "t",
+       "q": "*pho-tog-ra-phy*",
+       "why": "Third from the end, with *-phy*: phoTOGraphy.",
        "at": 4,
        "a": [
-        "phoTOGraphy",
-        "PHOtography",
-        "photoGRAPHy"
+        "tog"
        ]
       }
      ]
     },
     {
-     "title": "Does the stress move?",
+     "title": "Build and move",
      "q": [
+      {
+       "k": "t",
+       "q": "Write only the root of *unhelpful*.",
+       "why": "un + help + ful.",
+       "at": 1,
+       "a": [
+        "help"
+       ]
+      },
+      {
+       "k": "t",
+       "q": "Write the adjective in *-ic* that comes from *history*.",
+       "why": "And the stress moves: HIStory, hisTORic.",
+       "at": 2,
+       "a": [
+        "historic"
+       ]
+      },
       {
        "k": "?",
        "q": "*member → membership*",
@@ -3116,32 +2992,12 @@
       },
       {
        "k": "?",
-       "q": "*history → historic*",
-       "why": "HIStory, hisTORic.",
-       "at": 2,
-       "a": [
-        "It moves",
-        "It stays"
-       ]
-      },
-      {
-       "k": "?",
        "q": "*public → publicity*",
        "why": "PUBlic, pubLICity.",
        "at": 4,
        "a": [
         "It moves",
         "It stays"
-       ]
-      },
-      {
-       "k": "?",
-       "q": "*help → helpless*",
-       "why": "*-less* is neutral.",
-       "at": 4,
-       "a": [
-        "It stays",
-        "It moves"
        ]
       },
       {
@@ -3227,13 +3083,17 @@
       ]
      ],
      "ask": {
-      "k": "?",
-      "q": "A: Did you buy tea? B: No, I bought COFFEE. Why is *coffee* the pitch word?",
-      "why": "B contrasts coffee with tea.",
+      "k": "m",
+      "q": "A: Did you buy tea? Tap the pitch word in B's answer.",
+      "why": "B contrasts coffee with tea, so *coffee* corrects A.",
       "a": [
-       "It corrects A",
-       "It is the longest word",
-       "It is a verb"
+       "No,",
+       "I",
+       "bought",
+       "coffee."
+      ],
+      "r": [
+       3
       ]
      },
      "more": "The pitch word is the word that you would underline in ink. Ask what question your sentence answers. *Who* broke the vase? → **NORA** broke it. *What* did Nora break? → Nora broke the **VASE**. The new part of the answer gets the melody, and the old part stays flat."
@@ -3401,25 +3261,22 @@
      "title": "What does the voice say?",
      "q": [
       {
-       "k": "?",
-       "q": "\"SARA lost the key\" suggests",
-       "why": "The pitch word carries the contrast.",
+       "k": "t",
+       "q": "Write the pitch word of the answer. A: Who lost the key? B: Sara lost the key.",
+       "why": "The new information is the person.",
        "at": 1,
        "a": [
-        "It was Sara, and nobody else",
-        "She lost the key, and not the bag",
-        "She did not find it"
+        "Sara"
        ]
       },
       {
-       "k": "?",
-       "q": "\"Sara lost the KEY\" answers the question",
+       "k": "t",
+       "q": "Write the pitch word of the answer. A: What did Sara lose? B: Sara lost the key.",
        "why": "The new information is *the key*.",
        "at": 1,
        "a": [
-        "What did Sara lose?",
-        "Who lost the key?",
-        "Did Sara find the key?"
+        "key",
+        "the key"
        ]
       },
       {
@@ -3587,13 +3444,11 @@
       ]
      ],
      "ask": {
-      "k": "?",
-      "q": "Which glide joins *do it*?",
+      "k": "i",
+      "q": "Write the glide that joins *do it*.",
       "why": "*Do* ends in /uː/, with rounded lips.",
       "a": [
-       "/w/",
-       "/j/",
-       "none"
+       "w"
       ]
      },
      "more": "You do not have to add the glide. It comes by itself if you do not stop your voice. Look at your lips at the end of the first word. A smile gives /j/. A kiss gives /w/. If you hear a small cough between the vowels, you have stopped, so try again more smoothly."
@@ -3626,25 +3481,21 @@
        ]
       },
       {
-       "k": "?",
-       "q": "*she asked*",
+       "k": "i",
+       "q": "Write the glide that we hear in *she asked*.",
        "why": "*She* ends in /iː/.",
        "at": 3,
        "a": [
-        "glide /j/",
-        "glide /w/",
-        "an unreleased stop"
+        "j"
        ]
       },
       {
-       "k": "?",
-       "q": "*too old*",
+       "k": "i",
+       "q": "Write the glide that we hear in *too old*.",
        "why": "*Too* ends in /uː/.",
        "at": 3,
        "a": [
-        "glide /w/",
-        "glide /j/",
-        "the consonant is carried over"
+        "w"
        ]
       },
       {
@@ -3682,6 +3533,15 @@
        ]
       },
       {
+       "k": "t",
+       "q": "Write in ordinary spelling: *pi ki tup*",
+       "why": "The sounds /k/ and /t/ have moved to the next word.",
+       "at": 1,
+       "a": [
+        "pick it up"
+       ]
+      },
+      {
        "k": "?",
        "q": "In which phrase is the *r* pronounced in RP?",
        "why": "Only a vowel wakes it up.",
@@ -3702,17 +3562,6 @@
         "blue ink",
         "go in",
         "how odd"
-       ]
-      },
-      {
-       "k": "?",
-       "q": "What decides whether two words are linked by consonant and vowel?",
-       "why": "*Come in* is linked, though *come* is written with a final *e*.",
-       "at": 1,
-       "a": [
-        "the sounds",
-        "the letters",
-        "the number of syllables"
        ]
       }
      ]
@@ -3735,6 +3584,51 @@
   }
  ],
  "review": [
+  {
+   "k": "t",
+   "q": "Write it without the contraction: *They'll wait.*",
+   "why": "The *'ll* is *will*.",
+   "at": 2,
+   "a": [
+    "They will wait"
+   ]
+  },
+  {
+   "k": "i",
+   "q": "Transcribe *church*.",
+   "why": "The first and the last sound are the same, and the vowel is the one in *girl*.",
+   "at": 4,
+   "a": [
+    "tʃɜːtʃ"
+   ]
+  },
+  {
+   "k": "i",
+   "q": "Write the sound of the ending: *stopped*",
+   "why": "/p/ is voiceless.",
+   "at": 5,
+   "a": [
+    "t"
+   ]
+  },
+  {
+   "k": "i",
+   "q": "Transcribe *road*.",
+   "why": "The vowel is the one in *go*.",
+   "at": 7,
+   "a": [
+    "rəʊd"
+   ]
+  },
+  {
+   "k": "i",
+   "q": "Transcribe *know*.",
+   "why": "The *k* is silent, so there are two sounds.",
+   "at": 8,
+   "a": [
+    "nəʊ"
+   ]
+  },
   {
    "k": "?",
    "q": "*Table* and *mesa* name the same object. The sound of a word is therefore",
@@ -3899,6 +3793,308 @@
     "/j/",
     "/w/",
     "a held consonant"
+   ]
+  }
+ ],
+ "extra": [
+  {
+   "k": "i",
+   "q": "*cheese*",
+   "why": "It begins like *chicken*, the vowel is long, and the last sound is voiced.",
+   "at": 4,
+   "a": [
+    "tʃiːz"
+   ]
+  },
+  {
+   "k": "i",
+   "q": "*juice*",
+   "why": "The first sound is the one in *bridge*. The last is voiceless.",
+   "at": 4,
+   "a": [
+    "dʒuːs"
+   ]
+  },
+  {
+   "k": "i",
+   "q": "*yes*",
+   "why": "The letter *y* is the sound /j/ here.",
+   "at": 4,
+   "a": [
+    "jes"
+   ]
+  },
+  {
+   "k": "i",
+   "q": "*wash*",
+   "why": "The letter *a* has the vowel of *dog* after *w*.",
+   "at": 4,
+   "a": [
+    "wɒʃ"
+   ]
+  },
+  {
+   "k": "i",
+   "q": "*bird*",
+   "why": "The vowel of *girl*. No /r/ in RP.",
+   "at": 4,
+   "a": [
+    "bɜːd"
+   ]
+  },
+  {
+   "k": "i",
+   "q": "*king*",
+   "why": "Three sounds: *ng* is one.",
+   "at": 4,
+   "a": [
+    "kɪŋ"
+   ]
+  },
+  {
+   "k": "i",
+   "q": "*book*",
+   "why": "Two letters *o*, but one short vowel.",
+   "at": 4,
+   "a": [
+    "bʊk"
+   ]
+  },
+  {
+   "k": "i",
+   "q": "*mother*",
+   "why": "The *th* is voiced, and the word ends in a schwa.",
+   "at": 4,
+   "a": [
+    "mʌðə"
+   ]
+  },
+  {
+   "k": "i",
+   "q": "*sister*",
+   "why": "The last syllable is weak, so it has a schwa.",
+   "at": 4,
+   "a": [
+    "sɪstə"
+   ]
+  },
+  {
+   "k": "i",
+   "q": "*father*",
+   "why": "A long vowel first, then the voiced *th* and a schwa.",
+   "at": 4,
+   "a": [
+    "fɑːðə"
+   ]
+  },
+  {
+   "k": "i",
+   "q": "*door*",
+   "why": "Two sounds in RP: the *r* is not pronounced.",
+   "at": 4,
+   "a": [
+    "dɔː"
+   ]
+  },
+  {
+   "k": "i",
+   "q": "*car*",
+   "why": "Two sounds in RP: the *r* is not pronounced.",
+   "at": 4,
+   "a": [
+    "kɑː"
+   ]
+  },
+  {
+   "k": "i",
+   "q": "*thumb*",
+   "why": "Three sounds. The *b* is silent.",
+   "at": 4,
+   "a": [
+    "θʌm"
+   ]
+  },
+  {
+   "k": "i",
+   "q": "*singer*",
+   "why": "No /ɡ/ in the middle, and a schwa at the end.",
+   "at": 4,
+   "a": [
+    "sɪŋə"
+   ]
+  },
+  {
+   "k": "i",
+   "q": "*laughed*",
+   "why": "/f/ is voiceless, so the ending is /t/.",
+   "at": 5,
+   "a": [
+    "lɑːft"
+   ]
+  },
+  {
+   "k": "i",
+   "q": "*dogs*",
+   "why": "/ɡ/ is voiced, so the ending is /z/.",
+   "at": 5,
+   "a": [
+    "dɒɡz"
+   ]
+  },
+  {
+   "k": "i",
+   "q": "*needed*",
+   "why": "After /d/ the ending needs a vowel.",
+   "at": 5,
+   "a": [
+    "niːdɪd",
+    "niːdəd"
+   ]
+  },
+  {
+   "k": "i",
+   "q": "*watches*",
+   "why": "After a hissing sound the ending needs a vowel.",
+   "at": 5,
+   "a": [
+    "wɒtʃɪz",
+    "wɒtʃəz"
+   ]
+  },
+  {
+   "k": "i",
+   "q": "*time*",
+   "why": "The final *e* is silent.",
+   "at": 7,
+   "a": [
+    "taɪm"
+   ]
+  },
+  {
+   "k": "i",
+   "q": "*house*",
+   "why": "The vowel is the one in *now*, and the last sound is voiceless.",
+   "at": 7,
+   "a": [
+    "haʊs"
+   ]
+  },
+  {
+   "k": "i",
+   "q": "*hair*",
+   "why": "A centring diphthong. No /r/ in RP.",
+   "at": 7,
+   "a": [
+    "heə"
+   ]
+  },
+  {
+   "k": "i",
+   "q": "*train*",
+   "why": "Four sounds: the diphthong counts as one.",
+   "at": 7,
+   "a": [
+    "treɪn"
+   ]
+  },
+  {
+   "k": "i",
+   "q": "*nose*",
+   "why": "The vowel is the one in *go*, and the *s* is voiced.",
+   "at": 7,
+   "a": [
+    "nəʊz"
+   ]
+  },
+  {
+   "k": "i",
+   "q": "*joke*",
+   "why": "It begins like *juice*, and the vowel is the one in *go*.",
+   "at": 7,
+   "a": [
+    "dʒəʊk"
+   ]
+  },
+  {
+   "k": "i",
+   "q": "*near*",
+   "why": "A centring diphthong. No /r/ in RP.",
+   "at": 7,
+   "a": [
+    "nɪə"
+   ]
+  },
+  {
+   "k": "i",
+   "q": "*flower*",
+   "why": "A triphthong.",
+   "at": 7,
+   "a": [
+    "flaʊə"
+   ]
+  },
+  {
+   "k": "i",
+   "q": "*knife*",
+   "why": "The *k* and the *e* are silent.",
+   "at": 8,
+   "a": [
+    "naɪf"
+   ]
+  },
+  {
+   "k": "i",
+   "q": "*write*",
+   "why": "The *w* and the *e* are silent.",
+   "at": 8,
+   "a": [
+    "raɪt"
+   ]
+  },
+  {
+   "k": "i",
+   "q": "*walk*",
+   "why": "The *l* is silent before *k*.",
+   "at": 8,
+   "a": [
+    "wɔːk"
+   ]
+  },
+  {
+   "k": "i",
+   "q": "*half*",
+   "why": "The *l* is silent before *f*.",
+   "at": 8,
+   "a": [
+    "hɑːf"
+   ]
+  },
+  {
+   "k": "i",
+   "q": "*listen*",
+   "why": "The *t* is silent after *s*.",
+   "at": 8,
+   "a": [
+    "lɪsn",
+    "lɪsən"
+   ]
+  },
+  {
+   "k": "i",
+   "q": "*climb*",
+   "why": "The *b* is silent after *m*.",
+   "at": 8,
+   "a": [
+    "klaɪm"
+   ]
+  },
+  {
+   "k": "i",
+   "q": "*autumn*",
+   "why": "The *n* is silent after *m*.",
+   "at": 8,
+   "a": [
+    "ɔːtəm"
    ]
   }
  ]

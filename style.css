@@ -80,4 +80,12 @@ input{font:inherit;color:inherit;background:none;border:0;border-bottom:2px soli
 footer{padding:10px 20px 12px;text-align:center;font-style:italic;font-size:19px}
 /* explanations are black; examples (--ex) and practice (--pr) each have a colour from the course */
 .e,.p em,.r em,.why em,.tree .w{color:var(--ex);fill:var(--ex)}
-.q legend,.opts,.ord,.pool,.q input{color:var(--pr)}
+.q legend,.opts,.ord,.pool,.tap,.keyb,.q input{color:var(--pr)}
+/* tap the words */
+.tap{display:flex;flex-wrap:wrap;gap:2px 4px}.tap button{padding:6px 7px 9px;min-height:46px;min-width:34px}
+.tap button:enabled{border-bottom:1.5px dashed #1b1a1755}.tap button[aria-pressed=true]{background:var(--line) no-repeat 0 100%/100% 8px;border-bottom-color:transparent}.tap.miss{opacity:.7}
+/* keyboard of phonetic symbols */
+input.ipa{letter-spacing:.04em;font-size:1.15em}
+.keyb{margin:12px 0 4px;max-width:520px}.keyb div{display:grid;grid-template-columns:repeat(8,1fr);border-bottom:1.5px solid #1b1a1744;padding:3px 0}.keyb div:last-child{border:0}
+.keyb button{min-height:42px;padding:0;text-align:center;font-size:22px;touch-action:manipulation}.keyb button:hover,.keyb button:active{background:#1b1a1712}.keyb .del{grid-column:span 8;font-style:italic;font-size:19px;text-align:right;padding-right:8px}
+input::placeholder{color:var(--g);opacity:1;font:italic 18px Baskervville,Baskerville,serif;letter-spacing:0}
