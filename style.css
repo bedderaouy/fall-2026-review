@@ -93,3 +93,6 @@ input::placeholder{color:var(--g);opacity:1;font:italic 18px Baskervville,Basker
 .q .tree{margin:6px 0 10px}.slot{cursor:pointer;outline:0}.slot rect{fill:var(--p);stroke:#1b1a1788;stroke-width:1.3;stroke-dasharray:4 3}
 .slot.on rect,.slot:focus-visible rect{stroke:var(--pr);stroke-width:2.6;stroke-dasharray:none}.tree .slot text{fill:var(--pr);font-size:18px}.tree .slot.bad text{fill:var(--r)}.slot.bad rect{stroke:var(--r)}
 .labels{display:grid;grid-template-columns:repeat(6,1fr);max-width:420px;color:var(--pr)}.labels button{min-height:44px;padding:0;text-align:center;font-size:21px}.labels button:hover,.labels button:active{background:#1b1a1712}
+/* the row of little trees */
+.grove{display:flex;gap:14px;margin:20px 0 8px}.grove svg{width:44px;height:46px;opacity:.4}.grove path{fill:none;stroke:var(--k);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.grove .now,.grove .yes,.grove .not{opacity:1}.grove .now path{stroke-width:2.6}.grove .yes .top{fill:#a4e3b0}.grove .not path{stroke:var(--r)}

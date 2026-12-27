@@ -48,9 +48,11 @@ function ask(q,o={}){const box=el('fieldset','q'),why=el('p','why');why.setAttri
  if(q.k==='b'){const want=[...q.a[0].matchAll(/\[(\w+)/g)].slice(1).map(x=>x[1]),put=want.map(()=>''),pic=el('div','grow',treeOf(q.a[0],1)),pad=el('div','labels'),G=[...pic.querySelectorAll('.slot')];let at=0,over=false;box.append(el('p','where','Tap a box, then tap its label.'),pic,pad);
   const draw=()=>G.forEach((g,j)=>{g.lastChild.textContent=put[j];g.classList.toggle('on',!over&&j===at);g.setAttribute('aria-label',`Label ${j+1}: ${put[j]||'empty'}`)});
   G.forEach((g,j)=>{g.onclick=()=>{if(!over){at=j;draw()}};g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();g.onclick()}}});
-  ['S','NP','VP','AP','PP','CP','Det','N','V','Adj','P','C'].forEach(t=>pad.append(btn('',t,()=>{put[at]=t;for(let j=1;j<=want.length;j++){const k=(at+j)%want.length;if(!put[k]){at=k;break}}val=put.every(Boolean)?put:null;o.change&&o.change();draw()})));draw();
+  ['S','NP','VP','AP','PP','CP','Det','N','V','Adj','P','C'].forEach(t=>pad.append(btn('',t,()=>{put[at]=t;G[at].classList.remove('bad');for(let j=1;j<=want.length;j++){const k=(at+j)%want.length;if(!put[k]||G[k].classList.contains('bad')){at=k;break}}val=put.every(Boolean)?put:null;o.change&&o.change();draw()})));draw();
   api.right=()=>put.every((x,j)=>x===want[j]);
-  api.mark=tell=>{const ok=api.right(),n=put.filter((x,j)=>x===want[j]).length;over=true;G.forEach((g,j)=>{if(put[j]!==want[j]){g.classList.add('bad');if(tell)put[j]=want[j]}g.removeAttribute('tabindex')});draw();pad.remove();verdict(ok,ok?'':` <em>${n} of ${want.length} labels ${n===1?'is':'are'} right.</em>`+(tell?' The right labels are now in the tree, and the ones you missed are in red.':' The wrong ones are in red.'));o.done&&o.done(ok)}}
+  // First check of a wrong tree: the wrong labels turn red and can be changed.
+  api.hint=()=>{const n=put.filter((x,j)=>x===want[j]).length;G.forEach((g,j)=>g.classList.toggle('bad',put[j]!==want[j]));at=put.findIndex((x,j)=>x!==want[j]);draw();why.innerHTML=`<b class="n">Not yet.</b> ${n} of ${want.length} labels ${n===1?'is':'are'} right. Correct the red ones, then check again.`};
+  api.mark=tell=>{const ok=api.right(),n=put.filter((x,j)=>x===want[j]).length;over=true;G.forEach((g,j)=>{g.classList.remove('bad');if(put[j]!==want[j]){g.classList.add('bad');if(tell)put[j]=want[j]}g.removeAttribute('tabindex')});draw();pad.remove();verdict(ok,ok?'':` <em>${n} of ${want.length} labels ${n===1?'is':'are'} right.</em>`+(tell?' The right labels are now in the tree, and the ones you missed are in red.':' The wrong ones are in red.'));o.done&&o.done(ok)}}
  if(q.k==='m'){const row=el('div','tap'),on=new Set;box.append(row);q.a.forEach((w,j)=>{const b=btn('',fmt(w),()=>{on.has(j)?on.delete(j):on.add(j);b.setAttribute('aria-pressed',on.has(j));val=on.size?on:null;o.change&&o.change()});b.setAttribute('aria-pressed',false);row.append(b)});
   api.right=()=>on.size===q.r.length&&q.r.every(j=>on.has(j));
   api.mark=tell=>{const ok=api.right();[...row.children].forEach((b,j)=>{b.disabled=true;if(on.has(j)&&!q.r.includes(j)&&tell)b.classList.add('no');if(tell||ok)b.setAttribute('aria-pressed',q.r.includes(j))});row.classList.toggle('miss',!ok&&!tell);verdict(ok);o.done&&o.done(ok)}}
@@ -126,7 +128,7 @@ function lesson(m,i){const l=L(m.id)[i],s=st8(m.id);if(!isOpen(m.id,i))return co
  function warm(k){body.append(el('h1','',esc(l.title)),el('p','','Two questions first. You have not studied this yet, so just choose what seems right to you.'));let go;const b=ask(l.warm[1],{instant:1,done:ok=>{mood(ok);go.hidden=false}});const a=ask(l.warm[0],{instant:1,done:ok=>{mood(ok);b.box.hidden=false}});b.box.hidden=true;body.append(a.box,b.box);go=next(k,'Begin the lesson',s.max[i]>0)}
  function more(d){const b=btn('quiet','Explain it another way',()=>{const x=el('div','more',`<p>${fmt(d.more)}</p>`);b.replaceWith(x)});return b}
  function idea(k){const d=l.ideas[k-1];body.append(el('h2','',fmt(d.title)),el('div','',textOf(d)),more(d));let go;const q=ask(d.ask,{instant:1,done:ok=>{mood(ok);go.hidden=false}});body.append(q.box);go=next(k,k===N?'To the exercises':'Go on',s.max[i]>k)}
- function drill(k){const n=k-N,x=l.ex[n-1];body.append(el('h2','',`Exercise ${n}. ${fmt(x.title)}`),el('p','',`Answer all five. You need four to ${n===1?'open the next exercise':'pass the lesson'}.`));
+ function drill(k){const n=k-N,x=l.ex[n-1];body.append(el('h2','',`Exercise ${n}. ${fmt(x.title)}`),el('p','',x.q.every(q=>q.k==='b')?'Build five trees, one at a time. If a tree is not right, you can correct it once. You need four to pass the lesson.':`Answer all five. You need four to ${n===1?'open the next exercise':'pass the lesson'}.`));
   test(x.q,body,{pass:()=>{R.mark(n-1);R.mood('yes',4000);if(n===2){s.done[i]=1}s.max[i]=Math.max(s.max[i],k+1);save()},fail:()=>R.mood('no',5000),
    after:(ok,sc,foot,wrong)=>{missed(m.id,wrong);if(ok)foot.append(btn('go',n===1?'To exercise 2':'Finish the lesson',()=>show(k+1)));else{foot.before(el('p','','Would you like to see the explanation again?'));foot.append(btn('go','Yes, show me',()=>again(k,wrong)),btn('go','No, I will try again',()=>show(k)))}}});
   const r=el('div','row');r.append(btn('quiet','Back to the lesson',()=>show(k===N+1?N:1)));body.append(r)}
@@ -136,7 +138,18 @@ function lesson(m,i){const l=L(m.id)[i],s=st8(m.id);if(!isOpen(m.id,i))return co
  show(step,true)}
 
 // A set of questions marked together. Four out of five (80%) are needed.
-function test(qs,into,o){const need=Math.ceil(qs.length*PASS-1e-9),msg=el('p','why');msg.setAttribute('role','status');const Q=remix(qs,qs,1).map((q,j)=>ask(q,{n:j+1,tag:o.tag&&o.tag(q),change:()=>msg.textContent=''}));Q.forEach(a=>into.append(a.box));const foot=el('div','row');
+// Trees come one at a time, from easy to hard the first time. Each tree has two chances.
+const NTH=['first','second','third','fourth','fifth','sixth'],NUM=['No','One','Two','Three','Four','Five'];
+function grove(qs,into,o){const T=was.has(qs)?remix(qs,qs,1):qs.slice(),need=Math.ceil(T.length*PASS-1e-9),res=[],row=el('div','grove'),count=el('p','where'),body=el('div');if(!was.has(qs))was.set(qs,0);into.append(row,count,body);
+ const bar=n=>{row.innerHTML=T.map((_,j)=>`<svg viewBox="0 0 44 46" role="img" aria-label="Tree ${j+1}: ${res[j]===1?'done':res[j]===0?'not right':j===n?'now':'to do'}" class="${res[j]===1?'yes':res[j]===0?'not':j===n?'now':''}"><path d="M22 45C23 38 21 32 22 26M22 36C18 33 15 31 13 27M22 33C26 31 29 28 31 25"/><path class="top" d="M22 27C12 31 4 25 7 18 2 11 10 4 16 6 20 0 29 1 31 7 39 7 42 15 37 20 38 27 29 30 22 27Z"/>${res[j]===1?'<path d="M14 16C17 18 18 20 20 22 23 17 26 13 31 9"/>':''}</svg>`).join('')};
+ const one=n=>{body.innerHTML='';bar(n);count.textContent=`Tree ${n+1} of ${T.length}`+(n===T.length-1?', the last one':'');let tried=0;
+  const a=ask(T[n],{change:()=>{if(!tried)msg.textContent=''}}),msg=el('p','why'),foot=el('div','row');msg.setAttribute('role','status');a.box.style.marginTop='14px';
+  const c=btn('go','Check this tree',()=>{if(!a.given())return msg.textContent='Fill every box first.';msg.textContent='';if(!a.right()&&!tried){tried=1;a.hint();return}const ok=a.right();a.mark(true);res[n]=ok?1:0;c.remove();bar(n+1);
+   const done=res.length===T.length,l=T.length-n-1;msg.textContent=(ok?`The ${NTH[n]} tree is done.`:`The ${NTH[n]} tree was not right this time.`)+(done?'':l===1?' One more to go.':` ${NUM[l]} to go.`);
+   if(!done){const b=btn('go','Next tree',()=>{one(n+1);into.scrollIntoView();const lg=body.querySelector('legend');lg.tabIndex=-1;lg.style.outline='none';lg.focus({preventScroll:true})});foot.append(b);return}
+   const sc=res.filter(Boolean).length,pass=sc>=need,h=el('h2','',`${sc} out of ${T.length} trees. `+(pass?'Passed.':`You need ${need}.`));count.textContent='';foot.before(h);pass?o.pass(sc):o.fail(sc);o.after(pass,sc,foot,T.filter((_,j)=>!res[j]))});
+  foot.append(c);body.append(a.box,msg,foot)};one(0)}
+function test(qs,into,o){if(!o.free&&qs.every(q=>q.k==='b'))return grove(qs,into,o);const need=Math.ceil(qs.length*PASS-1e-9),msg=el('p','why');msg.setAttribute('role','status');const Q=remix(qs,qs,1).map((q,j)=>ask(q,{n:j+1,tag:o.tag&&o.tag(q),change:()=>msg.textContent=''}));Q.forEach(a=>into.append(a.box));const foot=el('div','row');
  const b=btn('go','Check my answers',()=>{const miss=Q.findIndex(a=>!a.given());if(miss>=0){msg.textContent=`Question ${miss+1} has no answer yet.`;return}const wrong=Q.filter(a=>!a.right()).map(a=>a.q),sc=qs.length-wrong.length,ok=sc>=need;Q.forEach(a=>a.mark(ok||o.free));b.remove();
   const h=el('h2','',o.free?`${sc} out of ${qs.length}`:ok?`${sc} out of ${qs.length}. Passed.`:`${sc} out of ${qs.length}. You need ${need}.`);h.tabIndex=-1;h.style.outline='none';msg.before(h);msg.textContent=wrong.length?'Look above to see why '+(wrong.length>1?'some answers were':'one answer was')+' wrong.':'';ok?o.pass(sc):o.fail(sc);o.after(ok,sc,foot,wrong);h.focus({preventScroll:true});h.scrollIntoView({block:'center',behavior:calm?'auto':'smooth'})});
  foot.append(b);into.append(msg,foot)}
@@ -148,7 +161,8 @@ const missed=(id,qs)=>{const s=st8(id);s.miss=s.miss||{};bank(id).forEach(b=>{if
 const used=new Set();
 function pick(id){const s=st8(id),ms=s.miss||{},from=bank(id).filter(b=>S.open||s.done[b.i]),out=mix(from.filter(b=>ms[b.key])).slice(0,5),by={};
  let rest=from.filter(b=>!out.includes(b)&&!used.has(b));if(rest.length<10){from.forEach(b=>used.delete(b));rest=from.filter(b=>!out.includes(b))}
- out.push(...mix(rest.filter(b=>b.x)).slice(0,3));rest=rest.filter(b=>!b.x); // up to three extra words to transcribe or trees to build, when the student has reached them
+ let tree=out.some(b=>b.q.k==='b');rest=mix(rest).filter(b=>b.q.k!=='b'||(!tree&&(tree=true)));out.push(...rest.filter(b=>b.x).slice(0,3)); // one tree at most
+ rest=rest.filter(b=>!b.x); // up to three extra words to transcribe or trees to build, when the student has reached them
  const w=new Map(rest.map(b=>[b,Math.random()+(b.q.k==='?'?0:.6)]));rest.sort((a,b)=>w.get(a)-w.get(b)).forEach(b=>(by[b.i]=by[b.i]||[]).push(b)); // written answers come up more often than choices
  while(out.length<10&&Object.keys(by).length)for(const k of mix(Object.keys(by))){if(out.length>9)break;out.push(by[k].pop());if(!by[k].length)delete by[k]}
  out.forEach(b=>used.add(b));return out}
