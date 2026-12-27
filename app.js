@@ -6,8 +6,10 @@ const MOD=[
 const PASS=.8,KEY='inside-english-1',$=s=>document.querySelector(s),main=$('#main'),head=$('#top');
 
 // ---------- progress, kept on the student's own device ----------
-let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+// R holds every student who has used this device; S is the one who is studying now.
+let R={who:'',all:{}},S={};try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.all){R=x;S=R.all[R.who]||{}}else if(x){S=x;if(S.name)R.who='n:'+S.name.trim().toLowerCase()}}catch(e){}
+const save=()=>{R.all[R.who]=S;try{localStorage.setItem(KEY,JSON.stringify(R))}catch(e){}};
+function setName(n,fix){const k='n:'+n.toLowerCase();if(k!==R.who){if(fix&&R.all[k])return false;if(fix||!S.name&&!R.all[k])delete R.all[R.who];else{if(!S.name)delete R.all[R.who];S=R.all[k]||{}}R.who=k}S.name=n;save();return true}
 const st8=id=>S[id]=S[id]||{done:{},max:{},step:{},last:0};
 const L=id=>LESSONS[id].lessons,passed=id=>L(id).filter((_,i)=>st8(id).done[i]).length;
 const isOpen=(id,i)=>S.open||i===0||!!st8(id).done[i-1]||!!st8(id).done[i];
@@ -97,7 +99,7 @@ function road(cv,marks){let x=0,to=0,mood='',until=0,t0=performance.now(),raf,la
 
 // ---------- first page ----------
 function home(){document.body.className='home';document.title='Fall Term 2026 Review';document.body.style.removeProperty('--m');
- head.innerHTML='<img src="logo.png" width="341" height="322" alt="École Normale Supérieure"><div><h1>Fall Term 2026 Review</h1><p>Three courses to study on your own</p></div>';
+ head.innerHTML='<img src="logo.png" width="341" height="322" alt="École Normale Supérieure"><div><h1>Fall Term 2026 Review</h1><p>'+(S.name?`${esc(S.name)}. <a href="#name">Not you?</a>`:'Three courses to study on your own')+'</p></div>';
  main.innerHTML=MOD.map(m=>{const n=L(m.id).length,d=passed(m.id),c=current(m.id),s=st8(m.id),fresh=!d&&!s.max[0];const nx=c<0?(s.review?'You have finished this course.':'All lessons passed. The review test is open.'):`${fresh?'Begin with':'Go on with'} lesson ${c+1}, ${esc(L(m.id)[c].title)}`;
   return `<section class="panel" style="--b:${m.bg};--i:${m.ink}"><div class="pic"><canvas data-m="${m.id}" aria-hidden="true"></canvas></div><div class="in"><h2><a href="#${m.id}">${m.name}</a></h2><p class="next">${nx}</p>
   <svg viewBox="0 0 100 10" preserveAspectRatio="none" role="img" aria-label="${d} of ${n} lessons passed"><path d="M0 5C16 2 30 8 50 5S84 3 100 5" fill="none" stroke="${m.ink}" stroke-opacity=".45" stroke-width="1.5" vector-effect="non-scaling-stroke"/>${d?`<path d="M0 5C16 2 30 8 50 5S84 3 100 5" fill="none" stroke="${m.ink}" stroke-width="6" vector-effect="non-scaling-stroke" clip-path="inset(-20px ${100-d/n*100}% -20px 0)" />`:''}</svg>
@@ -112,7 +114,7 @@ function home(){document.body.className='home';document.title='Fall Term 2026 Re
 // ---------- pages of a course ----------
 function page(m,title){document.body.className='page';for(const [k,v] of [['--m',m.mark],['--ex',m.ex],['--pr',m.pr]])document.body.style.setProperty(k,v);document.title=title+' · Fall Term 2026 Review';
  head.innerHTML=`<a href="#home" aria-label="Fall Term 2026 Review, first page"><img src="logo.png" width="341" height="322" alt="École Normale Supérieure"></a><a class="wide" href="#home">Fall Term 2026 Review</a><a href="#${m.id}-contents">${m.name}, contents</a>`;main.innerHTML=''}
-function contents(m){page(m,m.name);const s=st8(m.id),all=L(m.id),d=passed(m.id);main.append(el('h1','',m.name),el('p','',`${d} of ${all.length} lessons passed. A lesson opens when you have passed the one before it.`));
+function contents(m){page(m,m.name);const s=st8(m.id),all=L(m.id),d=passed(m.id);main.append(el('h1','',m.name),el('p','',`${d} of ${all.length} lessons passed. A lesson opens when you have passed the one before it.${d?` Your score so far is ${score(m.id).now}%.`:''}`));
  const ul=el('ol','list');all.forEach((l,i)=>{const ok=s.done[i],op=isOpen(m.id,i),b=`<span>${i+1}</span><span><b>${esc(l.title)}</b><i>${op?esc(l.goal):'Pass lesson '+i+' first.'}</i></span>${ok?TICK.replace('class="tick"','').replace('"right"','"passed"'):''}`;ul.append(el('li','',op?`<a href="#${m.id}-${i+1}">${b}</a>`:`<span class="l">${b}</span>`))});
  const cm=canMix(m.id),mp=`<span></span><span><b>Mixed practice</b><i>${cm?'Ten questions from the lessons you have passed.':'Opens when you have passed two lessons.'}</i></span>`;ul.append(el('li','',cm?`<a href="#${m.id}-practice">${mp}</a>`:`<span class="l">${mp}</span>`));
  const rv=S.open||d===all.length,b=`<span></span><span><b>Review test</b><i>${s.review?'Passed. See your badge.':rv?'The whole course in one test.':'Opens when all the lessons are passed.'}</i></span>${s.review?TICK.replace('class="tick"',''):''}`;ul.append(el('li','',rv?`<a href="#${m.id}-review">${b}</a>`:`<span class="l">${b}</span>`));main.append(ul)}
@@ -127,7 +129,7 @@ function lesson(m,i){const l=L(m.id)[i],s=st8(m.id);if(!isOpen(m.id,i))return co
  const mood=ok=>R.mood(ok?'yes':'no',ok?1500:2600);
  function warm(k){body.append(el('h1','',esc(l.title)),el('p','','Two questions first. You have not studied this yet, so just choose what seems right to you.'));let go;const b=ask(l.warm[1],{instant:1,done:ok=>{mood(ok);go.hidden=false}});const a=ask(l.warm[0],{instant:1,done:ok=>{mood(ok);b.box.hidden=false}});b.box.hidden=true;body.append(a.box,b.box);go=next(k,'Begin the lesson',s.max[i]>0)}
  function more(d){const b=btn('quiet','Explain it another way',()=>{const x=el('div','more',`<p>${fmt(d.more)}</p>`);b.replaceWith(x)});return b}
- function idea(k){const d=l.ideas[k-1];body.append(el('h2','',fmt(d.title)),el('div','',textOf(d)),more(d));let go;const q=ask(d.ask,{instant:1,done:ok=>{mood(ok);go.hidden=false}});body.append(q.box);go=next(k,k===N?'To the exercises':'Go on',s.max[i]>k)}
+ function idea(k){const d=l.ideas[k-1];body.append(el('h2','',fmt(d.title)),el('div','',textOf(d)),more(d));let go;const q=ask(d.ask,{instant:1,done:ok=>{mood(ok);if(!ok)missed(m.id,[d.ask]);go.hidden=false}});body.append(q.box);go=next(k,k===N?'To the exercises':'Go on',s.max[i]>k)}
  function drill(k){const n=k-N,x=l.ex[n-1];body.append(el('h2','',`Exercise ${n}. ${fmt(x.title)}`),el('p','',x.q.every(q=>q.k==='b')?`Build ${NUM[x.q.length].toLowerCase()} trees, one at a time. If a tree is not right, you can correct it once. You need ${NUM[Math.ceil(x.q.length*PASS-1e-9)].toLowerCase()} to pass the lesson. You can stop and go on later.`:`Answer all five. You need four to ${n===1?'open the next exercise':'pass the lesson'}.`));
   test(x.q,body,{keep:s,pass:()=>{R.mark(n-1);R.mood('yes',4000);if(n===2){s.done[i]=1}s.max[i]=Math.max(s.max[i],k+1);save()},fail:()=>R.mood('no',5000),
    after:(ok,sc,foot,wrong)=>{missed(m.id,wrong);if(ok)foot.append(btn('go',n===1?'To exercise 2':'Finish the lesson',()=>show(k+1)));else{foot.before(el('p','','Would you like to see the explanation again?'));foot.append(btn('go','Yes, show me',()=>again(k,wrong)),btn('go','No, I will try again',()=>show(k)))}}});
@@ -157,10 +159,10 @@ function test(qs,into,o){if(!o.free&&qs.every(q=>q.k==='b'))return grove(qs,into
 
 // ---------- mixed practice: ten questions from the lessons already passed. Questions missed before come back first ----------
 const canMix=id=>!!S.open||passed(id)>1;
-const BANK={},bank=id=>BANK[id]=BANK[id]||L(id).flatMap((l,i)=>[...l.ideas.map((d,j)=>({q:d.ask,i,key:i+'.a'+j,t:''})),...l.ex.flatMap((e,x)=>e.q.map((q,j)=>({q,i,key:i+'.'+x+j,t:e.title})))]).concat((LESSONS[id].extra||[]).map((q,j)=>({q,i:q.at-1,key:'x'+j,t:'',x:1})));
+const BANK={},bank=id=>BANK[id]=BANK[id]||L(id).flatMap((l,i)=>[...l.ideas.map((d,j)=>({q:d.ask,i,key:i+'.a'+j,t:''})),...l.ex.flatMap((e,x)=>e.q.map((q,j)=>({q,i,key:i+'.'+x+j,t:e.title})))]).concat((LESSONS[id].extra||[]).map((q,j)=>({q,i:q.at-1,key:'x'+j,t:'',x:1})),LESSONS[id].review.map((q,j)=>({q,i:q.at-1,key:'r'+j,t:'',r:1})));
 const missed=(id,qs)=>{const s=st8(id);s.miss=s.miss||{};bank(id).forEach(b=>{if(qs.includes(b.q))s.miss[b.key]=1});save()};
 const used=new Set();
-function pick(id){const s=st8(id),ms=s.miss||{},from=bank(id).filter(b=>S.open||s.done[b.i]),out=mix(from.filter(b=>ms[b.key])).slice(0,5),by={};
+function pick(id){const s=st8(id),ms=s.miss||{},from=bank(id).filter(b=>(S.open||s.done[b.i])&&(!b.r||ms[b.key])),out=mix(from.filter(b=>ms[b.key])).slice(0,5),by={};
  let rest=from.filter(b=>!out.includes(b)&&!used.has(b));if(rest.length<10){from.forEach(b=>used.delete(b));rest=from.filter(b=>!out.includes(b))}
  let tree=out.some(b=>b.q.k==='b');rest=mix(rest).filter(b=>b.q.k!=='b'||(!tree&&(tree=true)));out.push(...rest.filter(b=>b.x).slice(0,3)); // one tree at most
  rest=rest.filter(b=>!b.x); // up to three extra words to transcribe or trees to build, when the student has reached them
@@ -173,19 +175,70 @@ function practice(m){if(!canMix(m.id))return contents(m);page(m,'Mixed practice'
   const ids=[...new Set(wrong.map(q=>of(q).i))].sort((a,b)=>a-b);if(ids.length)foot.before(el('p','','You may want to read these lessons again:'),el('ul','list',ids.map(a=>`<li><a href="#${m.id}-${a+1}"><span>${a+1}</span><b>${esc(L(m.id)[a].title)}</b></a></li>`).join('')));
   const a=el('a','quiet','Contents');a.href=`#${m.id}-contents`;foot.append(btn('go','Ten more questions',()=>{practice(m);scrollTo(0,0)}),a)}})}
 
-function review(m){const s=st8(m.id),all=L(m.id);if(!S.open&&passed(m.id)<all.length)return contents(m);if(s.review)return badge(m);page(m,'Review test');const qs=LESSONS[m.id].review,need=Math.ceil(qs.length*PASS-1e-9);
+function review(m){const s=st8(m.id),all=L(m.id);if(!S.open&&passed(m.id)<all.length)return contents(m);if(s.review)return result(m);page(m,'Review test');const qs=LESSONS[m.id].review,need=Math.ceil(qs.length*PASS-1e-9);
  main.append(el('h1','','Review test'),el('p','',`${qs.length} questions from the whole of ${m.name}. You need ${need} for your badge.`));
- test(qs,main,{pass:sc=>{s.review={score:sc,of:qs.length,date:new Date().toISOString().slice(0,10)};save()},fail:()=>{},after:(ok,sc,foot,wrong)=>{if(ok)foot.append(btn('go','See your badge',()=>{badge(m);scrollTo(0,0)}));else{const ids=[...new Set(wrong.map(q=>q.at))].sort((a,b)=>a-b);foot.before(el('p','','Would you like to read these lessons again first?'),el('ul','list',ids.map(a=>`<li><a href="#${m.id}-${a}"><span>${a}</span><b>${esc(all[a-1].title)}</b></a></li>`).join('')));foot.append(btn('go','No, I will try again',()=>{stop();review(m);scrollTo(0,0)}))}}})}
-function badge(m){page(m,'Your badge');const r=s=>`<path d="${s}" fill="none" stroke="#1b1a17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`,s=st8(m.id).review;
- const pts=Array.from({length:97},(_,i)=>{const a=i/96*2*PI,q=132+7*sin(a*16)+1.5*sin(a*3);return[(200+q*cos(a)).toFixed(1),(150+q*sin(a)).toFixed(1)]});
- const d=new Date(s.date+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}),nm=m.name.split(' ');
- main.append(el('h1','','You have finished '+m.name));const b=el('div','badge',`<svg viewBox="0 0 400 400" role="img" aria-label="Badge: ${m.name} completed"><path d="M150 268C140 310 128 340 112 372L152 360 170 392C184 356 192 320 198 284M250 268C260 310 272 340 288 372L248 360 230 392C216 356 208 320 202 284" fill="${m.bg}" stroke="#1b1a17" stroke-width="3" stroke-linejoin="round"/><path d="M${pts.map(p=>p.join(' ')).join('L')}Z" fill="#fbf8f0" stroke="#1b1a17" stroke-width="3" stroke-linejoin="round"/>
- <image href="logo.png" x="160" y="42" width="80" height="76"/>${nm.length>1?`<text x="200" y="158" font-size="33">${nm[0]}</text><text x="200" y="193" font-size="33">${nm.slice(1).join(' ')}</text>`:`<text x="200" y="180" font-size="40">${nm[0]}</text>`}<text id="who" x="200" y="222" font-size="19" font-style="italic"></text><text x="200" y="247" font-size="16">${s.score} out of ${s.of}</text></svg><p class="where">${d}</p>`);main.append(b);
- const w=b.querySelector('#who'),i=el('input');i.id='nm';i.maxLength=26;i.value=S.name||'';i.autocomplete='name';const put=()=>{w.textContent=i.value;S.name=i.value;save()};i.oninput=put;put();const lb=el('label','','Your name on the badge');lb.htmlFor='nm';lb.style.display='block';main.append(lb,i);
- const row=el('div','row'),a=el('a','go','To the first page');a.href='#home';row.append(a,btn('quiet','Take the test again',()=>{delete st8(m.id).review;save();review(m);scrollTo(0,0)}));main.append(row)}
+ test(qs,main,{pass:sc=>{s.review={score:sc,of:qs.length,date:new Date().toLocaleDateString('en-CA')};save()},fail:()=>{},after:(ok,sc,foot,wrong)=>{const ms=s.miss||{};for(const k in ms)if(k[0]==='r')delete ms[k];missed(m.id,wrong);if(ok)foot.append(btn('go','See your badge',()=>{location.hash=m.id+'-badge'}));else{const ids=[...new Set(wrong.map(q=>q.at))].sort((a,b)=>a-b);foot.before(el('p','','Would you like to read these lessons again first?'),el('ul','list',ids.map(a=>`<li><a href="#${m.id}-${a}"><span>${a}</span><b>${esc(all[a-1].title)}</b></a></li>`).join('')));foot.append(btn('go','No, I will try again',()=>{stop();review(m);scrollTo(0,0)}))}}})}
+// ---------- the score: every question of the course, except the two that open each lesson ----------
+// A question that was missed counts as wrong until the student gets it right in the mixed practice.
+const READY=.8;
+function score(id){const s=st8(id),ms=s.miss||{},all=bank(id).filter(b=>!b.x),seen=all.filter(b=>b.r?s.review:s.done[b.i]),right=seen.filter(b=>!ms[b.key]).length;
+ return{right,seen:seen.length,total:all.length,pc:Math.floor(right/all.length*100),now:seen.length?Math.floor(right/seen.length*100):0,ready:right>=all.length*READY,more:Math.max(0,Math.ceil(all.length*READY-1e-9)-right)}}
 
-// ---------- addresses: #spoken, #spoken-3, #spoken-contents, #spoken-review ----------
+// The ranks, from low to high. B means ready for the exam.
+const RANKS=[['F',0],['D',60],['C',70],['B',80],['A',90],['S',95]];
+const rank=pc=>{const i=RANKS.filter(x=>pc>=x[1]).length-1,n=RANKS[i+1]||[];return{i,name:RANKS[i][0],next:n[0],at:n[1]}};
+
+// ---------- the badge: one picture, to keep or to share ----------
+// W and H are the size of the picture. A wide screen has the shape on the left and the name on the right.
+async function drawBadge(cv,m,W=1080,H=1350){const s=st8(m.id).review,r=score(m.id),c=cv.getContext('2d'),k='#1b1a17',paper='#fbf8f0',F="Baskervville,Baskerville,'Times New Roman',serif",logo=new Image;logo.src='logo.png';
+ try{await Promise.all([document.fonts.load('40px Baskervville'),document.fonts.load('italic 40px Baskervville'),logo.decode()])}catch(e){}
+ const fill=r.ready?m.bg:paper,ink=r.ready?m.ink:k,rk=rank(r.pc);
+ cv.width=W;cv.height=H;c.fillStyle=paper;c.fillRect(0,0,W,H);c.textAlign='center';c.lineJoin=c.lineCap='round';
+ const text=(t,y,size,it,max=900,col=k,x=540)=>{c.fillStyle=col;do{c.font=(it?'italic ':'')+size+'px '+F;size-=2}while(c.measureText(t).width>max&&size>20);c.fillText(t,x,y)};
+ const shape=(d,w=7,f=fill)=>{const q=new Path2D(d);if(f){c.fillStyle=f;c.fill(q)}c.strokeStyle=k;c.lineWidth=w;c.stroke(q)};
+ // z = size, x and y = where the top left corner of the 1080 wide drawing goes. at(...) moves the next group there
+ const wide=W>H*1.15,z=wide?Math.min(W/2/1000,H/760):Math.min(W/1080,H/1350),ox=(W-1080*z)/2,gap=wide?0:(H-1350*z)/4,at=(x,y,q)=>c.setTransform(q,0,0,q,x,y);
+ const zt=wide?Math.min(W/2/820,H/800):z,rx=W*.735-540*zt,ry=(H-690*zt)/2;
+ if(wide)at(rx,ry-38*zt,zt);else at(ox,gap,z);
+ if(logo.naturalWidth)c.drawImage(logo,472,40,136,128);text('Fall Term 2026 Review',212,36,1);text(m.name,284,60);
+ if(wide)at(W*.27-540*z,H/2-600*z,z);else at(ox,gap*2,z);
+ // each course has its own shape: a voice, a tree, a magnifying glass
+ let cx=540,cy=600;
+ if(m.id==='spoken'){shape('M540 372C742 366 838 452 836 574 834 700 726 772 548 770 500 770 462 765 426 754 392 800 344 836 288 850 318 812 330 770 326 716 268 680 242 630 244 570 248 446 354 376 540 372Z');for(const [x,h] of [[70,34],[116,78],[162,120],[208,62]])for(const X of [x,1080-x])shape(`M${X} ${572-h}C${X+5} ${572-h/3} ${X-5} ${572+h/3} ${X} ${572+h}`,9,null);cy=590}
+ else if(m.id==='grammar'){shape('M540 900C548 830 534 780 540 700M540 836C480 812 440 790 414 752M540 806C600 786 640 764 664 726',9,null);shape('M540 742C404 794 292 716 336 622 262 530 372 436 458 464 512 372 640 386 668 470 778 468 822 580 750 648 766 744 638 786 540 742Z');cy=606}
+ else{shape('M676 728L700 704 884 876C904 898 872 934 848 914Z',7);shape('M520 336C666 334 762 440 760 576 758 712 660 812 518 810 376 808 280 706 282 572 284 436 378 338 520 336Z');shape('M520 366C648 364 732 456 730 576 728 694 642 782 518 780 396 778 310 690 312 572 314 452 396 368 520 366Z',3,null);cx=520;cy=584}
+ text(r.pc+'%',cy+36,140,0,380,ink,cx);text(`${r.right} of ${r.total} right`,cy+92,34,1,360,ink,cx);
+ if(wide)at(rx,ry-622*zt,zt);else at(ox,gap*3,z);
+ text(S.name||'',986,76,0,wide?760:960);text('Rank '+rk.name,1062,62);
+ RANKS.forEach(([t],i)=>{const x=540+(i-2.5)*62;if(i===rk.i){c.beginPath();c.arc(x,1112,25,0,2*PI);c.fillStyle=fill;c.fill();c.strokeStyle=k;c.lineWidth=3;c.stroke()}text(t,1123,32,0,60,i===rk.i?ink:'#8a8478',x)});
+ text(r.ready?'Ready for the exam':'Not ready for the exam yet',1198,50);
+ text(`Review test ${s.score} out of ${s.of}, ${new Date(s.date+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}`,1246,30,0,960,'#5f5a50');text('Prof. Edderaouy',1306,30,1,900,'#5f5a50');c.setTransform(1,0,0,1,0,0);
+ cv.setAttribute('aria-label',`Badge of ${S.name||'the student'}: ${m.name}, rank ${rk.name}, ${r.pc} percent, ${r.right} of ${r.total} questions right. ${r.ready?'Ready for the exam':'Not ready yet'}.`)}
+// The picture that is saved or shared always has the same size, 1080 by 1350.
+async function savePicture(m,msg){const cv=el('canvas');await drawBadge(cv,m);cv.toBlob(async b=>{const f=new File([b],`${m.name} badge.png`,{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({files:[f]})}catch(e){if(e.name!=='AbortError')msg.textContent='Sharing did not work here. Take a screenshot.'}return}
+  const a=el('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);msg.textContent='The picture is in your downloads.'})}
+// The badge alone, on the whole screen. The two buttons fade after some seconds, so a screenshot is clean. A tap brings them back.
+let refit=null;
+function badge(m){if(!st8(m.id).review)return review(m);page(m,'Your badge');document.body.className='page alone';const cv=el('canvas'),bar=el('div','bar'),msg=el('span');cv.setAttribute('role','img');msg.setAttribute('role','status');
+ const on=el('a','quiet','Go on');on.href=`#${m.id}-review`;bar.append(btn('quiet','Save or share',()=>{show();savePicture(m,msg)}),on,msg);main.append(cv,bar);
+ let t;const show=()=>{bar.classList.remove('off');clearTimeout(t);t=setTimeout(()=>bar.classList.add('off'),6000)};main.onpointermove=main.onpointerdown=()=>{if(cv.isConnected)show()};show();
+ const fit=()=>{if(!cv.isConnected)return;const d=Math.min(3,Math.max(2,devicePixelRatio||1));drawBadge(cv,m,Math.round(cv.clientWidth*d),Math.round(cv.clientHeight*d))};if(refit)removeEventListener('resize',refit);let w;refit=()=>{clearTimeout(w);w=setTimeout(fit,120)};addEventListener('resize',refit);fit()}
+function result(m){page(m,'Your result');const r=score(m.id),rk=rank(r.pc),msg=el('p','why'),row=el('div','row'),b=el('a','go','See your badge');msg.setAttribute('role','status');b.href=`#${m.id}-badge`;row.append(b);
+ main.append(el('h1','','You have finished '+m.name),el('p','',`${r.right} of ${r.total} questions right, ${r.pc}%. Your rank is <b>${rk.name}</b>.`+(rk.next?` The next rank is ${rk.next}, at ${rk.at}%.`:' It is the highest rank.')),el('p','',r.ready?'You are ready for the exam. Keep your badge, or share it with your class.':`You passed the review test, but you are not ready for the exam yet. Get ${r.more} more question${r.more===1?'':'s'} right in the mixed practice, and your badge will change.`));
+ if(!r.ready){const p=el('a','go','Mixed practice');p.href=`#${m.id}-practice`;row.append(p)}row.append(btn('go','Save or share the picture',()=>savePicture(m,msg)));main.append(row,msg);
+ const row2=el('div','row'),a=el('a','quiet','To the first page');a.href='#home';row2.append(a,btn('quiet','Take the review test again',()=>{delete st8(m.id).review;save();review(m);scrollTo(0,0)}));main.append(row2,el('p','small','The percentage counts every question in the lessons, the exercises and the review test. A question you missed counts as wrong until you get it right in the mixed practice. If you take the review test again, your new answers count.'))}
+
+// ---------- the student's name. Each name on a device has its own progress ----------
+function naming(m,after){const had=S.name;document.body.className='page';document.title='Your name · Fall Term 2026 Review';if(m)for(const [k,v] of [['--m',m.mark],['--ex',m.ex],['--pr',m.pr]])document.body.style.setProperty(k,v);
+ head.innerHTML='<a href="#home" aria-label="Fall Term 2026 Review, first page"><img src="logo.png" width="341" height="322" alt="École Normale Supérieure"></a><a href="#home">Fall Term 2026 Review</a>';main.innerHTML='';
+ const i=el('input'),msg=el('p','why'),lb=el('label','','Your name');lb.htmlFor=i.id='nm';lb.className='sr';msg.setAttribute('role','status');i.maxLength=26;i.autocomplete='name';i.placeholder='Your name';
+ const go=fix=>{const n=i.value.replace(/\s+/g,' ').trim();if(!n)return msg.textContent='Write your name first.';if(!setName(n,fix))return msg.textContent='Someone already uses this name on this device. Write another one.';after()};i.onkeydown=e=>{if(e.key==='Enter')go()};
+ main.append(el('h1','',had?'Who is studying now?':'What is your name?'),el('p','','Your progress is saved under your name, and your name will be on your badge at the end. If you have studied on this device before, write the same name.'),lb,i,msg);
+ const row=el('div','row');row.append(btn('go',had?'Go on':'Begin',()=>go()));if(had)row.append(btn('quiet',`I am ${esc(had)}, and I want to correct my name`,()=>go(true)));main.append(row,el('p','small','Your name and your answers stay on this phone or computer. Nobody else can see them.'))}
+
+// ---------- addresses: #name, #spoken, #spoken-3, #spoken-contents, #spoken-review ----------
 function route(){stop();const h=location.hash.slice(1);if(h==='teacher'||h==='student'){S.open=h==='teacher'?1:0;save();return home()}
- const [id,x]=h.split('-'),m=MOD.find(q=>q.id===id);if(!m)return home();if(x==='contents')return contents(m);if(x==='review')return review(m);if(x==='practice')return practice(m);
+ const [id,x]=h.split('-'),m=MOD.find(q=>q.id===id);if(h==='name')return naming(null,()=>{location.hash='home'});if(!m)return home();if(!S.name)return naming(m,()=>{route();scrollTo(0,0)});if(x==='contents')return contents(m);if(x==='review')return review(m);if(x==='badge')return badge(m);if(x==='practice')return practice(m);
  if(x)return L(id)[x-1]?lesson(m,x-1):contents(m);const c=current(id);if(c<0)return st8(id).review?contents(m):review(m);lesson(m,c)}
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});route();
