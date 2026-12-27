@@ -103,3 +103,10 @@ input::placeholder{color:var(--g);opacity:1;font:italic 18px Baskervville,Basker
 .para button:hover:enabled{background:#1b1a1712}.para button:disabled{cursor:default;opacity:1}.para .new,.para .ok,ins{color:var(--pr);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}.para .gone,del{text-decoration:line-through;color:var(--g)}.para .bad,.para .gone.bad{color:var(--r)}
 .para input{font:inherit;display:inline-block;margin:0;padding:0 2px;min-width:0;max-width:100%}
 .fixes{padding-left:1.3em}.fixes li{margin:0 0 14px}
+/* first page: the colours go up to the top, and a low bar of clear blur lies over them, with the whole logo inside it */
+.home{position:relative}.home main{min-height:100vh;min-height:100dvh}
+.home header{position:absolute;top:0;left:0;right:0;z-index:3;min-height:0;padding:4px 20px;gap:14px;color:#3a0d16;background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px);pointer-events:none}
+.home header img{height:56px}.home header h1{font-size:23px}.home header p{font-size:18px;color:#ffb38a}
+@media(min-width:821px) and (max-width:1000px){.home header h1{font-size:19px}}
+@media(max-width:820px){.home header{padding:4px 12px;gap:10px;background:rgba(255,255,255,.18)}.home header img{height:54px}.home header h1{font-size:20px}.home header p{font-size:15px;color:inherit}.home header div{gap:0 8px}
+ .home main{grid-template-rows:repeat(3,auto)}.panel:nth-child(1) .pic{margin-top:56px}.panel:nth-child(1) .in{padding-top:68px}}
