@@ -3340,6 +3340,15 @@
       },
       {
        "k": "b",
+       "q": "Build the tree: *The boys opened a heavy box.*",
+       "why": "The AP stands inside the NP, between the determiner and the noun.",
+       "at": 2,
+       "a": [
+        "[S [NP [Det The] [N boys]] [VP [V opened] [NP [Det a] [AP [Adj heavy]] [N box]]]]"
+       ]
+      },
+      {
+       "k": "b",
        "q": "Build the tree: *The old clock looks beautiful.*",
        "why": "There are two APs: one inside the subject NP, and one under VP as the subject complement.",
        "at": 2,
@@ -3358,6 +3367,15 @@
       },
       {
        "k": "b",
+       "q": "Build the tree: *The baby slept on the floor.*",
+       "why": "Slept where? The PP grows from VP.",
+       "at": 3,
+       "a": [
+        "[S [NP [Det The] [N baby]] [VP [V slept] [PP [P on] [NP [Det the] [N floor]]]]]"
+       ]
+      },
+      {
+       "k": "b",
        "q": "Build the tree: *The girl with the drum laughed.*",
        "why": "Which girl? The PP grows inside the subject NP, and the VP is only a verb.",
        "at": 3,
@@ -3367,11 +3385,29 @@
       },
       {
        "k": "b",
+       "q": "Build the tree: *Omar bought a book about whales.*",
+       "why": "Which kind of book? The PP grows inside the object NP.",
+       "at": 3,
+       "a": [
+        "[S [NP [N Omar]] [VP [V bought] [NP [Det a] [N book] [PP [P about] [NP [N whales]]]]]]"
+       ]
+      },
+      {
+       "k": "b",
        "q": "Build the tree: *Lina said that she slept.*",
        "why": "Two finite verbs, so there are two S labels. The CP is the object of *said*: C + S.",
        "at": 4,
        "a": [
         "[S [NP [N Lina]] [VP [V said] [CP [C that] [S [NP she] [VP [V slept]]]]]]"
+       ]
+      },
+      {
+       "k": "b",
+       "q": "Build the tree: *We hope that the rain stops.*",
+       "why": "Two finite verbs, so there are two S labels. The CP is the object of *hope*.",
+       "at": 4,
+       "a": [
+        "[S [NP We] [VP [V hope] [CP [C that] [S [NP [Det the] [N rain]] [VP [V stops]]]]]]"
        ]
       }
      ]
@@ -3650,42 +3686,6 @@
    "a": [
     "3",
     "three"
-   ]
-  },
-  {
-   "k": "b",
-   "q": "Build the tree: *The baby slept on the floor.*",
-   "why": "Slept where? The PP grows from VP.",
-   "at": 11,
-   "a": [
-    "[S [NP [Det The] [N baby]] [VP [V slept] [PP [P on] [NP [Det the] [N floor]]]]]"
-   ]
-  },
-  {
-   "k": "b",
-   "q": "Build the tree: *Omar bought a book about whales.*",
-   "why": "Which kind of book? The PP grows inside the object NP.",
-   "at": 11,
-   "a": [
-    "[S [NP [N Omar]] [VP [V bought] [NP [Det a] [N book] [PP [P about] [NP [N whales]]]]]]"
-   ]
-  },
-  {
-   "k": "b",
-   "q": "Build the tree: *The boys opened a heavy box.*",
-   "why": "The AP stands inside the NP, between the determiner and the noun.",
-   "at": 11,
-   "a": [
-    "[S [NP [Det The] [N boys]] [VP [V opened] [NP [Det a] [AP [Adj heavy]] [N box]]]]"
-   ]
-  },
-  {
-   "k": "b",
-   "q": "Build the tree: *We hope that the rain stops.*",
-   "why": "Two finite verbs, so there are two S labels. The CP is the object of *hope*.",
-   "at": 11,
-   "a": [
-    "[S [NP We] [VP [V hope] [CP [C that] [S [NP [Det the] [N rain]] [VP [V stops]]]]]]"
    ]
   }
  ]
