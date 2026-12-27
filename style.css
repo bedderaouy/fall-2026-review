@@ -89,3 +89,7 @@ input.ipa{letter-spacing:.04em;font-size:1.15em}
 .keyb{margin:12px 0 4px;max-width:520px}.keyb div{display:grid;grid-template-columns:repeat(8,1fr);border-bottom:1.5px solid #1b1a1744;padding:3px 0}.keyb div:last-child{border:0}
 .keyb button{min-height:42px;padding:0;text-align:center;font-size:22px;touch-action:manipulation}.keyb button:hover,.keyb button:active{background:#1b1a1712}.keyb .del{grid-column:span 8;font-style:italic;font-size:19px;text-align:right;padding-right:8px}
 input::placeholder{color:var(--g);opacity:1;font:italic 18px Baskervville,Baskerville,serif;letter-spacing:0}
+/* build the tree */
+.q .tree{margin:6px 0 10px}.slot{cursor:pointer;outline:0}.slot rect{fill:var(--p);stroke:#1b1a1788;stroke-width:1.3;stroke-dasharray:4 3}
+.slot.on rect,.slot:focus-visible rect{stroke:var(--pr);stroke-width:2.6;stroke-dasharray:none}.tree .slot text{fill:var(--pr);font-size:18px}.tree .slot.bad text{fill:var(--r)}.slot.bad rect{stroke:var(--r)}
+.labels{display:grid;grid-template-columns:repeat(6,1fr);max-width:420px;color:var(--pr)}.labels button{min-height:44px;padding:0;text-align:center;font-size:21px}.labels button:hover,.labels button:active{background:#1b1a1712}

@@ -3799,7 +3799,7 @@
  "extra": [
   {
    "k": "i",
-   "q": "*cheese*",
+   "q": "Transcribe *cheese*.",
    "why": "It begins like *chicken*, the vowel is long, and the last sound is voiced.",
    "at": 4,
    "a": [
@@ -3808,7 +3808,7 @@
   },
   {
    "k": "i",
-   "q": "*juice*",
+   "q": "Transcribe *juice*.",
    "why": "The first sound is the one in *bridge*. The last is voiceless.",
    "at": 4,
    "a": [
@@ -3817,7 +3817,7 @@
   },
   {
    "k": "i",
-   "q": "*yes*",
+   "q": "Transcribe *yes*.",
    "why": "The letter *y* is the sound /j/ here.",
    "at": 4,
    "a": [
@@ -3826,7 +3826,7 @@
   },
   {
    "k": "i",
-   "q": "*wash*",
+   "q": "Transcribe *wash*.",
    "why": "The letter *a* has the vowel of *dog* after *w*.",
    "at": 4,
    "a": [
@@ -3835,7 +3835,7 @@
   },
   {
    "k": "i",
-   "q": "*bird*",
+   "q": "Transcribe *bird*.",
    "why": "The vowel of *girl*. No /r/ in RP.",
    "at": 4,
    "a": [
@@ -3844,7 +3844,7 @@
   },
   {
    "k": "i",
-   "q": "*king*",
+   "q": "Transcribe *king*.",
    "why": "Three sounds: *ng* is one.",
    "at": 4,
    "a": [
@@ -3853,7 +3853,7 @@
   },
   {
    "k": "i",
-   "q": "*book*",
+   "q": "Transcribe *book*.",
    "why": "Two letters *o*, but one short vowel.",
    "at": 4,
    "a": [
@@ -3862,7 +3862,7 @@
   },
   {
    "k": "i",
-   "q": "*mother*",
+   "q": "Transcribe *mother*.",
    "why": "The *th* is voiced, and the word ends in a schwa.",
    "at": 4,
    "a": [
@@ -3871,7 +3871,7 @@
   },
   {
    "k": "i",
-   "q": "*sister*",
+   "q": "Transcribe *sister*.",
    "why": "The last syllable is weak, so it has a schwa.",
    "at": 4,
    "a": [
@@ -3880,7 +3880,7 @@
   },
   {
    "k": "i",
-   "q": "*father*",
+   "q": "Transcribe *father*.",
    "why": "A long vowel first, then the voiced *th* and a schwa.",
    "at": 4,
    "a": [
@@ -3889,7 +3889,7 @@
   },
   {
    "k": "i",
-   "q": "*door*",
+   "q": "Transcribe *door*.",
    "why": "Two sounds in RP: the *r* is not pronounced.",
    "at": 4,
    "a": [
@@ -3898,7 +3898,7 @@
   },
   {
    "k": "i",
-   "q": "*car*",
+   "q": "Transcribe *car*.",
    "why": "Two sounds in RP: the *r* is not pronounced.",
    "at": 4,
    "a": [
@@ -3907,7 +3907,7 @@
   },
   {
    "k": "i",
-   "q": "*thumb*",
+   "q": "Transcribe *thumb*.",
    "why": "Three sounds. The *b* is silent.",
    "at": 4,
    "a": [
@@ -3916,7 +3916,7 @@
   },
   {
    "k": "i",
-   "q": "*singer*",
+   "q": "Transcribe *singer*.",
    "why": "No /ɡ/ in the middle, and a schwa at the end.",
    "at": 4,
    "a": [
@@ -3925,7 +3925,7 @@
   },
   {
    "k": "i",
-   "q": "*laughed*",
+   "q": "Transcribe *laughed*.",
    "why": "/f/ is voiceless, so the ending is /t/.",
    "at": 5,
    "a": [
@@ -3934,7 +3934,7 @@
   },
   {
    "k": "i",
-   "q": "*dogs*",
+   "q": "Transcribe *dogs*.",
    "why": "/ɡ/ is voiced, so the ending is /z/.",
    "at": 5,
    "a": [
@@ -3943,7 +3943,7 @@
   },
   {
    "k": "i",
-   "q": "*needed*",
+   "q": "Transcribe *needed*.",
    "why": "After /d/ the ending needs a vowel.",
    "at": 5,
    "a": [
@@ -3953,7 +3953,7 @@
   },
   {
    "k": "i",
-   "q": "*watches*",
+   "q": "Transcribe *watches*.",
    "why": "After a hissing sound the ending needs a vowel.",
    "at": 5,
    "a": [
@@ -3963,7 +3963,7 @@
   },
   {
    "k": "i",
-   "q": "*time*",
+   "q": "Transcribe *time*.",
    "why": "The final *e* is silent.",
    "at": 7,
    "a": [
@@ -3972,7 +3972,7 @@
   },
   {
    "k": "i",
-   "q": "*house*",
+   "q": "Transcribe *house*.",
    "why": "The vowel is the one in *now*, and the last sound is voiceless.",
    "at": 7,
    "a": [
@@ -3981,7 +3981,7 @@
   },
   {
    "k": "i",
-   "q": "*hair*",
+   "q": "Transcribe *hair*.",
    "why": "A centring diphthong. No /r/ in RP.",
    "at": 7,
    "a": [
@@ -3990,7 +3990,7 @@
   },
   {
    "k": "i",
-   "q": "*train*",
+   "q": "Transcribe *train*.",
    "why": "Four sounds: the diphthong counts as one.",
    "at": 7,
    "a": [
@@ -3999,7 +3999,7 @@
   },
   {
    "k": "i",
-   "q": "*nose*",
+   "q": "Transcribe *nose*.",
    "why": "The vowel is the one in *go*, and the *s* is voiced.",
    "at": 7,
    "a": [
@@ -4008,7 +4008,7 @@
   },
   {
    "k": "i",
-   "q": "*joke*",
+   "q": "Transcribe *joke*.",
    "why": "It begins like *juice*, and the vowel is the one in *go*.",
    "at": 7,
    "a": [
@@ -4017,7 +4017,7 @@
   },
   {
    "k": "i",
-   "q": "*near*",
+   "q": "Transcribe *near*.",
    "why": "A centring diphthong. No /r/ in RP.",
    "at": 7,
    "a": [
@@ -4026,7 +4026,7 @@
   },
   {
    "k": "i",
-   "q": "*flower*",
+   "q": "Transcribe *flower*.",
    "why": "A triphthong.",
    "at": 7,
    "a": [
@@ -4035,7 +4035,7 @@
   },
   {
    "k": "i",
-   "q": "*knife*",
+   "q": "Transcribe *knife*.",
    "why": "The *k* and the *e* are silent.",
    "at": 8,
    "a": [
@@ -4044,7 +4044,7 @@
   },
   {
    "k": "i",
-   "q": "*write*",
+   "q": "Transcribe *write*.",
    "why": "The *w* and the *e* are silent.",
    "at": 8,
    "a": [
@@ -4053,7 +4053,7 @@
   },
   {
    "k": "i",
-   "q": "*walk*",
+   "q": "Transcribe *walk*.",
    "why": "The *l* is silent before *k*.",
    "at": 8,
    "a": [
@@ -4062,7 +4062,7 @@
   },
   {
    "k": "i",
-   "q": "*half*",
+   "q": "Transcribe *half*.",
    "why": "The *l* is silent before *f*.",
    "at": 8,
    "a": [
@@ -4071,7 +4071,7 @@
   },
   {
    "k": "i",
-   "q": "*listen*",
+   "q": "Transcribe *listen*.",
    "why": "The *t* is silent after *s*.",
    "at": 8,
    "a": [
@@ -4081,7 +4081,7 @@
   },
   {
    "k": "i",
-   "q": "*climb*",
+   "q": "Transcribe *climb*.",
    "why": "The *b* is silent after *m*.",
    "at": 8,
    "a": [
@@ -4090,7 +4090,7 @@
   },
   {
    "k": "i",
-   "q": "*autumn*",
+   "q": "Transcribe *autumn*.",
    "why": "The *n* is silent after *m*.",
    "at": 8,
    "a": [

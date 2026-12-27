@@ -24,10 +24,11 @@ const el=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className
 const btn=(cls,text,fn)=>{const b=el('button',cls,text);b.type='button';b.onclick=fn;return b};
 const TICK='<svg class="tick" viewBox="0 0 26 26" role="img" aria-label="right"><path d="M3 14C6 16 8 19 10 22 13 14 17 8 24 3" fill="none" stroke="#1b1a17" stroke-width="2.6" stroke-linecap="round"/></svg>';
 // Draws a sentence tree from [S [NP The cat] [VP slept]]
-function treeOf(s){let i=0;const node=()=>{i++;let w='';while(!/[\s\]]/.test(s[i]))w+=s[i++];const n={w,k:[],t:''};while(s[i]!==']'){if(s[i]==='[')n.k.push(node());else n.t+=s[i++]}i++;n.t=n.t.trim();return n},R=node();let x=0,deep=0;
- const lay=(n,d)=>{n.y=d*62+20;deep=Math.max(deep,n.y+(n.t?50:0));if(!n.k.length){const w=Math.max(46,n.t.length*9.5+18);n.x=x+w/2;n.hw=w/2-8;x+=w;return}n.k.forEach(q=>lay(q,d+1));n.x=(n.k[0].x+n.k[n.k.length-1].x)/2};lay(R,0);let o='';
- const dr=n=>{o+=`<text x="${n.x}" y="${n.y}">${esc(n.w)}</text>`;if(n.t)o+=(n.t.includes(' ')?`<path d="M${n.x} ${n.y+7}L${n.x-n.hw} ${n.y+33}L${n.x+n.hw} ${n.y+32}Z"/>`:`<path d="M${n.x} ${n.y+8}L${n.x+1} ${n.y+27}"/>`)+`<text class="w" x="${n.x}" y="${n.y+48}">${esc(n.t)}</text>`;n.k.forEach(q=>{const mx=(n.x+q.x)/2,my=(n.y+q.y)/2-4;o+=`<path d="M${n.x} ${n.y+7}Q${mx+2} ${my-2} ${q.x} ${q.y-17}"/>`;dr(q)})};dr(R);
- return `<svg class="tree" style="max-width:${Math.round(x*1.15)}px" viewBox="0 0 ${x} ${deep+8}" role="img" aria-label="Tree: ${esc(s)}">${o}</svg>`}
+// With blank, every label except the top S is an empty box to fill in.
+function treeOf(s,blank){let i=0,id=0;const node=()=>{i++;let w='';while(!/[\s\]]/.test(s[i]))w+=s[i++];const n={w,k:[],t:''};while(s[i]!==']'){if(s[i]==='[')n.k.push(node());else n.t+=s[i++]}i++;n.t=n.t.trim();return n},R=node();let x=0,deep=0;
+ const lay=(n,d)=>{n.y=d*(blank?70:62)+24;deep=Math.max(deep,n.y+(n.t?50:0));if(!n.k.length){const w=Math.max(46,n.t.length*9.5+18);n.x=x+w/2;n.hw=w/2-8;x+=w;return}n.k.forEach(q=>lay(q,d+1));n.x=(n.k[0].x+n.k[n.k.length-1].x)/2};lay(R,0);let o='';
+ const dr=n=>{const me=id++;o+=blank&&me?`<g class="slot" data-i="${me-1}" tabindex="0" role="button"><rect x="${n.x-22}" y="${n.y-22}" width="44" height="31"/><text x="${n.x}" y="${n.y}"></text></g>`:`<text x="${n.x}" y="${n.y}">${esc(n.w)}</text>`;if(n.t)o+=(n.t.includes(' ')?`<path d="M${n.x} ${n.y+7}L${n.x-n.hw} ${n.y+33}L${n.x+n.hw} ${n.y+32}Z"/>`:`<path d="M${n.x} ${n.y+(blank?11:8)}L${n.x+1} ${n.y+27}"/>`)+`<text class="w" x="${n.x}" y="${n.y+48}">${esc(n.t)}</text>`;n.k.forEach(q=>{const mx=(n.x+q.x)/2,my=(n.y+q.y)/2-4;o+=`<path d="M${n.x} ${n.y+(blank?10:7)}Q${mx+2} ${my-2} ${q.x} ${q.y-(blank?23:17)}"/>`;dr(q)})};dr(R);
+ return `<svg class="tree" style="max-width:${Math.round(x*1.15)}px" viewBox="0 0 ${x} ${deep+8}" ${blank?'role="group" aria-label="A tree to complete"':`role="img" aria-label="Tree: ${esc(s)}"`}>${o}</svg>`}
 const textOf=d=>d.text.map(([k,t])=>k==='t'?treeOf(t):`<p class="${k}">${fmt(t)}</p>`).join('');
 const plain=s=>s.toLowerCase().replace(/[’‘`]/g,"'").replace(/[.,;:!?"“”()]/g,' ').replace(/\s+/g,' ').trim();
 
@@ -44,6 +45,12 @@ function ask(q,o={}){const box=el('fieldset','q'),why=el('p','why');why.setAttri
   if(o.instant)i.onkeydown=e=>{if(e.key==='Enter'&&val!==null)api.mark(true)};
   api.mark=tell=>{const ok=api.right();if(KEYS&&KEYS.at===i)KEYS.remove();i.disabled=true;i.classList.toggle('no',!ok);const near=q.k==='w'&&!ok&&val!==null&&q.a.some(a=>plain(a)===plain(val))?' <em>The words are right. Look at the punctuation.</em>':ipa&&!ok?start(val,q.a):'';
    verdict(ok,near+(!ok&&tell?' <em>Answer:</em> '+(ipa?`<span class="ipa">/${q.a[0]}/</span>`:esc(q.a[0])):''));o.done&&o.done(ok)}}
+ if(q.k==='b'){const want=[...q.a[0].matchAll(/\[(\w+)/g)].slice(1).map(x=>x[1]),put=want.map(()=>''),pic=el('div','grow',treeOf(q.a[0],1)),pad=el('div','labels'),G=[...pic.querySelectorAll('.slot')];let at=0,over=false;box.append(el('p','where','Tap a box, then tap its label.'),pic,pad);
+  const draw=()=>G.forEach((g,j)=>{g.lastChild.textContent=put[j];g.classList.toggle('on',!over&&j===at);g.setAttribute('aria-label',`Label ${j+1}: ${put[j]||'empty'}`)});
+  G.forEach((g,j)=>{g.onclick=()=>{if(!over){at=j;draw()}};g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();g.onclick()}}});
+  ['S','NP','VP','AP','PP','CP','Det','N','V','Adj','P','C'].forEach(t=>pad.append(btn('',t,()=>{put[at]=t;for(let j=1;j<=want.length;j++){const k=(at+j)%want.length;if(!put[k]){at=k;break}}val=put.every(Boolean)?put:null;o.change&&o.change();draw()})));draw();
+  api.right=()=>put.every((x,j)=>x===want[j]);
+  api.mark=tell=>{const ok=api.right(),n=put.filter((x,j)=>x===want[j]).length;over=true;G.forEach((g,j)=>{if(put[j]!==want[j]){g.classList.add('bad');if(tell)put[j]=want[j]}g.removeAttribute('tabindex')});draw();pad.remove();verdict(ok,ok?'':` <em>${n} of ${want.length} labels ${n===1?'is':'are'} right.</em>`+(tell?' The right labels are now in the tree, and the ones you missed are in red.':' The wrong ones are in red.'));o.done&&o.done(ok)}}
  if(q.k==='m'){const row=el('div','tap'),on=new Set;box.append(row);q.a.forEach((w,j)=>{const b=btn('',fmt(w),()=>{on.has(j)?on.delete(j):on.add(j);b.setAttribute('aria-pressed',on.has(j));val=on.size?on:null;o.change&&o.change()});b.setAttribute('aria-pressed',false);row.append(b)});
   api.right=()=>on.size===q.r.length&&q.r.every(j=>on.has(j));
   api.mark=tell=>{const ok=api.right();[...row.children].forEach((b,j)=>{b.disabled=true;if(on.has(j)&&!q.r.includes(j)&&tell)b.classList.add('no');if(tell||ok)b.setAttribute('aria-pressed',q.r.includes(j))});row.classList.toggle('miss',!ok&&!tell);verdict(ok);o.done&&o.done(ok)}}
@@ -136,12 +143,12 @@ function test(qs,into,o){const need=Math.ceil(qs.length*PASS-1e-9),msg=el('p','w
 
 // ---------- mixed practice: ten questions from the lessons already passed. Questions missed before come back first ----------
 const canMix=id=>!!S.open||passed(id)>1;
-const BANK={},bank=id=>BANK[id]=BANK[id]||L(id).flatMap((l,i)=>[...l.ideas.map((d,j)=>({q:d.ask,i,key:i+'.a'+j,t:''})),...l.ex.flatMap((e,x)=>e.q.map((q,j)=>({q,i,key:i+'.'+x+j,t:e.title})))]).concat((LESSONS[id].extra||[]).map((q,j)=>({q:{...q,q:'Transcribe '+q.q+'.'},i:q.at-1,key:'x'+j,t:'',x:1})));
+const BANK={},bank=id=>BANK[id]=BANK[id]||L(id).flatMap((l,i)=>[...l.ideas.map((d,j)=>({q:d.ask,i,key:i+'.a'+j,t:''})),...l.ex.flatMap((e,x)=>e.q.map((q,j)=>({q,i,key:i+'.'+x+j,t:e.title})))]).concat((LESSONS[id].extra||[]).map((q,j)=>({q,i:q.at-1,key:'x'+j,t:'',x:1})));
 const missed=(id,qs)=>{const s=st8(id);s.miss=s.miss||{};bank(id).forEach(b=>{if(qs.includes(b.q))s.miss[b.key]=1});save()};
 const used=new Set();
 function pick(id){const s=st8(id),ms=s.miss||{},from=bank(id).filter(b=>S.open||s.done[b.i]),out=mix(from.filter(b=>ms[b.key])).slice(0,5),by={};
  let rest=from.filter(b=>!out.includes(b)&&!used.has(b));if(rest.length<10){from.forEach(b=>used.delete(b));rest=from.filter(b=>!out.includes(b))}
- out.push(...mix(rest.filter(b=>b.x)).slice(0,3));rest=rest.filter(b=>!b.x); // three words to transcribe, when the student has reached them
+ out.push(...mix(rest.filter(b=>b.x)).slice(0,3));rest=rest.filter(b=>!b.x); // up to three extra words to transcribe or trees to build, when the student has reached them
  const w=new Map(rest.map(b=>[b,Math.random()+(b.q.k==='?'?0:.6)]));rest.sort((a,b)=>w.get(a)-w.get(b)).forEach(b=>(by[b.i]=by[b.i]||[]).push(b)); // written answers come up more often than choices
  while(out.length<10&&Object.keys(by).length)for(const k of mix(Object.keys(by))){if(out.length>9)break;out.push(by[k].pop());if(!by[k].length)delete by[k]}
  out.forEach(b=>used.add(b));return out}
